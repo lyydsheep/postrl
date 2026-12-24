@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1068 248" width="1068" height="248">
+  <rect width="1068" height="248" rx="14" fill="#ffffff" />
+  <text x="28" y="34" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1e1e1e">postrl — 代码修复 Agent 后训练闭环</text>
+  <rect x="28" y="54" width="172" height="94" rx="12" fill="#e7f5ff" />
+  <path d="M 40.3 53.0 Q 113.3 53.3 188.5 54.4 Q 200.9 53.1 199.8 65.0 Q 199.3 101.0 199.0 135.3 Q 200.3 148.1 187.4 148.2 Q 114.9 146.7 40.7 148.4 Q 27.6 147.2 29.0 135.6 Q 26.9 99.8 28.8 66.2 Q 28.7 54.5 40.1 55.0" fill="none" stroke="#1971c2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 39.7 54.1 Q 115.0 54.3 188.8 54.2 Q 200.5 53.0 199.4 65.5 Q 198.9 100.2 199.1 135.5 Q 200.3 147.7 187.7 147.4 Q 113.3 149.1 40.3 148.2 Q 27.3 148.5 27.3 135.7 Q 29.3 101.4 28.1 66.4 Q 28.8 54.6 39.4 53.0" fill="none" stroke="#1971c2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="114.0" y="85" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">1. Benchmark</text>
+  <text x="114.0" y="110" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">锁定 commit 与依赖</text>
+  <text x="114.0" y="130" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">沙盒隔离 / 泄漏检查</text>
+  <rect x="238" y="54" width="172" height="94" rx="12" fill="#fff9db" />
+  <path d="M 249.6 53.5 Q 323.1 55.2 398.8 53.6 Q 410.3 53.8 410.9 65.9 Q 409.4 100.2 410.1 135.5 Q 410.2 148.9 397.8 147.4 Q 325.5 148.0 249.1 147.0 Q 237.1 148.3 238.6 135.8 Q 236.9 100.6 239.1 66.1 Q 239.0 54.8 248.9 54.5" fill="none" stroke="#e67700" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 250.4 54.1 Q 323.3 54.4 397.1 53.9 Q 409.9 55.0 410.8 65.5 Q 410.0 100.0 410.9 136.8 Q 409.6 148.3 398.2 147.2 Q 324.8 148.1 250.6 148.1 Q 236.9 147.6 236.9 136.9 Q 239.0 102.0 237.6 65.0 Q 238.8 55.0 249.1 54.0" fill="none" stroke="#e67700" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="324.0" y="85" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">2. Baseline (v0)</text>
+  <text x="324.0" y="110" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">小模型裸考与落盘</text>
+  <text x="324.0" y="130" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">Badcase 失败分类</text>
+  <rect x="448" y="54" width="172" height="94" rx="12" fill="#f3f0ff" />
+  <path d="M 459.1 54.6 Q 534.8 53.0 607.9 54.1 Q 619.5 54.8 619.8 65.4 Q 620.1 101.7 619.3 135.6 Q 621.1 148.3 607.9 148.0 Q 532.9 147.3 459.6 148.2 Q 447.4 147.4 447.1 136.3 Q 447.3 102.2 448.8 65.1 Q 447.4 54.4 459.4 53.2" fill="none" stroke="#6741d9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 461.0 54.2 Q 533.9 54.7 608.7 53.3 Q 619.1 53.8 619.8 65.9 Q 620.6 101.5 621.1 135.1 Q 619.8 147.6 608.8 147.4 Q 533.1 147.9 459.8 147.5 Q 447.4 148.9 447.9 136.8 Q 448.1 99.7 449.1 66.7 Q 449.0 54.9 460.8 53.3" fill="none" stroke="#6741d9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="534.0" y="85" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">3. SFT (v1)</text>
+  <text x="534.0" y="110" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">单测门禁 + 人工审核</text>
+  <text x="534.0" y="130" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">LoRA 微调与版本化</text>
+  <rect x="658" y="54" width="172" height="94" rx="12" fill="#ebfbee" />
+  <path d="M 670.0 53.4 Q 743.7 52.9 817.7 55.1 Q 829.5 54.6 829.9 65.8 Q 831.2 102.5 830.1 136.5 Q 829.2 147.6 819.0 148.2 Q 744.1 148.6 669.0 148.2 Q 658.0 148.8 657.2 137.0 Q 656.9 100.1 658.2 66.4 Q 657.4 53.2 670.9 53.4" fill="none" stroke="#2f9e44" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 670.2 54.3 Q 743.8 54.2 818.1 55.0 Q 829.3 54.5 829.4 65.8 Q 830.4 100.4 829.6 136.6 Q 829.1 147.9 819.1 149.1 Q 742.7 147.3 669.5 149.0 Q 658.8 148.8 657.7 135.2 Q 658.9 101.6 658.2 67.1 Q 658.3 52.9 670.7 53.6" fill="none" stroke="#2f9e44" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="744.0" y="85" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">4. Blind Eval</text>
+  <text x="744.0" y="110" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">v0 vs v1 同口径盲测</text>
+  <text x="744.0" y="130" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">补丁与日志可回查</text>
+  <rect x="868" y="54" width="172" height="94" rx="12" fill="#fff5f5" />
+  <path d="M 880.4 55.0 Q 952.9 53.0 1027.1 54.1 Q 1039.5 54.2 1040.5 65.3 Q 1040.3 100.3 1040.0 136.9 Q 1040.8 147.1 1027.8 147.5 Q 952.5 148.7 880.3 147.5 Q 868.5 148.1 867.8 134.9 Q 866.9 102.1 868.9 66.1 Q 868.7 54.2 879.2 53.2" fill="none" stroke="#c92a2a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 879.6 54.9 Q 954.9 54.9 1028.9 53.4 Q 1039.4 53.1 1040.6 66.8 Q 1039.8 101.4 1039.2 136.9 Q 1040.8 149.0 1028.7 148.8 Q 952.6 148.6 879.6 148.9 Q 868.7 148.8 868.7 135.5 Q 868.7 99.8 868.8 66.8 Q 867.4 54.7 879.9 53.6" fill="none" stroke="#c92a2a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="954.0" y="85" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">5. Deploy</text>
+  <text x="954.0" y="110" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">版本化服务与新任务</text>
+  <text x="954.0" y="130" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">失败队列 / 回滚演练</text>
+  <path d="M 204.4 100.6 Q 217.0 100.3 231.8 101.5" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 204.7 100.7 Q 218.3 100.8 232.7 101.1" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 225.1 105.0 L 232.0 101.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 225.1 97.0 L 232.0 101.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 414.6 100.5 Q 429.0 100.3 442.6 100.7" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 413.5 100.9 Q 428.5 100.6 442.1 101.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 435.1 105.0 L 442.0 101.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 435.1 97.0 L 442.0 101.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 623.8 101.1 Q 637.5 101.5 651.3 101.6" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 624.1 101.3 Q 638.5 101.4 651.8 100.4" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 645.1 105.0 L 652.0 101.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 645.1 97.0 L 652.0 101.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 834.2 100.8 Q 847.6 101.8 862.3 100.7" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 833.7 100.9 Q 847.8 100.6 861.5 100.9" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 855.1 105.0 L 862.0 101.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 855.1 97.0 L 862.0 101.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 954.0 152.0 Q 956.0 198.0 926.0 198.0 L 562.0 198.0 Q 532.0 198.0 534.0 156.0" fill="none" stroke="#868e96" stroke-width="1.8" stroke-dasharray="7 6" stroke-linecap="round" />
+  <path d="M 538.0 162.9 L 534.0 156.0" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 530.0 162.9 L 534.0 156.0" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linecap="round" />
+  <rect x="594.0" y="184.0" width="300" height="28" rx="8" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+  <text x="744.0" y="203.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">失败样本 -&gt; 待审核队列（不自动入训）</text>
+  <text x="28" y="234" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#868e96">注：盲测集在 Stage 1 冻结，仅在 Stage 4 启用，全程不参与采样与训练。</text>
+</svg>
