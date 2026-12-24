@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Data, artifacts, checkpoints & local caches
+*.safetensors
+*.bin
+*.pt
+*.gguf
+checkpoints/
+models/
+.cache/
+.tmp/
+
+# Logs & OS files
+*.log
+.DS_Store
+.env
+.env.local
