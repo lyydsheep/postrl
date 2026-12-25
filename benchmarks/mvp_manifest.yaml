@@ -1,0 +1,297 @@
+version: '1'
+tasks:
+- task_id: mcp-python-sdk-4163
+  repo: modelcontextprotocol/python-sdk
+  repo_url: https://github.com/modelcontextprotocol/python-sdk
+  license: MIT
+  source: real_pr
+  base_commit: 91bd7fcf1fe2e678104014b5704188204ceb5245
+  env_image: postrl-env/mcp-python-sdk:v1
+  test_cmd: pytest -v tests/server/test_transport_security.py
+  issue_text: 'Reject duplicate Host and Origin headers in TransportSecurityMiddleware
+
+
+    ## Summary
+
+
+    Reject requests carrying multiple `Host` (421) or `Origin` (403) headers in `TransportSecurityMiddleware.validate_request()`.
+
+
+    ## Motivation
+
+
+    `TransportSecurityMiddleware.validate_request()` previously inspected only `request.headers.get("host")`
+    and `request.headers.get("origin")`, which return the first occurrence and ignore
+    any additional `Host` or `Origin` header lines. Checking `request.headers.getlist(...)`
+    and rejecting duplicate `Host` or `Origin` headers removes header-order ambiguity
+    when requests pass through intermediaries or proxies.
+
+
+    ## Verification
+
+
+    - `uv run --frozen ruff format --check .` and `uv run --frozen ruff check .`
+
+    - `uv run --frozen pyright`
+
+    - `./scripts/test` (100.00% line and branch coverage, `strict-no-cover` clean)
+
+
+    `Session: pi --session 01a27e41-c8d2-73f1-b4eb-8327732ea2d0`'
+  test_patch: "diff --git a/tests/server/test_transport_security.py b/tests/server/test_transport_security.py\n\
+    index 4baa60f9f5..6caeeac886 100644\n--- a/tests/server/test_transport_security.py\n\
+    +++ b/tests/server/test_transport_security.py\n@@ -249,3 +249,29 @@ async def\
+    \ test_rejected_host_and_origin_headers_escape_control_characters_in_log\n \n\
+    \     assert \"Invalid Host header: 'evil\\\\r\\\\nFAKE: entry'\" in caplog.messages\n\
+    \     assert \"Invalid Origin header: 'http://evil\\\\x1b[31m'\" in caplog.messages\n\
+    +\n+\n+@pytest.mark.anyio\n+async def test_validate_request_rejects_duplicate_host_and_origin_headers()\
+    \ -> None:\n+    \"\"\"SDK-defined: repeated `Host` or `Origin` headers are rejected\
+    \ even when the first value is allowed.\"\"\"\n+    middleware = TransportSecurityMiddleware(SETTINGS)\n\
+    +    dup_host = Request(\n+        {\"type\": \"http\", \"method\": \"GET\", \"\
+    headers\": [(b\"host\", b\"good.example\"), (b\"host\", b\"evil.example\")]}\n\
+    +    )\n+    dup_origin = Request(\n+        {\n+            \"type\": \"http\"\
+    ,\n+            \"method\": \"GET\",\n+            \"headers\": [\n+         \
+    \       (b\"host\", b\"good.example\"),\n+                (b\"origin\", b\"http://good.example\"\
+    ),\n+                (b\"origin\", b\"http://evil.example\"),\n+            ],\n\
+    +        }\n+    )\n+\n+    host_response = await middleware.validate_request(dup_host)\n\
+    +    origin_response = await middleware.validate_request(dup_origin)\n+\n+   \
+    \ assert host_response is not None and host_response.status_code == 421\n+   \
+    \ assert origin_response is not None and origin_response.status_code == 403\n"
+  gold_patch: "diff --git a/src/mcp/server/transport_security.py b/src/mcp/server/transport_security.py\n\
+    index 6ebcc022e3..eaf8743d0d 100644\n--- a/src/mcp/server/transport_security.py\n\
+    +++ b/src/mcp/server/transport_security.py\n@@ -131,14 +131,22 @@ async def validate_request(self,\
+    \ request: Request, is_post: bool = False) -> Res\n             return None\n\
+    \ \n         # Validate Host header\n-        host = request.headers.get(\"host\"\
+    )\n-        if self.settings.validate_host and not self._validate_host(host):\n\
+    -            return Response(\"Invalid Host header\", status_code=421)\n+    \
+    \    if self.settings.validate_host:\n+            hosts = request.headers.getlist(\"\
+    host\")\n+            if len(hosts) > 1:\n+                logger.warning(\"Multiple\
+    \ Host headers in request\")\n+                return Response(\"Invalid Host\
+    \ header\", status_code=421)\n+            if not self._validate_host(hosts[0]\
+    \ if hosts else None):\n+                return Response(\"Invalid Host header\"\
+    , status_code=421)\n \n         # Validate Origin header\n-        origin = request.headers.get(\"\
+    origin\")\n-        if self.settings.validate_origin and not self._validate_origin(origin):\n\
+    -            return Response(\"Invalid Origin header\", status_code=403)\n+  \
+    \      if self.settings.validate_origin:\n+            origins = request.headers.getlist(\"\
+    origin\")\n+            if len(origins) > 1:\n+                logger.warning(\"\
+    Multiple Origin headers in request\")\n+                return Response(\"Invalid\
+    \ Origin header\", status_code=403)\n+            if not self._validate_origin(origins[0]\
+    \ if origins else None):\n+                return Response(\"Invalid Origin header\"\
+    , status_code=403)\n \n         return None\n \n"
+  fail_to_pass:
+  - tests/server/test_transport_security.py::test_validate_request_rejects_duplicate_host_and_origin_headers
+  pass_to_pass:
+  - tests/server/test_transport_security.py::test_validate_request_checks_host_then_origin
+  - tests/server/test_transport_security.py::test_validate_request_wildcard_port_needs_a_colon
+  - tests/server/test_transport_security.py::test_validate_request_skips_host_and_origin_when_protection_is_disabled
+  split: train
+  created_at: '2026-12-18T22:00:49Z'
+- task_id: mcp-python-sdk-4160
+  repo: modelcontextprotocol/python-sdk
+  repo_url: https://github.com/modelcontextprotocol/python-sdk
+  license: MIT
+  source: real_pr
+  base_commit: c84752bde9d6146fb281a78bf40dadfada8e0cd4
+  env_image: postrl-env/mcp-python-sdk:v1
+  test_cmd: pytest -v tests/shared/test_jsonrpc_dispatcher.py
+  issue_text: 'Ignore progress notifications whose integer values overflow float
+
+
+    ## Summary
+
+
+    Guard `float(progress)` and `float(total)` against `OverflowError` in `JSONRPCDispatcher._dispatch_notification()`.
+
+
+    ## Motivation
+
+
+    `JSONRPCDispatcher._dispatch_notification()` runs synchronously inside the receive
+    loop on the raw decoded `notifications/progress` dict. If a peer sends an integer
+    larger than `sys.float_info.max` (e.g. `10**400`) in `progress` or `total`, `float(...)`
+    raises an unhandled `OverflowError` that exits `run()` and tears down the session.
+
+
+    Ignoring progress notifications whose integer values overflow `float` keeps the
+    receive loop running while dropping only the malformed progress update.
+
+
+    ## Verification
+
+
+    - `uv run --frozen ruff format --check .` and `uv run --frozen ruff check .`
+
+    - `uv run --frozen pyright`
+
+    - `./scripts/test` (100.00% line and branch coverage, `strict-no-cover` clean)
+
+
+    `Session: pi --session 01a27e41-c8d2-73f1-b4eb-8327732ea2d0`'
+  test_patch: "diff --git a/tests/shared/test_jsonrpc_dispatcher.py b/tests/shared/test_jsonrpc_dispatcher.py\n\
+    index 5dd24ab0b0..16d087d69c 100644\n--- a/tests/shared/test_jsonrpc_dispatcher.py\n\
+    +++ b/tests/shared/test_jsonrpc_dispatcher.py\n@@ -2196,6 +2196,7 @@ async def\
+    \ test_progress_with_bool_token_or_bool_progress_does_not_fire_callback(\n   \
+    \  client: JSONRPCDispatcher[TransportContext] = JSONRPCDispatcher(s2c_recv, c2s_send)\n\
+    \     on_request, on_notify = echo_handlers(Recorder())\n     seen: list[float]\
+    \ = []\n+    seen_totals: list[float | None] = []\n     try:\n         async with\
+    \ anyio.create_task_group() as tg:\n             await tg.start(client.run, on_request,\
+    \ on_notify)\n@@ -2209,7 +2210,7 @@ async def respond_with_malformed_then_valid_progress()\
+    \ -> None:\n                     for params in (\n                         {\"\
+    progressToken\": True, \"progress\": 0.1},  # bool token\n                   \
+    \      {\"progressToken\": rid, \"progress\": True},  # bool progress\n-     \
+    \                   {\"progressToken\": rid, \"progress\": 0.5},  # valid\n+ \
+    \                       {\"progressToken\": rid, \"progress\": 0.5, \"total\"\
+    : True},  # valid progress, bool total -> None\n                     ):\n    \
+    \                     await s2c_send.send(\n                             SessionMessage(\n\
+    @@ -2224,6 +2225,7 @@ async def respond_with_malformed_then_valid_progress() ->\
+    \ None:\n \n                 async def on_progress(progress: float, total: float\
+    \ | None, message: str | None) -> None:\n                     seen.append(progress)\n\
+    +                    seen_totals.append(total)\n \n                 tg.start_soon(respond_with_malformed_then_valid_progress)\n\
+    \                 result = await client.send_raw_request(\"ping\", None, {\"on_progress\"\
+    : on_progress})\n@@ -2233,6 +2235,55 @@ async def on_progress(progress: float,\
+    \ total: float | None, message: str | None)\n         for s in (c2s_send, c2s_recv,\
+    \ s2c_send, s2c_recv):\n             s.close()\n     assert seen == [0.5]  # only\
+    \ the well-formed progress fired the callback\n+    assert seen_totals == [None]\
+    \  # bool total is treated as absent, not 1.0\n+\n+\n+@pytest.mark.anyio\n+async\
+    \ def test_progress_with_oversized_int_is_ignored_without_closing_session():\n\
+    +    \"\"\"Oversized integer `progress` or `total` values that overflow `float`\
+    \ are dropped without breaking the loop.\"\"\"\n+    c2s_send, c2s_recv = anyio.create_memory_object_stream[SessionMessage\
+    \ | Exception](32)\n+    s2c_send, s2c_recv = anyio.create_memory_object_stream[SessionMessage\
+    \ | Exception](32)\n+    client: JSONRPCDispatcher[TransportContext] = JSONRPCDispatcher(s2c_recv,\
+    \ c2s_send)\n+    on_request, on_notify = echo_handlers(Recorder())\n+    seen:\
+    \ list[float] = []\n+\n+    try:\n+        async with anyio.create_task_group()\
+    \ as tg:\n+            await tg.start(client.run, on_request, on_notify)\n+  \
+    \          with anyio.fail_after(5):\n+\n+                async def respond_with_overflow_then_valid_progress()\
+    \ -> None:\n+                    out = await c2s_recv.receive()\n+           \
+    \         assert isinstance(out, SessionMessage)\n+                    assert\
+    \ isinstance(out.message, JSONRPCRequest)\n+                    rid = out.message.id\n\
+    +                    for params in (\n+                        {\"progressToken\"\
+    : rid, \"progress\": 10**400},\n+                        {\"progressToken\": rid,\
+    \ \"progress\": 0.2, \"total\": 10**400},\n+                        {\"progressToken\"\
+    : rid, \"progress\": 0.5},\n+                    ):\n+                       \
+    \ await s2c_send.send(\n+                            SessionMessage(\n+      \
+    \                          message=JSONRPCNotification(\n+                   \
+    \                 jsonrpc=\"2.0\", method=\"notifications/progress\", params=params\n\
+    +                                )\n+                            )\n+        \
+    \                )\n+                    await s2c_send.send(\n+             \
+    \           SessionMessage(message=JSONRPCResponse(jsonrpc=\"2.0\", id=rid, result={\"\
+    ok\": True}))\n+                    )\n+\n+                async def on_progress(progress:\
+    \ float, total: float | None, message: str | None) -> None:\n+               \
+    \     seen.append(progress)\n+\n+                tg.start_soon(respond_with_overflow_then_valid_progress)\n\
+    +                result = await client.send_raw_request(\"ping\", None, {\"on_progress\"\
+    : on_progress})\n+                assert result == {\"ok\": True}\n+         \
+    \   tg.cancel_scope.cancel()\n+    finally:\n+        for s in (c2s_send, c2s_recv,\
+    \ s2c_send, s2c_recv):\n+            s.close()\n+    assert seen == [0.5]\n \n\
+    \ \n @pytest.mark.anyio\n"
+  gold_patch: "diff --git a/src/mcp/shared/jsonrpc_dispatcher.py b/src/mcp/shared/jsonrpc_dispatcher.py\n\
+    index e3a21a8f87..c732d88c18 100644\n--- a/src/mcp/shared/jsonrpc_dispatcher.py\n\
+    +++ b/src/mcp/shared/jsonrpc_dispatcher.py\n@@ -664,13 +664,21 @@ def _dispatch_notification(\n\
+    \                 ):\n                     total = msg.params.get(\"total\")\n\
+    \                     message = msg.params.get(\"message\")\n-               \
+    \     self._spawn(\n-                        _shielded_progress(pending.on_progress),\n\
+    -                        float(progress),\n-                        float(total)\
+    \ if isinstance(total, int | float) else None,\n-                        message\
+    \ if isinstance(message, str) else None,\n-                        sender_ctx=sender_ctx,\n\
+    -                    )\n+                    try:\n+                        progress_val\
+    \ = float(progress)\n+                        total_val = (\n+               \
+    \             float(total) if isinstance(total, int | float) and not isinstance(total,\
+    \ bool) else None\n+                        )\n+                    except OverflowError:\n\
+    +                        pass\n+                    else:\n+                 \
+    \       self._spawn(\n+                            _shielded_progress(pending.on_progress),\n\
+    +                            progress_val,\n+                            total_val,\n\
+    +                            message if isinstance(message, str) else None,\n\
+    +                            sender_ctx=sender_ctx,\n+                       \
+    \ )\n                 case _:\n                     pass\n         if run_notify_intercept(self._on_notify_intercept,\
+    \ msg.method, msg.params):\n"
+  fail_to_pass:
+  - tests/shared/test_jsonrpc_dispatcher.py::test_progress_with_oversized_int_is_ignored_without_closing_session
+  pass_to_pass:
+  - tests/shared/test_jsonrpc_dispatcher.py::test_concurrent_send_raw_requests_correlate_by_id_when_responses_arrive_out_of_order
+  - tests/shared/test_jsonrpc_dispatcher.py::test_handler_raising_exception_sends_generic_internal_error
+  - tests/shared/test_jsonrpc_dispatcher.py::test_peer_cancel_interrupt_mode_interrupts_handler_and_writes_no_response
+  split: train
+  created_at: '2026-12-18T21:14:00Z'
+- task_id: mcp-python-sdk-4170
+  repo: modelcontextprotocol/python-sdk
+  repo_url: https://github.com/modelcontextprotocol/python-sdk
+  license: MIT
+  source: real_pr
+  base_commit: dfbc83bdece482377d09d7b2f9befaa16d6f3a2f
+  env_image: postrl-env/mcp-python-sdk:v1
+  test_cmd: pytest -v tests/server/test_streamable_http_modern.py
+  issue_text: 'Decode modern Streamable HTTP bodies with pydantic_core.from_json()
+
+
+    ## Summary
+
+
+    Decode incoming 2026-07-28 Streamable HTTP request bodies with `pydantic_core.from_json()`
+    instead of `json.loads()` in `src/mcp/server/_streamable_http_modern.py` (matching
+    legacy `src/mcp/server/streamable_http.py`), using `recover_request_id(body)`
+    on `PARSE_ERROR`.
+
+
+    ## Motivation
+
+
+    `json.loads()` allows nesting depths beyond `pydantic_core`''s validation recursion
+    limit (255), causing deeply nested payloads in recursive `JSONValue` fields (such
+    as `clientCapabilities.extensions`) to unwind through tens of thousands of Pydantic
+    errors. `pydantic_core.from_json()` rejects excessive nesting in Rust before model
+    validation runs.
+
+
+    ## Verification
+
+
+    - `uv run --frozen ruff format --check .` and `uv run --frozen ruff check .`
+
+    - `uv run --frozen pyright`
+
+    - `./scripts/test` (100.00% line and branch coverage, `strict-no-cover` clean)
+
+
+    `Session: pi --session 01a27e41-c8d2-73f1-b4eb-8327732ea2d0`'
+  test_patch: "diff --git a/tests/server/test_streamable_http_modern.py b/tests/server/test_streamable_http_modern.py\n\
+    index 5ee907626c..a5cceb5e51 100644\n--- a/tests/server/test_streamable_http_modern.py\n\
+    +++ b/tests/server/test_streamable_http_modern.py\n@@ -1671,3 +1671,25 @@ def\
+    \ ping() -> str:\n     assert response.status_code == 200\n     assert {MCP_PROTOCOL_VERSION_HEADER.lower(),\
+    \ \"mcp-method\", \"mcp-name\"} <= set(looked_up)\n     assert not any(name.startswith(\"\
+    x-peer-\") for name in looked_up)\n+\n+\n+async def test_handle_modern_request_rejects_deeply_nested_json_with_parse_error()\
+    \ -> None:\n+    \"\"\"SDK-defined: bodies nested past pydantic-core's JSON recursion\
+    \ limit fail at JSON decoding with PARSE_ERROR.\"\"\"\n+    nested = \"[\" * 200\
+    \ + \"1\" + \"]\" * 200\n+    raw = (\n+        '{\"jsonrpc\":\"2.0\",\"id\":1,\"\
+    method\":\"server/discover\",\"params\":{\"_meta\":{'\n+        f'\"{PROTOCOL_VERSION_META_KEY}\"\
+    :\"{LATEST_MODERN_VERSION}\",'\n+        f'\"{CLIENT_CAPABILITIES_META_KEY}\"\
+    :{{\"extensions\":{{\"a/b\":{{\"x\":{nested}}}}}}}'\n+        \"}}}\"\n+    ).encode()\n\
+    +    async with _asgi_client(Server(\"test\")) as http:\n+        response = await\
+    \ http.post(\n+            \"/mcp\",\n+            content=raw,\n+           \
+    \ headers={\n+                \"content-type\": \"application/json\",\n+     \
+    \           MCP_METHOD_HEADER: \"server/discover\",\n+            },\n+      \
+    \  )\n+    assert response.status_code == 400\n+    assert response.json() ==\
+    \ {\"jsonrpc\": \"2.0\", \"id\": 1, \"error\": {\"code\": PARSE_ERROR, \"message\"\
+    : \"Parse error\"}}\n"
+  gold_patch: "diff --git a/src/mcp/server/_streamable_http_modern.py b/src/mcp/server/_streamable_http_modern.py\n\
+    index 437fcb36b5..a3b59572b1 100644\n--- a/src/mcp/server/_streamable_http_modern.py\n\
+    +++ b/src/mcp/server/_streamable_http_modern.py\n@@ -30,6 +30,7 @@\n \n import\
+    \ anyio\n import anyio.lowlevel\n+import pydantic_core\n from anyio.streams.memory\
+    \ import MemoryObjectSendStream\n from mcp_types import (\n     CLIENT_CAPABILITIES_META_KEY,\n\
+    @@ -448,10 +449,12 @@ async def handle_modern_request(\n         await Response(status_code=400)(scope,\
+    \ receive, send)\n         return\n     try:\n-        decoded = json.loads(body)\n\
+    -    except (ValueError, RecursionError):\n-        # Not just JSONDecodeError:\
+    \ oversized integer literals raise bare ValueError, deep nesting RecursionError.\n\
+    -        rej = JSONRPCError(jsonrpc=\"2.0\", id=None, error=ErrorData(code=PARSE_ERROR,\
+    \ message=\"Parse error\"))\n+        decoded = pydantic_core.from_json(body)\n\
+    +    except ValueError:\n+        # Rejects malformed JSON, oversized integer\
+    \ literals, and nesting past pydantic-core's recursion limit.\n+        rej =\
+    \ JSONRPCError(\n+            jsonrpc=\"2.0\", id=recover_request_id(body), error=ErrorData(code=PARSE_ERROR,\
+    \ message=\"Parse error\")\n+        )\n         await _write(rej, scope, receive,\
+    \ send)\n         return\n     if _is_notification_shaped(decoded):\n"
+  fail_to_pass:
+  - tests/server/test_streamable_http_modern.py::test_handle_modern_request_rejects_deeply_nested_json_with_parse_error
+  pass_to_pass:
+  - tests/server/test_streamable_http_modern.py::test_single_exchange_dispatch_context_has_no_back_channel
+  - tests/server/test_streamable_http_modern.py::test_handle_modern_request_rejects_non_post_with_http_405_and_allow_header
+  - tests/server/test_streamable_http_modern.py::test_handle_modern_request_acknowledges_a_notification_post_with_202_and_drops_it
+  split: blind_test
+  created_at: '2026-12-19T19:56:41Z'
