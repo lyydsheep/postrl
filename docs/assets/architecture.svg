@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 556" width="1168" height="556">
+  <rect width="1168" height="556" rx="14" fill="#ffffff" />
+  <text x="28.0" y="36.0" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="16.5" font-weight="600" fill="#1e1e1e">postrl — Stage 0 系统分层与数据流架构</text>
+  <text x="32.0" y="64.0" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#495057">运行时分层（Agent 与沙盒解耦）</text>
+  <text x="740.0" y="64.0" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#495057">数据契约与 SFT 门禁流</text>
+  <rect x="32" y="76" width="628" height="94" rx="12" fill="#e7f5ff" />
+  <path d="M 43.2 75.9 Q 346.6 76.5 648.5 75.9 Q 660.7 76.1 659.1 87.9 Q 659.0 124.0 661.0 157.6 Q 659.6 170.6 647.3 169.3 Q 345.3 169.7 44.3 171.0 Q 31.4 171.0 32.1 158.9 Q 32.7 122.3 32.3 87.2 Q 30.9 75.8 44.6 76.1" fill="none" stroke="#1971c2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 43.3 76.8 Q 346.9 75.4 647.9 76.3 Q 660.9 75.2 660.1 89.0 Q 660.2 123.5 660.6 158.0 Q 659.5 170.2 648.1 169.7 Q 346.8 169.7 44.0 170.6 Q 32.7 170.9 32.3 157.5 Q 32.8 123.9 32.5 88.6 Q 32.0 76.0 44.2 75.2" fill="none" stroke="#1971c2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="346.0" y="107.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">1. Agent Loop &amp; ACI</text>
+  <text x="346.0" y="132.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">工具集：search / read / edit / test / finish</text>
+  <text x="346.0" y="153.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">固定 harness_version 与步数预算，保证 v0 / v1 同口径对比</text>
+  <rect x="32" y="210" width="628" height="94" rx="12" fill="#f3f0ff" />
+  <path d="M 44.2 209.3 Q 347.0 210.9 647.9 210.4 Q 659.4 209.4 659.5 222.4 Q 659.4 258.0 659.1 291.3 Q 659.1 304.6 647.7 303.9 Q 345.6 304.3 43.8 303.4 Q 31.8 303.6 31.1 292.7 Q 32.4 257.4 32.8 221.8 Q 31.7 209.8 43.8 210.4" fill="none" stroke="#6741d9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 42.9 209.9 Q 346.1 209.7 646.9 210.5 Q 658.9 210.1 659.2 221.0 Q 659.3 256.0 659.2 292.4 Q 660.5 303.7 648.3 303.9 Q 346.0 304.8 43.6 304.8 Q 32.4 304.4 30.9 291.1 Q 31.0 256.7 33.0 222.8 Q 32.7 209.2 44.5 210.6" fill="none" stroke="#6741d9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="346.0" y="241.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">2. SandboxBackend Protocol</text>
+  <text x="346.0" y="266.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">统一接口：start / exec / read_file / write_file / get_diff / close</text>
+  <text x="346.0" y="287.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">输出截断（truncate_output）与结构化 ExecResult，解耦底层运行时</text>
+  <rect x="32" y="344" width="196" height="92" rx="12" fill="#fff9db" />
+  <path d="M 43.2 344.3 Q 129.3 344.5 216.2 343.7 Q 228.3 344.1 227.0 356.1 Q 228.3 390.0 228.8 424.5 Q 227.7 435.4 215.2 436.7 Q 130.4 436.2 43.9 436.0 Q 31.4 436.1 31.2 424.3 Q 32.3 390.4 31.4 355.1 Q 31.6 344.4 44.0 344.5" fill="none" stroke="#e67700" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 43.8 343.8 Q 130.9 343.3 215.4 344.2 Q 228.3 343.9 228.1 355.9 Q 228.4 390.9 228.7 424.3 Q 227.9 437.0 215.9 436.3 Q 130.8 436.4 43.8 436.5 Q 32.2 436.9 32.3 424.1 Q 33.0 390.1 31.8 357.0 Q 33.0 343.3 43.1 344.8" fill="none" stroke="#e67700" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="130.0" y="375.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">Docker / Colima</text>
+  <text x="130.0" y="400.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">本机首选</text>
+  <text x="130.0" y="421.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">按依赖版本聚合镜像</text>
+  <rect x="248" y="344" width="196" height="92" rx="12" fill="#fff9db" />
+  <path d="M 261.1 343.9 Q 346.5 344.5 431.4 343.1 Q 444.2 343.2 443.7 356.9 Q 444.8 389.2 443.1 423.4 Q 444.7 435.0 431.4 435.1 Q 345.2 436.1 259.3 435.8 Q 248.5 436.5 247.8 424.6 Q 248.2 390.7 247.4 355.7 Q 248.2 345.0 260.3 343.9" fill="none" stroke="#e67700" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 259.5 343.5 Q 345.4 345.1 432.9 344.9 Q 444.1 344.5 443.6 356.0 Q 443.2 389.8 443.5 423.1 Q 444.9 435.1 432.7 436.4 Q 345.1 436.0 261.1 437.1 Q 248.1 436.6 248.5 423.5 Q 248.1 390.2 247.8 356.7 Q 247.9 344.5 259.0 343.9" fill="none" stroke="#e67700" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="346.0" y="375.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">Modal</text>
+  <text x="346.0" y="400.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">云端并发</text>
+  <text x="346.0" y="421.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">批量采样与盲测扩展</text>
+  <rect x="464" y="344" width="196" height="92" rx="12" fill="#fff9db" />
+  <path d="M 477.0 344.8 Q 562.5 343.4 647.6 344.5 Q 660.7 342.9 659.3 356.9 Q 659.2 390.3 659.6 424.3 Q 660.8 436.2 647.8 435.6 Q 562.3 436.3 475.8 435.9 Q 464.1 435.5 463.3 424.2 Q 463.1 390.2 464.7 356.7 Q 463.5 343.8 476.9 343.7" fill="none" stroke="#e67700" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 477.1 343.3 Q 562.7 343.0 648.4 344.7 Q 660.1 344.3 660.9 357.1 Q 659.3 390.0 659.0 423.7 Q 659.2 435.3 648.3 435.1 Q 561.2 434.9 476.7 435.4 Q 463.1 436.3 464.5 424.3 Q 464.1 390.1 464.5 355.6 Q 464.8 344.4 476.8 344.9" fill="none" stroke="#e67700" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="562.0" y="375.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">Remote SSH</text>
+  <text x="562.0" y="400.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">远端 Linux</text>
+  <text x="562.0" y="421.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">复用同一沙盒协议</text>
+  <rect x="740" y="76" width="396" height="94" rx="12" fill="#e7f5ff" />
+  <path d="M 752.8 75.7 Q 938.6 77.0 1123.6 76.6 Q 1135.6 75.3 1135.7 88.6 Q 1135.2 123.4 1135.7 157.3 Q 1135.8 169.8 1123.9 170.8 Q 938.9 169.4 753.1 170.2 Q 741.0 170.7 740.1 157.5 Q 740.9 124.1 740.3 87.2 Q 740.7 76.6 752.8 77.0" fill="none" stroke="#1971c2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 753.0 76.5 Q 937.8 76.1 1124.0 76.6 Q 1136.3 76.7 1136.0 88.2 Q 1137.0 123.6 1136.9 158.4 Q 1135.2 169.8 1123.5 169.5 Q 937.2 169.1 752.0 170.6 Q 740.8 171.0 740.2 156.9 Q 739.3 122.0 740.8 87.6 Q 740.5 75.9 752.2 76.8" fill="none" stroke="#1971c2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="938.0" y="107.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">TaskManifest (YAML)</text>
+  <text x="938.0" y="132.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">train / blind_test 按仓库切分 · 锁定 base_commit</text>
+  <text x="938.0" y="153.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">输入 Agent Loop 采样与独立 clean eval 校验</text>
+  <rect x="740" y="210" width="396" height="94" rx="12" fill="#fff9db" />
+  <path d="M 752.5 210.9 Q 936.9 211.0 1124.7 209.0 Q 1136.7 210.7 1135.3 223.0 Q 1135.7 256.9 1136.3 292.4 Q 1136.5 303.5 1124.0 303.2 Q 937.5 304.0 751.1 303.7 Q 740.7 303.3 739.9 291.0 Q 740.5 256.1 739.3 222.5 Q 739.9 210.1 752.2 210.0" fill="none" stroke="#e67700" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 751.8 209.2 Q 937.2 209.3 1123.4 209.6 Q 1136.9 209.4 1135.2 221.5 Q 1135.2 257.7 1137.0 292.6 Q 1137.0 304.1 1123.9 303.7 Q 938.3 303.4 752.1 303.8 Q 740.4 304.8 740.3 291.2 Q 740.2 257.5 740.1 221.0 Q 739.1 210.1 752.5 210.0" fill="none" stroke="#e67700" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="938.0" y="241.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">Trajectory (JSONL)</text>
+  <text x="938.0" y="266.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">落盘 steps / final_patch / stop_reason</text>
+  <text x="938.0" y="287.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">绑定 EvalOutcome（resolved 与补丁及单测一致）</text>
+  <rect x="740" y="344" width="396" height="156" rx="12" fill="#ebfbee" />
+  <path d="M 751.4 344.2 Q 939.0 344.3 1124.0 343.6 Q 1135.2 345.1 1136.6 355.5 Q 1136.2 422.5 1136.9 487.5 Q 1135.6 499.3 1124.2 500.9 Q 938.5 499.2 751.7 499.1 Q 739.3 500.0 739.2 487.5 Q 739.4 421.8 740.8 355.4 Q 740.2 343.8 751.5 343.6" fill="none" stroke="#2f9e44" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 752.6 344.8 Q 938.5 344.9 1124.5 343.6 Q 1135.4 344.1 1136.2 356.6 Q 1136.9 422.7 1137.0 488.4 Q 1136.4 500.7 1124.0 500.7 Q 938.8 500.0 751.7 499.7 Q 740.2 500.1 740.0 487.8 Q 740.5 422.4 741.0 357.0 Q 738.9 343.8 752.5 344.1" fill="none" stroke="#2f9e44" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="938.0" y="376.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1e1e1e">ReviewRecord + SFT Gate</text>
+  <text x="938.0" y="402.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#2b8a3e">门禁函数：is_eligible_for_sft</text>
+  <text x="938.0" y="427.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#1e1e1e">仅放行：train + resolved + approved_for_sft</text>
+  <text x="938.0" y="452.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">blind_test 禁止标记为 approved_for_sft</text>
+  <text x="938.0" y="477.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#495057">失败样本归类至 FailureCategory（不自动入训）</text>
+  <rect x="32" y="454" width="628" height="46" rx="10" fill="#fff5f5" />
+  <path d="M 41.2 454.7 Q 346.8 453.7 649.5 453.3 Q 659.1 453.4 659.3 464.8 Q 659.3 476.3 660.9 490.9 Q 659.1 499.6 651.1 499.8 Q 346.3 500.4 42.3 499.0 Q 32.5 500.7 31.9 489.7 Q 32.5 478.1 33.0 463.3 Q 32.6 454.0 43.1 455.0" fill="none" stroke="#c92a2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" />
+  <path d="M 42.0 454.9 Q 346.8 453.1 649.8 455.0 Q 659.4 453.9 660.3 463.7 Q 660.6 476.3 660.2 490.1 Q 659.0 500.6 650.6 500.8 Q 345.3 500.1 41.2 500.5 Q 32.3 500.9 31.2 489.5 Q 31.1 477.9 32.3 463.2 Q 32.5 453.9 41.8 454.6" fill="none" stroke="#c92a2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" />
+  <text x="346.0" y="482.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#c92a2a">安全硬约束：默认 --network=none · 内存/CPU/PID 限额 · 超时熔断</text>
+  <path d="M 345.9 174.4 Q 345.5 190.5 346.0 205.9" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 345.7 174.7 Q 345.0 190.6 345.6 206.6" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 342.0 199.1 L 346.0 206.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 350.0 199.1 L 346.0 206.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <text x="358.0" y="194.0" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#495057">工具执行 / 读取与 Diff</text>
+  <path d="M 130.7 308.1 Q 129.9 323.3 130.1 340.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 129.9 308.0 Q 130.9 323.3 130.4 339.8" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 126.0 333.1 L 130.0 340.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 134.0 333.1 L 130.0 340.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 345.3 308.7 Q 346.2 324.3 345.6 340.7" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 346.0 307.9 Q 346.5 323.7 345.9 340.4" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 342.0 333.1 L 346.0 340.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 350.0 333.1 L 346.0 340.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 561.5 307.9 Q 561.6 324.2 562.5 339.9" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 561.7 308.1 Q 561.0 323.9 561.6 340.4" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 558.0 333.1 L 562.0 340.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 566.0 333.1 L 562.0 340.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <text x="358.0" y="328.0" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#495057">可插拔实现</text>
+  <path d="M 736.1 109.6 Q 700.0 110.2 663.7 109.7" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 736.0 110.4 Q 700.3 110.7 663.7 109.9" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 670.9 106.0 L 664.0 110.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 670.9 114.0 L 664.0 110.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <text x="700.0" y="100.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#495057">下发任务</text>
+  <path d="M 664.4 145.7 Q 681.4 145.9 700.6 145.6 Q 700.1 201.5 699.7 256.8 Q 717.7 257.3 736.1 257.3" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 664.2 145.7 Q 682.5 146.1 700.1 145.7 Q 699.7 202.1 700.3 257.5 Q 717.7 256.5 736.5 257.6" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 729.1 261.0 L 736.0 257.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 729.1 253.0 L 736.0 257.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <rect x="668" y="191" width="64" height="22" rx="6" fill="#ffffff" stroke="#dee2e6" stroke-width="1" />
+  <text x="700.0" y="206.0" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#495057">轨迹落盘</text>
+  <path d="M 938.0 174.0 Q 938.2 190.2 938.0 206.0" fill="none" stroke="#868e96" stroke-width="1.8" stroke-dasharray="6 5" stroke-linecap="round" />
+  <path d="M 934.0 199.1 L 938.0 206.0" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 942.0 199.1 L 938.0 206.0" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linecap="round" />
+  <text x="950.0" y="194.0" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#868e96">clean eval 测试校验</text>
+  <path d="M 938.1 308.7 Q 937.5 324.0 937.9 340.5" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 937.8 307.3 Q 938.0 324.2 937.9 339.9" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 934.0 333.1 L 938.0 340.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 942.0 333.1 L 938.0 340.0" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <text x="950.0" y="328.0" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#495057">人工审核与 SFT 门禁</text>
+  <text x="28.0" y="536.0" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#868e96">注：所有契约约束在 Pydantic 解析与 SFT 门禁层强制执行；盲测集仅用于独立评估，全程禁止入训。</text>
+</svg>
