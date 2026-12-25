@@ -1,0 +1,144 @@
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+from typing import Any
+from uuid import uuid4
+
+from postrl.agent.llm import LLMClient
+from postrl.agent.tools import TOOL_SCHEMAS, ToolDispatchResult, dispatch_tool
+from postrl.sandbox.base import SandboxBackend
+from postrl.schemas.task import TaskSpec
+from postrl.schemas.trajectory import StepRecord, StopReason, ToolCall, Trajectory
+
+HARNESS_VERSION = "0.1.0"
+
+SYSTEM_PROMPT = (
+    "You are a software engineering agent tasked with fixing a bug in a repository.\n"
+    "1. Use search_code and read_file to locate the root cause.\n"
+    "2. Use edit_file to apply a minimal fix in source code only; do not modify tests.\n"
+    "3. Use run_tests to verify your fix passes relevant tests without regressions.\n"
+    "4. Call finish with a concise summary once verified."
+)
+
+
+class AgentHarness:
+    def __init__(self, llm: LLMClient, max_steps: int = 15) -> None:
+        if max_steps < 1:
+            raise ValueError("max_steps must be >= 1")
+        self.llm = llm
+        self.max_steps = max_steps
+
+    def run(
+        self,
+        task: TaskSpec,
+        sandbox: SandboxBackend,
+        run_id: str | None = None,
+    ) -> Trajectory:
+        effective_run_id = run_id or uuid4().hex
+        messages: list[dict[str, Any]] = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {
+                "role": "user",
+                "content": f"Repository: {task.repo}\n\nIssue:\n{task.issue_text}",
+            },
+        ]
+
+        steps: list[StepRecord] = []
+        stop_reason = StopReason.MAX_STEPS
+
+        for step_idx in range(self.max_steps):
+            start_ts = time.monotonic()
+            response = self.llm.complete(messages, TOOL_SCHEMAS)
+            latency_ms = max(0, int((time.monotonic() - start_ts) * 1000))
+
+            if response.tool_call is None:
+                tool_call = ToolCall(name="__no_tool__", arguments={})
+                result = ToolDispatchResult(
+                    observation=(
+                        "Error: no tool call returned. "
+                        "Call one of the available tools or call finish when done."
+                    )
+                )
+                messages.append({"role": "assistant", "content": response.thought})
+                messages.append({"role": "user", "content": result.observation})
+            else:
+                tool_call = response.tool_call
+                result = dispatch_tool(sandbox, tool_call)
+                call_id = f"call_{step_idx}"
+                messages.append(
+                    {
+                        "role": "assistant",
+                        "content": response.thought,
+                        "tool_calls": [
+                            {
+                                "id": call_id,
+                                "type": "function",
+                                "function": {
+                                    "name": tool_call.name,
+                                    "arguments": json.dumps(tool_call.arguments, sort_keys=True),
+                                },
+                            }
+                        ],
+                    }
+                )
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": call_id,
+                        "name": tool_call.name,
+                        "content": result.observation,
+                    }
+                )
+
+            steps.append(
+                StepRecord(
+                    step_index=step_idx,
+                    thought=response.thought,
+                    tool_call=tool_call,
+                    observation=result.observation,
+                    truncated=result.truncated,
+                    exit_code=result.exit_code,
+                    latency_ms=latency_ms,
+                    prompt_tokens=response.prompt_tokens,
+                    completion_tokens=response.completion_tokens,
+                )
+            )
+
+            if result.finished:
+                stop_reason = StopReason.FINISHED
+                break
+
+        final_patch = sandbox.get_diff()
+        total_tokens = sum(step.prompt_tokens + step.completion_tokens for step in steps)
+        total_latency_ms = sum(step.latency_ms for step in steps)
+
+        return Trajectory(
+            run_id=effective_run_id,
+            task_id=task.task_id,
+            split=task.split,
+            model_version=self.llm.model_version,
+            harness_version=HARNESS_VERSION,
+            steps=steps,
+            final_patch=final_patch,
+            stop_reason=stop_reason,
+            total_tokens=total_tokens,
+            total_latency_ms=total_latency_ms,
+        )
+
+
+def save_trajectory_jsonl(trajectory: Trajectory, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(trajectory.model_dump_json() + "\n")
+
+
+def load_trajectories_jsonl(path: Path) -> list[Trajectory]:
+    trajectories: list[Trajectory] = []
+    with path.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            stripped = line.strip()
+            if stripped:
+                trajectories.append(Trajectory.model_validate_json(stripped))
+    return trajectories

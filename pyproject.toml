@@ -19,6 +19,9 @@ dev = [
     "ruff>=0.9,<1",
 ]
 
+[project.scripts]
+postrl = "postrl.cli:main"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/postrl"]
 

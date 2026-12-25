@@ -15,6 +15,7 @@ venv/
 *.gguf
 checkpoints/
 models/
+runs/
 .cache/
 .tmp/
 
