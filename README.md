@@ -23,18 +23,19 @@
 | 阶段 | 目标 | 状态 | 文档 |
 | :--- | :--- | :--- | :--- |
 | Stage 0 | 仓库初始化、沙盒方案选型、核心 Schema 与协议契约 | 已完成 | [系统架构与数据契约](docs/00_architecture.md) |
-| Stage 1 | 3 题最小闭环 MVP（沙盒实现 + Agent Harness + 轨迹落盘） | 待开始 | 待补充 |
+| Stage 1 | 3 题最小闭环 MVP（沙盒实现 + Agent Harness + 轨迹落盘 + 独立验收） | 已完成 | [Stage 1 最小闭环运行指南](docs/01_mvp_pipeline.md) |
 | Stage 2 | 正式训练与盲测划分、泄漏审计、Baseline 与 SFT（`v1`） | 待开始 | 待补充 |
 | Stage 3 | 盲测报告、版本化部署、回滚演练与分阶段教程 | 待开始 | 待补充 |
 
 ## 本地验证
 
-在仓库根目录运行以下命令安装依赖并执行契约测试：
+在仓库根目录运行以下命令安装依赖、执行全套测试并校验 3 题 MVP 清单：
 
 ```bash
 uv sync --extra dev
 uv run pytest -v
 uv run ruff check .
+uv run postrl verify-manifest benchmarks/mvp_manifest.yaml
 ```
 
 ## 文档与配图规范
