@@ -12,14 +12,18 @@ from postrl.sandbox.base import SandboxBackend
 from postrl.schemas.task import TaskSpec
 from postrl.schemas.trajectory import StepRecord, StopReason, ToolCall, Trajectory
 
-HARNESS_VERSION = "0.1.0"
+HARNESS_VERSION = "0.2.0"
 
 SYSTEM_PROMPT = (
     "You are a software engineering agent tasked with fixing a bug in a repository.\n"
+    "Environment: Python, project dependencies, and pytest are pre-installed on PATH "
+    "in an offline container. Run targeted tests directly with `pytest -q <test_file>`; "
+    "do not run `uv run` or install packages.\n"
+    "Workflow:\n"
     "1. Use search_code and read_file to locate the root cause.\n"
     "2. Use edit_file to apply a minimal fix in source code only; do not modify tests.\n"
-    "3. Use run_tests to verify your fix passes relevant tests without regressions.\n"
-    "4. Call finish with a concise summary once verified."
+    "3. Use run_tests with targeted pytest commands to verify your fix.\n"
+    "4. Call finish with a concise summary before the step budget runs out."
 )
 
 
@@ -53,19 +57,27 @@ class AgentHarness:
             response = self.llm.complete(messages, TOOL_SCHEMAS)
             latency_ms = max(0, int((time.monotonic() - start_ts) * 1000))
 
+            remaining = self.max_steps - step_idx - 1
+            budget_note = f"\n[step {step_idx + 1}/{self.max_steps}, {remaining} remaining]"
+
             if response.tool_call is None:
                 tool_call = ToolCall(name="__no_tool__", arguments={})
-                result = ToolDispatchResult(
-                    observation=(
-                        "Error: no tool call returned. "
-                        "Call one of the available tools or call finish when done."
-                    )
+                raw_obs = (
+                    "Error: no tool call returned. "
+                    "Call one of the available tools or call finish when done."
                 )
+                observation = f"{raw_obs}{budget_note}"
+                result = ToolDispatchResult(observation=observation)
                 messages.append({"role": "assistant", "content": response.thought})
-                messages.append({"role": "user", "content": result.observation})
+                messages.append({"role": "user", "content": observation})
             else:
                 tool_call = response.tool_call
                 result = dispatch_tool(sandbox, tool_call)
+                observation = (
+                    result.observation
+                    if result.finished
+                    else f"{result.observation}{budget_note}"
+                )
                 call_id = f"call_{step_idx}"
                 messages.append(
                     {
@@ -88,7 +100,7 @@ class AgentHarness:
                         "role": "tool",
                         "tool_call_id": call_id,
                         "name": tool_call.name,
-                        "content": result.observation,
+                        "content": observation,
                     }
                 )
 
@@ -97,7 +109,7 @@ class AgentHarness:
                     step_index=step_idx,
                     thought=response.thought,
                     tool_call=tool_call,
-                    observation=result.observation,
+                    observation=observation,
                     truncated=result.truncated,
                     exit_code=result.exit_code,
                     latency_ms=latency_ms,

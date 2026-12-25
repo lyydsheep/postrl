@@ -191,10 +191,11 @@ def test_happy_path_multiturn_loop_and_no_secret_leak() -> None:
     assert trajectory.task_id == task.task_id
     assert trajectory.split == task.split
     assert trajectory.model_version == "scripted-test-v1"
-    assert trajectory.harness_version == HARNESS_VERSION
+    assert trajectory.harness_version == HARNESS_VERSION == "0.2.0"
     assert trajectory.stop_reason is StopReason.FINISHED
     assert [s.step_index for s in trajectory.steps] == [0, 1, 2, 3, 4]
-    assert trajectory.steps[0].observation == "src/calc.py:1:def add(a, b):"
+    assert "src/calc.py:1:def add(a, b):" in trajectory.steps[0].observation
+    assert "[step 1/10, 9 remaining]" in trajectory.steps[0].observation
     assert "1: def add(a, b):" in trajectory.steps[1].observation
     assert "2:     return a - b" in trajectory.steps[1].observation
     assert "Successfully edited" in trajectory.steps[2].observation
