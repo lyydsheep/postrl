@@ -70,6 +70,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         base_url=args.base_url,
         temperature=args.temperature,
         model_version=args.model_version or args.model,
+        reasoning_effort=args.reasoning_effort,
     )
     harness = AgentHarness(llm=client, max_steps=args.max_steps)
 
@@ -162,6 +163,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_run.add_argument("--api-key-env", default="OPENAI_API_KEY", help="Env var holding API key.")
     p_run.add_argument("--temperature", type=float, default=0.0)
+    p_run.add_argument(
+        "--reasoning-effort",
+        default=None,
+        help="Optional reasoning_effort value (e.g. low, high, max) sent to the API.",
+    )
     p_run.add_argument("--max-steps", type=int, default=15)
     p_run.add_argument("--timeout", type=int, default=120)
     p_run.add_argument("--output-dir", default="runs/mvp", help="Directory for traces and reports.")

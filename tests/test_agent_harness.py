@@ -1,13 +1,17 @@
 from __future__ import annotations
 
 import difflib
+import http.client
 import io
 import json
 import shlex
+import urllib.error
 from pathlib import Path
 from types import TracebackType
 from typing import Any, Self
 from unittest.mock import patch
+
+import pytest
 
 from postrl.agent import (
     HARNESS_VERSION,
@@ -423,6 +427,7 @@ def test_openai_compatible_client_request_and_parsing() -> None:
         temperature=0.2,
         timeout_sec=45,
         model_version="gpt-4o-mini-2026",
+        reasoning_effort="max",
     )
     messages = [{"role": "user", "content": "Fix the bug"}]
 
@@ -441,6 +446,7 @@ def test_openai_compatible_client_request_and_parsing() -> None:
         "tools": TOOL_SCHEMAS,
         "tool_choice": "auto",
         "temperature": 0.2,
+        "reasoning_effort": "max",
     }
 
     assert resp.thought == "Let me read the file."
@@ -484,3 +490,109 @@ def test_openai_compatible_client_handles_invalid_tool_json() -> None:
     assert resp.tool_call.name == "edit_file"
     assert "__parse_error__" in resp.tool_call.arguments
     assert resp.tool_call.arguments["__raw_arguments__"] == "{not valid json"
+
+
+def test_raw_tool_call_extra_content_roundtrips_for_gemini_thought_signature() -> None:
+    raw_tc = {
+        "id": "call_gemini_99",
+        "type": "function",
+        "extra_content": {"google": {"thought_signature": "sig_abc123"}},
+        "function": {"name": "read_file", "arguments": '{"path": "src/a.py"}'},
+    }
+    sandbox = FakeSandbox(files={"src/a.py": "val = 1\n"})
+    llm = ScriptedLLMClient(
+        responses=[
+            LLMResponse(
+                thought="",
+                tool_call=ToolCall(name="read_file", arguments={"path": "src/a.py"}),
+                raw_tool_call=raw_tc,
+            ),
+            LLMResponse(
+                thought="Done",
+                tool_call=ToolCall(name="finish", arguments={"summary": "ok"}),
+            ),
+        ]
+    )
+
+    trajectory = AgentHarness(llm=llm, max_steps=5).run(_make_task(), sandbox)
+
+    assert trajectory.stop_reason is StopReason.FINISHED
+    turn2_messages = llm.recorded_messages[1]
+    assistant_msg = next(m for m in turn2_messages if m["role"] == "assistant")
+    tool_msg = next(m for m in turn2_messages if m["role"] == "tool")
+    assert assistant_msg["tool_calls"][0]["id"] == "call_gemini_99"
+    assert assistant_msg["tool_calls"][0]["extra_content"] == {
+        "google": {"thought_signature": "sig_abc123"}
+    }
+    assert tool_msg["tool_call_id"] == "call_gemini_99"
+
+
+def test_openai_compatible_client_retries_transient_errors_only() -> None:
+    attempts = 0
+
+    def flaky_urlopen(request: Any, timeout: int) -> _FakeHTTPResponse:
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            raise http.client.RemoteDisconnected("dropped")
+        if attempts == 2:
+            raise urllib.error.HTTPError(
+                request.full_url, 429, "Too Many Requests", hdrs={}, fp=io.BytesIO(b"rate limit")
+            )
+        body = {
+            "choices": [{"message": {"content": "recovered"}}],
+            "usage": {"prompt_tokens": 5, "completion_tokens": 2},
+        }
+        return _FakeHTTPResponse(json.dumps(body).encode("utf-8"))
+
+    client = OpenAICompatibleClient(
+        model="demo", api_key="k", max_retries=3, retry_backoff_sec=0.0
+    )
+    with patch("urllib.request.urlopen", side_effect=flaky_urlopen):
+        resp = client.complete(messages=[{"role": "user", "content": "hi"}], tools=TOOL_SCHEMAS)
+
+    assert attempts == 3
+    assert resp.thought == "recovered"
+
+    bad_attempts = 0
+
+    def bad_request_urlopen(request: Any, timeout: int) -> _FakeHTTPResponse:
+        nonlocal bad_attempts
+        bad_attempts += 1
+        raise urllib.error.HTTPError(
+            request.full_url, 400, "Bad Request", hdrs={}, fp=io.BytesIO(b"bad")
+        )
+
+    with (
+        patch("urllib.request.urlopen", side_effect=bad_request_urlopen),
+        pytest.raises(urllib.error.HTTPError),
+    ):
+        client.complete(messages=[{"role": "user", "content": "hi"}], tools=TOOL_SCHEMAS)
+
+    assert bad_attempts == 1
+
+
+def test_reasoning_content_roundtrips_for_thinking_models() -> None:
+    sandbox = FakeSandbox(files={"src/a.py": "val = 1\n"})
+    llm = ScriptedLLMClient(
+        responses=[
+            LLMResponse(
+                thought="",
+                reasoning_content="Need to inspect src/a.py first.",
+                tool_call=ToolCall(name="read_file", arguments={"path": "src/a.py"}),
+            ),
+            LLMResponse(
+                thought="All good.",
+                tool_call=ToolCall(name="finish", arguments={"summary": "ok"}),
+            ),
+        ]
+    )
+
+    trajectory = AgentHarness(llm=llm, max_steps=5).run(_make_task(), sandbox)
+
+    assert trajectory.stop_reason is StopReason.FINISHED
+    assert trajectory.steps[0].thought == "Need to inspect src/a.py first."
+    turn2_messages = llm.recorded_messages[1]
+    assistant_msg = next(m for m in turn2_messages if m["role"] == "assistant")
+    assert assistant_msg["reasoning_content"] == "Need to inspect src/a.py first."
+    assert assistant_msg["content"] == ""

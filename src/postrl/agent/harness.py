@@ -68,7 +68,13 @@ class AgentHarness:
                 )
                 observation = f"{raw_obs}{budget_note}"
                 result = ToolDispatchResult(observation=observation)
-                messages.append({"role": "assistant", "content": response.thought})
+                assistant_no_tool: dict[str, Any] = {
+                    "role": "assistant",
+                    "content": response.thought,
+                }
+                if response.reasoning_content is not None:
+                    assistant_no_tool["reasoning_content"] = response.reasoning_content
+                messages.append(assistant_no_tool)
                 messages.append({"role": "user", "content": observation})
             else:
                 tool_call = response.tool_call
@@ -78,23 +84,28 @@ class AgentHarness:
                     if result.finished
                     else f"{result.observation}{budget_note}"
                 )
-                call_id = f"call_{step_idx}"
-                messages.append(
-                    {
-                        "role": "assistant",
-                        "content": response.thought,
-                        "tool_calls": [
-                            {
-                                "id": call_id,
-                                "type": "function",
-                                "function": {
-                                    "name": tool_call.name,
-                                    "arguments": json.dumps(tool_call.arguments, sort_keys=True),
-                                },
-                            }
-                        ],
+                if response.raw_tool_call is not None:
+                    wire_tool_call = dict(response.raw_tool_call)
+                    call_id = str(wire_tool_call.get("id") or f"call_{step_idx}")
+                    wire_tool_call["id"] = call_id
+                else:
+                    call_id = f"call_{step_idx}"
+                    wire_tool_call = {
+                        "id": call_id,
+                        "type": "function",
+                        "function": {
+                            "name": tool_call.name,
+                            "arguments": json.dumps(tool_call.arguments, sort_keys=True),
+                        },
                     }
-                )
+                assistant_msg: dict[str, Any] = {
+                    "role": "assistant",
+                    "content": response.thought,
+                    "tool_calls": [wire_tool_call],
+                }
+                if response.reasoning_content is not None:
+                    assistant_msg["reasoning_content"] = response.reasoning_content
+                messages.append(assistant_msg)
                 messages.append(
                     {
                         "role": "tool",
@@ -104,10 +115,11 @@ class AgentHarness:
                     }
                 )
 
+            recorded_thought = response.thought or response.reasoning_content or ""
             steps.append(
                 StepRecord(
                     step_index=step_idx,
-                    thought=response.thought,
+                    thought=recorded_thought,
                     tool_call=tool_call,
                     observation=observation,
                     truncated=result.truncated,
