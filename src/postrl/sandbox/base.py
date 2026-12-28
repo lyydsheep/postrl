@@ -22,6 +22,7 @@ class SandboxConfig(BaseModel):
     pids_limit: int = Field(default=128, gt=0)
     default_timeout_sec: int = Field(default=60, gt=0)
     max_output_chars: int = Field(default=8000, gt=0)
+    strip_future_git_history: bool = True
 
 
 class ExecResult(BaseModel):

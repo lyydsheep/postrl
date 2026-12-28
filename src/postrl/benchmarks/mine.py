@@ -392,6 +392,7 @@ def mine_repo_tasks(
                 base_commit=effective_anchor,
                 default_timeout_sec=config.timeout_sec,
                 max_output_chars=2_000_000,
+                strip_future_git_history=False,
             )
         )
         for pr in candidates:

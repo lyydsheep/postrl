@@ -98,6 +98,16 @@ class DockerSandbox:
         self._container_id = container_id
         self._config = config
 
+        checkout_script = 'git reset --hard && git clean -fdx && git checkout --detach --force "$1"'
+        if config.strip_future_git_history:
+            checkout_script += (
+                ' && git for-each-ref --format="%(refname)"'
+                ' | while IFS= read -r ref; do [ -n "$ref" ] && git update-ref -d "$ref"; done'
+                " && rm -rf .git/logs .git/FETCH_HEAD .git/ORIG_HEAD .git/packed-refs"
+                " .git/rr-cache .git/objects/info/commit-graph .git/objects/info/commit-graphs"
+                " && git gc --prune=now -q"
+            )
+
         try:
             checkout_proc = subprocess.run(
                 [
@@ -108,7 +118,7 @@ class DockerSandbox:
                     container_id,
                     "sh",
                     "-c",
-                    'git reset --hard && git clean -fdx && git checkout --force "$1"',
+                    checkout_script,
                     "_",
                     config.base_commit,
                 ],

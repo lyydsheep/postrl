@@ -94,6 +94,27 @@ def test_start_checks_out_base_commit(sandbox_image: SandboxTestImage) -> None:
         assert head.stdout.strip() == sandbox_image.commit_1
 
 
+def test_start_strips_future_git_history_and_blocks_git_cheating(
+    sandbox_image: SandboxTestImage,
+) -> None:
+    config = SandboxConfig(image=sandbox_image.tag, base_commit=sandbox_image.commit_1)
+    with DockerSandbox() as sb:
+        sb.start(config)
+        refs = sb.exec("git for-each-ref")
+        assert refs.exit_code == 0
+        assert refs.stdout.strip() == ""
+
+        cat_future = sb.exec(f"git cat-file -e {sandbox_image.commit_2}")
+        assert cat_future.exit_code != 0
+
+        show_future = sb.exec(f"git show {sandbox_image.commit_2}")
+        assert show_future.exit_code != 0
+
+        fsck = sb.exec("git fsck --unreachable --no-reflogs")
+        assert fsck.exit_code == 0
+        assert fsck.stdout.strip() == ""
+
+
 def test_network_isolation_blocks_outbound_requests(sandbox_image: SandboxTestImage) -> None:
     config = SandboxConfig(
         image=sandbox_image.tag,
