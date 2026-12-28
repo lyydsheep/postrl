@@ -7,7 +7,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from postrl.agent import AgentHarness, OpenAICompatibleClient, save_trajectory_jsonl
+from postrl.agent import (
+    AgentHarness,
+    OpenAICompatibleClient,
+    load_trajectories_jsonl,
+    save_trajectory_jsonl,
+)
 from postrl.benchmarks import (
     MineConfig,
     audit_manifest_leakage,
@@ -19,7 +24,23 @@ from postrl.benchmarks import (
 )
 from postrl.evaluation import evaluate_patch
 from postrl.sandbox import DockerSandbox, SandboxConfig
-from postrl.schemas import TaskManifest, TaskSpec, Trajectory, load_manifest_yaml
+from postrl.schemas import (
+    ReviewRecord,
+    ReviewStatus,
+    TaskManifest,
+    TaskSpec,
+    Trajectory,
+    is_eligible_for_sft,
+    load_manifest_yaml,
+)
+from postrl.training import (
+    export_sft_dataset,
+    load_reviews_jsonl,
+    render_data_card_md,
+    save_review_jsonl,
+    summarize_trajectory_for_review,
+)
+from postrl.training.review import latest_reviews_by_run, parse_failure_categories
 
 
 def _filter_tasks(tasks: list[TaskSpec], split: str) -> list[TaskSpec]:
@@ -214,6 +235,80 @@ def _cmd_audit_leakage(args: argparse.Namespace) -> int:
     return 0 if report.passed else 1
 
 
+def _cmd_review_traces(args: argparse.Namespace) -> int:
+    trajectories = load_trajectories_jsonl(Path(args.trajectories))
+    reviews_path = Path(args.reviews)
+    existing = latest_reviews_by_run(load_reviews_jsonl(reviews_path))
+    pending = [t for t in trajectories if t.run_id not in existing]
+    if not pending:
+        print("All trajectories already reviewed.")
+        return 0
+
+    for idx, traj in enumerate(pending, start=1):
+        print(f"\n=== [{idx}/{len(pending)}] ===")
+        print(summarize_trajectory_for_review(traj))
+        prompt = "Action [a=approve_for_sft, r=regression_only, x=reject, s=skip, q=quit]: "
+        choice = input(prompt).strip().lower()
+        if choice == "q":
+            break
+        if choice == "s" or not choice:
+            continue
+        status_map = {
+            "a": ReviewStatus.APPROVED_FOR_SFT,
+            "r": ReviewStatus.REGRESSION_ONLY,
+            "x": ReviewStatus.REJECTED,
+        }
+        status = status_map.get(choice)
+        if status is None:
+            print("Invalid choice; skipping.")
+            continue
+        categories = []
+        if status is not ReviewStatus.APPROVED_FOR_SFT:
+            raw_cats = input("Failure categories (comma-separated, optional): ")
+            categories = parse_failure_categories(raw_cats)
+        note = input("Reviewer note (optional): ").strip()
+        record = ReviewRecord(
+            run_id=traj.run_id,
+            task_id=traj.task_id,
+            split=traj.split,
+            status=status,
+            failure_categories=categories,
+            reviewer=args.reviewer,
+            notes=note,
+        )
+        if status is ReviewStatus.APPROVED_FOR_SFT and not is_eligible_for_sft(traj, record):
+            print("Blocked by SFT gate: trajectory is not test-verified resolved=True.")
+            continue
+        save_review_jsonl(record, reviews_path)
+        print(f"Saved review ({status.value}) -> {reviews_path}")
+    return 0
+
+
+def _cmd_export_sft(args: argparse.Namespace) -> int:
+    manifest = load_manifest_yaml(Path(args.manifest))
+    tasks_by_id = {t.task_id: t for t in manifest.tasks}
+    trajectories = load_trajectories_jsonl(Path(args.trajectories))
+    reviews = load_reviews_jsonl(Path(args.reviews))
+    output_path = Path(args.output)
+    stats = export_sft_dataset(
+        trajectories,
+        reviews,
+        tasks_by_id,
+        output_path,
+        require_finished=not args.allow_unfinished,
+    )
+    if args.data_card:
+        card_path = Path(args.data_card)
+        card_path.parent.mkdir(parents=True, exist_ok=True)
+        card_path.write_text(render_data_card_md(stats, output_path), encoding="utf-8")
+        print(f"Wrote data card -> {card_path}")
+    print(
+        f"Exported {stats.exported_count}/{stats.total_trajectories} SFT examples "
+        f"(sha256={stats.output_sha256[:12]}) -> {output_path}"
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="postrl", description="Code repair agent pipeline CLI.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -269,6 +364,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_audit.add_argument("--report-out", default=None, help="Path to write Markdown report.")
     p_audit.add_argument("--splits-out", default=None, help="Path to write frozen splits.json.")
     p_audit.set_defaults(func=_cmd_audit_leakage)
+
+    p_review = sub.add_parser("review-traces", help="Interactively review trajectories for SFT.")
+    p_review.add_argument("trajectories", help="Path to trajectories.jsonl.")
+    p_review.add_argument("--reviews", required=True, help="Path to reviews.jsonl.")
+    p_review.add_argument("--reviewer", required=True, help="Human reviewer identifier.")
+    p_review.set_defaults(func=_cmd_review_traces)
+
+    p_export = sub.add_parser("export-sft", help="Export human-approved SFT JSONL and data card.")
+    p_export.add_argument("manifest", help="Path to manifest YAML.")
+    p_export.add_argument("--trajectories", required=True, help="Path to trajectories.jsonl.")
+    p_export.add_argument("--reviews", required=True, help="Path to reviews.jsonl.")
+    p_export.add_argument("--output", required=True, help="Output SFT JSONL path.")
+    p_export.add_argument("--data-card", default=None, help="Optional Markdown data card path.")
+    p_export.add_argument("--allow-unfinished", action="store_true")
+    p_export.set_defaults(func=_cmd_export_sft)
 
     return parser
 

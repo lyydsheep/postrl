@@ -1,0 +1,10 @@
+{
+  "postrl_sft_v1": {
+    "file_name": "sft_train.jsonl",
+    "formatting": "openai",
+    "columns": {
+      "messages": "messages",
+      "tools": "tools"
+    }
+  }
+}
