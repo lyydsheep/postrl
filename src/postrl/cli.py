@@ -4,6 +4,8 @@ import argparse
 import json
 import os
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -43,10 +45,37 @@ from postrl.training import (
 from postrl.training.review import latest_reviews_by_run, parse_failure_categories
 
 
-def _filter_tasks(tasks: list[TaskSpec], split: str) -> list[TaskSpec]:
-    if split == "all":
-        return tasks
-    return [t for t in tasks if t.split == split]
+def _filter_tasks(
+    tasks: list[TaskSpec],
+    split: str,
+    repo: str | None = None,
+) -> list[TaskSpec]:
+    filtered = tasks if split == "all" else [t for t in tasks if t.split == split]
+    if repo:
+        filtered = [t for t in filtered if t.repo == repo]
+    return filtered
+
+
+def _summary_row_from_trajectory(completed: Trajectory, repo: str = "") -> dict[str, Any]:
+    outcome = completed.outcome
+    return {
+        "task_id": completed.task_id,
+        "repo": repo,
+        "split": completed.split,
+        "run_id": completed.run_id,
+        "model_version": completed.model_version,
+        "harness_version": completed.harness_version,
+        "steps": len(completed.steps),
+        "stop_reason": completed.stop_reason.value,
+        "resolved": bool(outcome.resolved) if outcome else False,
+        "patch_applied": bool(outcome.patch_applied) if outcome else False,
+        "f2p": f"{outcome.f2p_passed}/{outcome.f2p_total}" if outcome else "0/0",
+        "p2p": f"{outcome.p2p_passed}/{outcome.p2p_total}" if outcome else "0/0",
+        "regression_count": outcome.regression_count if outcome else 0,
+        "total_tokens": completed.total_tokens,
+        "patch_path": outcome.patch_path if outcome else None,
+        "test_log_path": outcome.test_log_path if outcome else None,
+    }
 
 
 def _cmd_verify_manifest(args: argparse.Namespace) -> int:
@@ -84,14 +113,24 @@ def _cmd_run(args: argparse.Namespace) -> int:
         return 2
 
     manifest = load_manifest_yaml(Path(args.manifest))
-    tasks = _filter_tasks(manifest.tasks, args.split)
+    tasks = _filter_tasks(manifest.tasks, args.split, repo=args.repo)
     if not tasks:
-        print(f"No tasks matched split={args.split!r}.", file=sys.stderr)
+        print(f"No tasks matched split={args.split!r} repo={args.repo!r}.", file=sys.stderr)
         return 1
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     trajectories_path = output_dir / "trajectories.jsonl"
+
+    existing_trajs: list[Trajectory] = []
+    completed_ids: set[str] = set()
+    if args.resume and trajectories_path.exists():
+        existing_trajs = load_trajectories_jsonl(trajectories_path)
+        completed_ids = {t.task_id for t in existing_trajs}
+
+    pending_tasks = [t for t in tasks if t.task_id not in completed_ids]
+    if args.limit is not None:
+        pending_tasks = pending_tasks[: args.limit]
 
     client = OpenAICompatibleClient(
         model=args.model,
@@ -103,8 +142,12 @@ def _cmd_run(args: argparse.Namespace) -> int:
     )
     harness = AgentHarness(llm=client, max_steps=args.max_steps)
 
-    summary_rows: list[dict[str, Any]] = []
-    for task in tasks:
+    lock = threading.Lock()
+    repo_by_task = {t.task_id: t.repo for t in manifest.tasks}
+    new_trajs: list[Trajectory] = []
+    errors: list[tuple[str, str]] = []
+
+    def _run_one(task: TaskSpec) -> Trajectory:
         solve_cfg = SandboxConfig(
             image=task.env_image,
             base_commit=task.base_commit,
@@ -124,33 +167,40 @@ def _cmd_run(args: argparse.Namespace) -> int:
         completed = Trajectory.model_validate(
             {**traj.model_dump(), "outcome": outcome.model_dump()}
         )
-        save_trajectory_jsonl(completed, trajectories_path)
+        with lock:
+            save_trajectory_jsonl(completed, trajectories_path)
+            print(
+                f"{task.task_id}: resolved={outcome.resolved} steps={len(completed.steps)} "
+                f"stop={completed.stop_reason.value} "
+                f"f2p={outcome.f2p_passed}/{outcome.f2p_total} "
+                f"p2p={outcome.p2p_passed}/{outcome.p2p_total}",
+                flush=True,
+            )
+        return completed
 
-        summary_rows.append(
-            {
-                "task_id": task.task_id,
-                "split": task.split,
-                "run_id": completed.run_id,
-                "model_version": completed.model_version,
-                "harness_version": completed.harness_version,
-                "steps": len(completed.steps),
-                "stop_reason": completed.stop_reason.value,
-                "resolved": outcome.resolved,
-                "patch_applied": outcome.patch_applied,
-                "f2p": f"{outcome.f2p_passed}/{outcome.f2p_total}",
-                "p2p": f"{outcome.p2p_passed}/{outcome.p2p_total}",
-                "regression_count": outcome.regression_count,
-                "total_tokens": completed.total_tokens,
-                "patch_path": outcome.patch_path,
-                "test_log_path": outcome.test_log_path,
-            }
-        )
-        print(
-            f"{task.task_id}: resolved={outcome.resolved} steps={len(completed.steps)} "
-            f"f2p={outcome.f2p_passed}/{outcome.f2p_total} "
-            f"p2p={outcome.p2p_passed}/{outcome.p2p_total}"
-        )
+    workers = max(1, args.workers)
+    if workers == 1:
+        for task in pending_tasks:
+            try:
+                new_trajs.append(_run_one(task))
+            except Exception as exc:
+                errors.append((task.task_id, f"{type(exc).__name__}: {exc}"))
+                print(f"[ERROR] {task.task_id}: {type(exc).__name__}: {exc}", flush=True)
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            future_map = {pool.submit(_run_one, task): task for task in pending_tasks}
+            for future in as_completed(future_map):
+                task = future_map[future]
+                try:
+                    new_trajs.append(future.result())
+                except Exception as exc:
+                    errors.append((task.task_id, f"{type(exc).__name__}: {exc}"))
+                    print(f"[ERROR] {task.task_id}: {type(exc).__name__}: {exc}", flush=True)
 
+    all_trajs = existing_trajs + new_trajs
+    summary_rows = [
+        _summary_row_from_trajectory(t, repo=repo_by_task.get(t.task_id, "")) for t in all_trajs
+    ]
     resolved_count = sum(1 for row in summary_rows if row["resolved"])
     summary = {
         "manifest": str(args.manifest),
@@ -158,7 +208,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
         "model_version": client.model_version,
         "total": len(summary_rows),
         "resolved": resolved_count,
-        "resolve_rate": resolved_count / len(summary_rows),
+        "resolve_rate": (resolved_count / len(summary_rows)) if summary_rows else 0.0,
+        "errors": [{"task_id": tid, "error": err} for tid, err in errors],
         "tasks": summary_rows,
     }
     summary_path = output_dir / "summary.json"
@@ -167,7 +218,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         encoding="utf-8",
     )
     print(f"Summary: {resolved_count}/{len(summary_rows)} resolved -> {summary_path}")
-    return 0
+    return 0 if not errors else 1
 
 
 def _cmd_mine(args: argparse.Namespace) -> int:
@@ -322,6 +373,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_run = sub.add_parser("run", help="Run AgentHarness and clean-container evaluator.")
     p_run.add_argument("manifest", help="Path to manifest YAML.")
     p_run.add_argument("--split", choices=["train", "blind_test", "all"], default="train")
+    p_run.add_argument("--repo", default=None, help="Optional repository filter (owner/name).")
+    p_run.add_argument("--limit", type=int, default=None, help="Max pending tasks to execute.")
+    p_run.add_argument(
+        "--resume",
+        action="store_true",
+        help="Skip tasks already present in output-dir/trajectories.jsonl.",
+    )
+    p_run.add_argument("--workers", type=int, default=1, help="Concurrent task workers.")
     p_run.add_argument("--model", required=True, help="Model name for OpenAI-compatible API.")
     p_run.add_argument("--model-version", default=None, help="Version label recorded in traces.")
     p_run.add_argument(
