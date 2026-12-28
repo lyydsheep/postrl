@@ -8,10 +8,18 @@ from pathlib import Path
 from typing import Any
 
 from postrl.agent import AgentHarness, OpenAICompatibleClient, save_trajectory_jsonl
-from postrl.benchmarks import verify_manifest
+from postrl.benchmarks import (
+    MineConfig,
+    audit_manifest_leakage,
+    mine_repo_tasks,
+    render_leakage_report_md,
+    save_manifest_yaml,
+    verify_manifest,
+    write_splits_json,
+)
 from postrl.evaluation import evaluate_patch
 from postrl.sandbox import DockerSandbox, SandboxConfig
-from postrl.schemas import TaskSpec, Trajectory, load_manifest_yaml
+from postrl.schemas import TaskManifest, TaskSpec, Trajectory, load_manifest_yaml
 
 
 def _filter_tasks(tasks: list[TaskSpec], split: str) -> list[TaskSpec]:
@@ -141,6 +149,71 @@ def _cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_mine(args: argparse.Namespace) -> int:
+    output_path = Path(args.output)
+    existing_tasks: list[TaskSpec] = []
+    if args.append and output_path.exists():
+        existing_tasks = load_manifest_yaml(output_path).tasks
+
+    config = MineConfig(
+        repo=args.repo,
+        split=args.split,
+        env_image=args.env_image,
+        license=args.license,
+        target_count=args.target_count,
+        max_prs_to_scan=args.max_prs,
+        max_source_files=args.max_source_files,
+        max_patch_lines=args.max_patch_lines,
+        max_p2p=args.max_p2p,
+        timeout_sec=args.timeout,
+        require_fix_keyword=args.require_fix_keyword,
+    )
+    mined = mine_repo_tasks(
+        config,
+        DockerSandbox,
+        existing_task_ids={t.task_id for t in existing_tasks},
+        on_progress=lambda msg: print(msg, flush=True),
+    )
+    all_tasks = existing_tasks + mined
+    if not all_tasks:
+        print("No tasks mined.", file=sys.stderr)
+        return 1
+
+    manifest = TaskManifest(version="1", tasks=all_tasks)
+    save_manifest_yaml(manifest, output_path)
+    print(f"Saved {len(mined)} newly mined tasks ({len(all_tasks)} total) -> {output_path}")
+    return 0
+
+
+def _cmd_audit_leakage(args: argparse.Namespace) -> int:
+    manifest_path = Path(args.manifest)
+    manifest = load_manifest_yaml(manifest_path)
+    report = audit_manifest_leakage(
+        manifest,
+        issue_threshold=args.issue_threshold,
+        patch_threshold=args.patch_threshold,
+    )
+    md = render_leakage_report_md(report)
+    if args.report_out:
+        out_path = Path(args.report_out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(md, encoding="utf-8")
+        print(f"Wrote leakage report -> {out_path}")
+    if args.splits_out:
+        sha = write_splits_json(manifest, manifest_path, Path(args.splits_out))
+        print(f"Wrote frozen splits ({sha[:12]}) -> {args.splits_out}")
+
+    status = "PASS" if report.passed else "FAIL"
+    print(
+        f"[{status}] train={report.train_count} blind_test={report.blind_test_count} "
+        f"repo_overlap={len(report.repo_overlap)} commit_overlap={len(report.commit_overlap)} "
+        f"file_overlap={len(report.file_overlap)} "
+        f"flagged_issues={len(report.flagged_issue_pairs)} "
+        f"flagged_patches={len(report.flagged_patch_pairs)}"
+    )
+    return 0 if report.passed else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="postrl", description="Code repair agent pipeline CLI.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -172,6 +245,30 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--timeout", type=int, default=120)
     p_run.add_argument("--output-dir", default="runs/mvp", help="Directory for traces and reports.")
     p_run.set_defaults(func=_cmd_run)
+
+    p_mine = sub.add_parser("mine", help="Mine verified tasks from merged GitHub PRs.")
+    p_mine.add_argument("--repo", required=True, help="GitHub repo (owner/name).")
+    p_mine.add_argument("--split", choices=["train", "blind_test"], required=True)
+    p_mine.add_argument("--env-image", required=True, help="Shared Docker environment image.")
+    p_mine.add_argument("--license", default="MIT", help="Repository SPDX license.")
+    p_mine.add_argument("--target-count", type=int, default=25, help="Number of tasks to collect.")
+    p_mine.add_argument("--max-prs", type=int, default=150, help="Max merged PRs to scan.")
+    p_mine.add_argument("--max-source-files", type=int, default=6)
+    p_mine.add_argument("--max-patch-lines", type=int, default=400)
+    p_mine.add_argument("--max-p2p", type=int, default=15)
+    p_mine.add_argument("--timeout", type=int, default=120)
+    p_mine.add_argument("--require-fix-keyword", action="store_true")
+    p_mine.add_argument("--append", action="store_true", help="Append to existing output YAML.")
+    p_mine.add_argument("--output", required=True, help="Output manifest YAML path.")
+    p_mine.set_defaults(func=_cmd_mine)
+
+    p_audit = sub.add_parser("audit-leakage", help="Audit train/blind_test isolation and dupes.")
+    p_audit.add_argument("manifest", help="Path to manifest YAML.")
+    p_audit.add_argument("--issue-threshold", type=float, default=0.60)
+    p_audit.add_argument("--patch-threshold", type=float, default=0.70)
+    p_audit.add_argument("--report-out", default=None, help="Path to write Markdown report.")
+    p_audit.add_argument("--splits-out", default=None, help="Path to write frozen splits.json.")
+    p_audit.set_defaults(func=_cmd_audit_leakage)
 
     return parser
 
