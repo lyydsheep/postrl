@@ -15,6 +15,7 @@ venv/
 *.gguf
 checkpoints/
 models/
+saves/
 runs/
 training/sft_train.jsonl
 .cache/
