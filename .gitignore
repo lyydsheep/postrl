@@ -16,6 +16,7 @@ venv/
 checkpoints/
 models/
 runs/
+training/sft_train.jsonl
 .cache/
 .tmp/
 

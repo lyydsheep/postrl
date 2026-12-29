@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from postrl.agent.harness import SYSTEM_PROMPT
 from postrl.agent.tools import TOOL_SCHEMAS
+from postrl.sandbox.base import truncate_output
 from postrl.schemas.review import ReviewRecord, is_eligible_for_sft
 from postrl.schemas.task import TaskSpec
 from postrl.schemas.trajectory import StopReason, Trajectory
@@ -38,6 +39,7 @@ def trajectory_to_sft_example(
     task: TaskSpec,
     *,
     max_thought_chars: int = 4000,
+    max_observation_chars: int | None = None,
 ) -> dict[str, Any]:
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -52,9 +54,13 @@ def trajectory_to_sft_example(
         if len(thought) > max_thought_chars:
             thought = thought[:max_thought_chars] + "\n... [thought truncated]"
 
+        observation = step.observation
+        if max_observation_chars is not None and len(observation) > max_observation_chars:
+            observation, _ = truncate_output(observation, max_observation_chars)
+
         if step.tool_call.name == "__no_tool__":
             messages.append({"role": "assistant", "content": thought})
-            messages.append({"role": "user", "content": step.observation})
+            messages.append({"role": "user", "content": observation})
             continue
 
         call_id = f"call_{step.step_index}"
@@ -83,7 +89,7 @@ def trajectory_to_sft_example(
                 "role": "tool",
                 "tool_call_id": call_id,
                 "name": step.tool_call.name,
-                "content": step.observation,
+                "content": observation,
             }
         )
 
@@ -108,6 +114,7 @@ def export_sft_dataset(
     *,
     require_finished: bool = True,
     max_thought_chars: int = 4000,
+    max_observation_chars: int | None = None,
 ) -> SFTExportStats:
     by_run = latest_reviews_by_run(reviews)
     skipped_unreviewed = 0
@@ -145,7 +152,12 @@ def export_sft_dataset(
         seen_fingerprints.add(fingerprint)
 
         exported_rows.append(
-            trajectory_to_sft_example(traj, task, max_thought_chars=max_thought_chars)
+            trajectory_to_sft_example(
+                traj,
+                task,
+                max_thought_chars=max_thought_chars,
+                max_observation_chars=max_observation_chars,
+            )
         )
         repo_counts[task.repo] += 1
         model_counts[traj.model_version] += 1

@@ -348,6 +348,10 @@ def _cmd_export_sft(args: argparse.Namespace) -> int:
         tasks_by_id,
         output_path,
         require_finished=not args.allow_unfinished,
+        max_thought_chars=args.max_thought_chars,
+        max_observation_chars=(
+            args.max_observation_chars if args.max_observation_chars > 0 else None
+        ),
     )
     if args.data_card:
         card_path = Path(args.data_card)
@@ -443,6 +447,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_export.add_argument("--reviews", required=True, help="Path to reviews.jsonl.")
     p_export.add_argument("--output", required=True, help="Output SFT JSONL path.")
     p_export.add_argument("--data-card", default=None, help="Optional Markdown data card path.")
+    p_export.add_argument("--max-thought-chars", type=int, default=2000)
+    p_export.add_argument(
+        "--max-observation-chars",
+        type=int,
+        default=3000,
+        help="Head+tail cap per tool observation (0 disables compression).",
+    )
     p_export.add_argument("--allow-unfinished", action="store_true")
     p_export.set_defaults(func=_cmd_export_sft)
 

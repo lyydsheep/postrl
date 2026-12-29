@@ -214,3 +214,38 @@ def test_export_sft_enforces_strict_gate_and_deduplicates(tmp_path: Path) -> Non
     card = render_data_card_md(stats, out_path)
     assert stats.output_sha256 in card
     assert "Blind test examples exported | 0" in card
+
+
+def test_export_sft_compresses_long_observations_head_and_tail(tmp_path: Path) -> None:
+    tasks = {"fastapi-1": _make_task("fastapi-1", split="train")}
+    t_long = _make_traj("r-long", "fastapi-1", resolved=True)
+    long_obs = "HEAD_MARKER\n" + ("x" * 2000) + "\nTAIL_MARKER"
+    t_long = t_long.model_copy(
+        update={
+            "steps": [
+                t_long.steps[0].model_copy(update={"observation": long_obs}),
+                t_long.steps[1],
+            ]
+        }
+    )
+    review = ReviewRecord(
+        run_id="r-long",
+        task_id="fastapi-1",
+        split="train",
+        status=ReviewStatus.APPROVED_FOR_SFT,
+        reviewer="lyydsheep",
+    )
+    out_path = tmp_path / "sft_compressed.jsonl"
+    stats = export_sft_dataset(
+        [t_long],
+        [review],
+        tasks,
+        out_path,
+        max_observation_chars=200,
+    )
+    assert stats.exported_count == 1
+    row = json.loads(out_path.read_text(encoding="utf-8").splitlines()[0])
+    tool_obs = row["messages"][3]["content"]
+    assert len(tool_obs) <= 200
+    assert tool_obs.startswith("HEAD_MARKER")
+    assert tool_obs.endswith("TAIL_MARKER")
