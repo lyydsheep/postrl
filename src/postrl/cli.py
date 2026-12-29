@@ -140,7 +140,11 @@ def _cmd_run(args: argparse.Namespace) -> int:
         model_version=args.model_version or args.model,
         reasoning_effort=args.reasoning_effort,
     )
-    harness = AgentHarness(llm=client, max_steps=args.max_steps)
+    harness = AgentHarness(
+        llm=client,
+        max_steps=args.max_steps,
+        system_prompt_suffix=args.system_prompt_suffix,
+    )
 
     lock = threading.Lock()
     repo_by_task = {t.task_id: t.repo for t in manifest.tasks}
@@ -399,6 +403,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--reasoning-effort",
         default=None,
         help="Optional reasoning_effort value (e.g. low, high, max) sent to the API.",
+    )
+    p_run.add_argument(
+        "--system-prompt-suffix",
+        default="",
+        help=(
+            "Optional suffix appended to the system prompt "
+            "(for teacher sampling only; keep empty for frozen blind eval)."
+        ),
     )
     p_run.add_argument("--max-steps", type=int, default=15)
     p_run.add_argument("--timeout", type=int, default=120)

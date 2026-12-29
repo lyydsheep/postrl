@@ -596,3 +596,40 @@ def test_reasoning_content_roundtrips_for_thinking_models() -> None:
     assistant_msg = next(m for m in turn2_messages if m["role"] == "assistant")
     assert assistant_msg["reasoning_content"] == "Need to inspect src/a.py first."
     assert assistant_msg["content"] == ""
+
+
+def test_system_prompt_suffix_and_whitespace_thought_fallback() -> None:
+    from postrl.agent.harness import SYSTEM_PROMPT
+
+    sandbox = FakeSandbox(files={"src/a.py": "val = 1\n"})
+    suffix = "Before every tool call, state your hypothesis in 1-2 sentences."
+    llm = ScriptedLLMClient(
+        responses=[
+            LLMResponse(
+                thought="   \n",
+                reasoning_content="Inspecting src/a.py to check val.",
+                tool_call=ToolCall(name="read_file", arguments={"path": "src/a.py"}),
+            ),
+            LLMResponse(
+                thought="Done.",
+                tool_call=ToolCall(name="finish", arguments={"summary": "ok"}),
+            ),
+        ]
+    )
+
+    traj = AgentHarness(llm=llm, max_steps=5, system_prompt_suffix=suffix).run(
+        _make_task(), sandbox
+    )
+    assert llm.recorded_messages[0][0]["content"] == f"{SYSTEM_PROMPT}\n{suffix}"
+    assert traj.steps[0].thought == "Inspecting src/a.py to check val."
+
+    llm_default = ScriptedLLMClient(
+        responses=[
+            LLMResponse(
+                thought="Done.",
+                tool_call=ToolCall(name="finish", arguments={"summary": "ok"}),
+            )
+        ]
+    )
+    AgentHarness(llm=llm_default, max_steps=5).run(_make_task(), sandbox)
+    assert llm_default.recorded_messages[0][0]["content"] == SYSTEM_PROMPT

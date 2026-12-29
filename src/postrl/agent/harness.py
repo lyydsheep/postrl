@@ -28,11 +28,17 @@ SYSTEM_PROMPT = (
 
 
 class AgentHarness:
-    def __init__(self, llm: LLMClient, max_steps: int = 15) -> None:
+    def __init__(
+        self,
+        llm: LLMClient,
+        max_steps: int = 15,
+        system_prompt_suffix: str = "",
+    ) -> None:
         if max_steps < 1:
             raise ValueError("max_steps must be >= 1")
         self.llm = llm
         self.max_steps = max_steps
+        self.system_prompt_suffix = system_prompt_suffix.strip()
 
     def run(
         self,
@@ -41,8 +47,13 @@ class AgentHarness:
         run_id: str | None = None,
     ) -> Trajectory:
         effective_run_id = run_id or uuid4().hex
+        system_prompt = (
+            f"{SYSTEM_PROMPT}\n{self.system_prompt_suffix}"
+            if self.system_prompt_suffix
+            else SYSTEM_PROMPT
+        )
         messages: list[dict[str, Any]] = [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {
                 "role": "user",
                 "content": f"Repository: {task.repo}\n\nIssue:\n{task.issue_text}",
@@ -115,7 +126,10 @@ class AgentHarness:
                     }
                 )
 
-            recorded_thought = response.thought or response.reasoning_content or ""
+            recorded_thought = (
+                response.thought.strip()
+                or (response.reasoning_content.strip() if response.reasoning_content else "")
+            )
             steps.append(
                 StepRecord(
                     step_index=step_idx,

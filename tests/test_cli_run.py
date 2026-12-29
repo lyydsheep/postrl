@@ -61,3 +61,16 @@ def test_cli_run_parser_accepts_resume_limit_repo_workers() -> None:
     assert args.resume is True
     assert args.workers == 4
     assert args.reasoning_effort == "max"
+    assert args.system_prompt_suffix == ""
+
+    args_with_suffix = parser.parse_args(
+        [
+            "run",
+            "benchmarks/manifest.yaml",
+            "--model",
+            "opus",
+            "--system-prompt-suffix",
+            "Explain briefly before each tool call.",
+        ]
+    )
+    assert args_with_suffix.system_prompt_suffix == "Explain briefly before each tool call."
