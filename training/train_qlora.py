@@ -15,6 +15,7 @@ import hashlib
 import json
 import sys
 import time
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -78,7 +79,7 @@ def _make_render_ids(tokenizer: Any):
             add_generation_prompt=add_generation_prompt,
             enable_thinking=False,
         )
-        if isinstance(rendered, dict):
+        if isinstance(rendered, Mapping) or hasattr(rendered, "input_ids"):
             rendered = rendered["input_ids"]
         if hasattr(rendered, "tolist"):
             rendered = rendered.tolist()
