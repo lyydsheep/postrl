@@ -1,0 +1,83 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "postrl",
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 28,
+      "y": 16,
+      "width": 520,
+      "height": 24,
+      "text": "Stage 2 — 数据准入、人工审核与云端 QLoRA 训推对齐",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "box1",
+      "type": "rectangle",
+      "x": 28,
+      "y": 56,
+      "width": 188,
+      "height": 106,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "solid",
+      "roughness": 1
+    },
+    {
+      "id": "box2",
+      "type": "rectangle",
+      "x": 258,
+      "y": 56,
+      "width": 210,
+      "height": 106,
+      "strokeColor": "#e67700",
+      "backgroundColor": "#fff9db",
+      "fillStyle": "solid",
+      "roughness": 1
+    },
+    {
+      "id": "box3",
+      "type": "rectangle",
+      "x": 510,
+      "y": 56,
+      "width": 224,
+      "height": 106,
+      "strokeColor": "#6741d9",
+      "backgroundColor": "#f3f0ff",
+      "fillStyle": "solid",
+      "roughness": 1
+    },
+    {
+      "id": "box4",
+      "type": "rectangle",
+      "x": 776,
+      "y": 56,
+      "width": 276,
+      "height": 106,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "solid",
+      "roughness": 1
+    },
+    {
+      "id": "tunnel",
+      "type": "rectangle",
+      "x": 28,
+      "y": 196,
+      "width": 1024,
+      "height": 72,
+      "strokeColor": "#868e96",
+      "backgroundColor": "#f8f9fa",
+      "fillStyle": "solid",
+      "strokeStyle": "dashed",
+      "roughness": 1
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  }
+}

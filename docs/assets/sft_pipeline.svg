@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 310" width="1080" height="310">
+  <rect width="1080" height="310" rx="14" fill="#ffffff" />
+  <text x="28" y="34" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1e1e1e">Stage 2 — 数据准入、人工审核与云端 QLoRA 训推对齐</text>
+
+  <!-- Box 1: 7 Repos / 160 Tasks -->
+  <rect x="28" y="56" width="188" height="106" rx="12" fill="#e7f5ff" />
+  <path d="M 40 55.4 Q 122 56.5 204 55.3 Q 216 56.0 216 68 Q 215.5 109 216.2 150 Q 216 162 204 162.3 Q 122 161.4 40 162.1 Q 28 162 28.2 150 Q 27.6 109 28.4 68 Q 28 56 40 55.4" fill="none" stroke="#1971c2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="122" y="84" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#1e1e1e">1. 跨仓题库 (160 题)</text>
+  <text x="122" y="108" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">train 119 (4 仓) / blind 41 (3 仓)</text>
+  <text x="122" y="128" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">Repo Split + 3-gram 查重</text>
+  <text x="122" y="148" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1971c2">7 共用镜像 · 清除未来 git</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 222 109 Q 238 108.5 252 109.2" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 245 105 L 253 109.2 L 245 113.4" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Box 2: Teacher Sampling & Human Review -->
+  <rect x="258" y="56" width="210" height="106" rx="12" fill="#fff9db" />
+  <path d="M 270 55.6 Q 363 56.8 456 55.4 Q 468 56 468.2 68 Q 467.6 109 468.1 150 Q 468 162 456 162.4 Q 363 161.6 270 162.2 Q 258 162 258.3 150 Q 257.8 109 258.2 68 Q 258 56 270 55.6" fill="none" stroke="#e67700" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="363" y="84" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#1e1e1e">2. 教师采样 + 人工审核</text>
+  <text x="363" y="108" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">119 条全量审核 (0 漏审)</text>
+  <text x="363" y="128" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#2f9e44">39 条通过 (resolved + approved)</text>
+  <text x="363" y="148" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#c92a2a">80 条拒绝 (不自动入训)</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 474 109 Q 490 109.5 504 109" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 497 105 L 505 109 L 497 113.2" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Box 3: Template & Masking -->
+  <rect x="510" y="56" width="224" height="106" rx="12" fill="#f3f0ff" />
+  <path d="M 522 55.5 Q 622 56.6 722 55.4 Q 734 56 734.2 68 Q 733.5 109 734.1 150 Q 734 162 722 162.3 Q 622 161.4 522 162.2 Q 510 162 510.2 150 Q 509.7 109 510.4 68 Q 510 56 522 55.5" fill="none" stroke="#6741d9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="622" y="84" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#1e1e1e">3. 压缩与 Loss Masking</text>
+  <text x="622" y="108" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">工具观测头尾截断 &lt;= 3000 字符</text>
+  <text x="622" y="128" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">Qwen3.5 原生模板 (thinking=false)</text>
+  <text x="622" y="148" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#6741d9">仅 Assistant 回合算 loss (-100 掩码)</text>
+
+  <!-- Arrow 3->4 -->
+  <path d="M 740 109 Q 756 108.6 770 109" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 763 105 L 771 109 L 763 113.2" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Box 4: Cloud A100 QLoRA & vLLM -->
+  <rect x="776" y="56" width="276" height="106" rx="12" fill="#ebfbee" />
+  <path d="M 788 55.6 Q 914 56.5 1040 55.4 Q 1052 56 1052.2 68 Q 1051.6 109 1052.1 150 Q 1052 162 1040 162.4 Q 914 161.6 788 162.2 Q 776 162 776.3 150 Q 775.8 109 776.2 68 Q 776 56 788 55.6" fill="none" stroke="#2f9e44" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="914" y="84" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#1e1e1e">4. 云端 A100 QLoRA + vLLM</text>
+  <text x="914" y="108" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">Qwen3.5-9B (NF4 r=32, 16k 上下文)</text>
+  <text x="914" y="128" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">适配 DeltaNet + Full Attn + MLP 全 32 层</text>
+  <text x="914" y="148" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#2f9e44">vLLM 同进程托管 v0 + LoRA v1</text>
+
+  <!-- Bottom Architecture Bar: SSH Tunnel to Local Mac Sandboxes -->
+  <rect x="28" y="196" width="1024" height="72" rx="12" fill="#f8f9fa" />
+  <path d="M 40 195.6 Q 540 196.4 1040 195.5 Q 1052 196 1052 208 Q 1051.7 232 1052.1 256 Q 1052 268 1040 268.2 Q 540 267.5 40 268.3 Q 28 268 28.2 256 Q 27.8 232 28.3 208 Q 28 196 40 195.6" fill="none" stroke="#868e96" stroke-width="1.6" stroke-dasharray="6 5" />
+  <text x="540" y="224" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#1e1e1e">云端推理 + 本地沙盒解耦架构（SSH 端口转发 localhost:8000）</text>
+  <text x="540" y="249" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">云端 A100 专注 GPU 训练与 vLLM 推理 · 本地 Mac 复用已构建的 7 个断网 Colima 容器执行代码与 pytest 验收（零宿主机执行，免镜像上传）</text>
+
+  <!-- Vertical connector between Box 4 and Bottom Bar -->
+  <path d="M 914 166 L 914 191" fill="none" stroke="#2f9e44" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 910 185 L 914 192 L 918 185" fill="none" stroke="#2f9e44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+  <text x="28" y="294" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#868e96">注：blind_test（click / typer / loguru 共 41 题）全程与训练隔离，仅用于 v0 与 v1 的同口径盲测对比。</text>
+</svg>
