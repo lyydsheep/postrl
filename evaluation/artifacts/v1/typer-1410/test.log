@@ -1,0 +1,123 @@
+$ pytest -v tests/test_rich_utils.py tests/test_tutorial/test_arguments/test_help/test_tutorial006.py tests/test_tutorial/test_commands/test_help/test_tutorial007.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.6.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: xdist-3.8.0, sugar-1.1.1, cov-7.1.0
+collecting ... collected 28 items
+
+tests/test_rich_utils.py::test_rich_utils_click_rewrapp PASSED           [  3%]
+tests/test_rich_utils.py::test_rich_help_no_commands PASSED              [  7%]
+tests/test_rich_utils.py::test_rich_doesnt_print_None_default PASSED     [ 10%]
+tests/test_rich_utils.py::test_rich_markup_import_regression PASSED      [ 14%]
+tests/test_rich_utils.py::test_metavar_highlighter[[ARGS]] FAILED        [ 17%]
+tests/test_rich_utils.py::test_metavar_highlighter[[ARGS]...] FAILED     [ 21%]
+tests/test_rich_utils.py::test_make_rich_text_with_ansi_escape_sequences PASSED [ 25%]
+tests/test_rich_utils.py::test_make_rich_text_with_typer_style_in_help PASSED [ 28%]
+tests/test_rich_utils.py::test_help_table_alignment_with_styled_text PASSED [ 32%]
+tests/test_rich_utils.py::test_rich_help_metavar FAILED                  [ 35%]
+tests/test_tutorial/test_arguments/test_help/test_tutorial006.py::test_help[None-tutorial006_py310] PASSED [ 39%]
+tests/test_tutorial/test_arguments/test_help/test_tutorial006.py::test_help[None-tutorial006_an_py310] PASSED [ 42%]
+tests/test_tutorial/test_arguments/test_help/test_tutorial006.py::test_help[rich-tutorial006_py310] PASSED [ 46%]
+tests/test_tutorial/test_arguments/test_help/test_tutorial006.py::test_help[rich-tutorial006_an_py310] PASSED [ 50%]
+tests/test_tutorial/test_arguments/test_help/test_tutorial006.py::test_call_arg[None-tutorial006_py310] PASSED [ 53%]
+tests/test_tutorial/test_arguments/test_help/test_tutorial006.py::test_call_arg[None-tutorial006_an_py310] PASSED [ 57%]
+tests/test_tutorial/test_arguments/test_help/test_tutorial006.py::test_call_arg[rich-tutorial006_py310] PASSED [ 60%]
+tests/test_tutorial/test_arguments/test_help/test_tutorial006.py::test_call_arg[rich-tutorial006_an_py310] PASSED [ 64%]
+tests/test_tutorial/test_arguments/test_help/test_tutorial006.py::test_script[tutorial006_py310] PASSED [ 67%]
+tests/test_tutorial/test_arguments/test_help/test_tutorial006.py::test_script[tutorial006_an_py310] PASSED [ 71%]
+tests/test_tutorial/test_commands/test_help/test_tutorial007.py::test_main_help[tutorial007_py310] PASSED [ 75%]
+tests/test_tutorial/test_commands/test_help/test_tutorial007.py::test_main_help[tutorial007_an_py310] PASSED [ 78%]
+tests/test_tutorial/test_commands/test_help/test_tutorial007.py::test_create_help[tutorial007_py310] PASSED [ 82%]
+tests/test_tutorial/test_commands/test_help/test_tutorial007.py::test_create_help[tutorial007_an_py310] PASSED [ 85%]
+tests/test_tutorial/test_commands/test_help/test_tutorial007.py::test_call[tutorial007_py310] PASSED [ 89%]
+tests/test_tutorial/test_commands/test_help/test_tutorial007.py::test_call[tutorial007_an_py310] PASSED [ 92%]
+tests/test_tutorial/test_commands/test_help/test_tutorial007.py::test_script[tutorial007_py310] PASSED [ 96%]
+tests/test_tutorial/test_commands/test_help/test_tutorial007.py::test_script[tutorial007_an_py310] PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_metavar_highlighter[[ARGS]] _______________________
+
+input_text = '[ARGS]'
+
+    @needs_rich
+    @pytest.mark.parametrize("input_text", ["[ARGS]", "[ARGS]..."])
+    def test_metavar_highlighter(input_text: str):
+        """
+        Test that the TypesHighlighter (used to be the MetavarHighlighter) works correctly.
+        cf PR 1508
+        """
+>       from typer.rich_utils import (
+            STYLE_TYPES_SEPARATOR,
+            Text,
+            _get_rich_console,
+            types_highlighter,
+        )
+E       ImportError: cannot import name 'STYLE_TYPES_SEPARATOR' from 'typer.rich_utils' (/testbed/typer/rich_utils.py)
+
+tests/test_rich_utils.py:114: ImportError
+_____________________ test_metavar_highlighter[[ARGS]...] ______________________
+
+input_text = '[ARGS]...'
+
+    @needs_rich
+    @pytest.mark.parametrize("input_text", ["[ARGS]", "[ARGS]..."])
+    def test_metavar_highlighter(input_text: str):
+        """
+        Test that the TypesHighlighter (used to be the MetavarHighlighter) works correctly.
+        cf PR 1508
+        """
+>       from typer.rich_utils import (
+            STYLE_TYPES_SEPARATOR,
+            Text,
+            _get_rich_console,
+            types_highlighter,
+        )
+E       ImportError: cannot import name 'STYLE_TYPES_SEPARATOR' from 'typer.rich_utils' (/testbed/typer/rich_utils.py)
+
+tests/test_rich_utils.py:114: ImportError
+____________________________ test_rich_help_metavar ____________________________
+
+    def test_rich_help_metavar():
+        app = typer.Typer(rich_markup_mode="rich")
+    
+        @app.command()
+        def main(
+            *,
+            arg1: int,
+            arg2: int = 42,
+            arg3: int = typer.Argument(...),
+            arg4: int = typer.Argument(42),
+            arg5: int = typer.Option(...),
+            arg6: int = typer.Option(42),
+            arg7: int = typer.Argument(42, metavar="meta7"),
+            arg8: int = typer.Argument(metavar="ARG8"),
+            arg9: int = typer.Argument(metavar="arg9"),
+        ):
+            pass  # pragma: no cover
+    
+        result = runner.invoke(app, ["--help"])
+        assert "Usage: main [OPTIONS] ARG1 ARG3 [ARG4] [meta7] ARG8 arg9" in result.stdout
+    
+        out_nospace = result.stdout.replace(" ", "")
+    
+        # arguments
+        assert "arg1INTEGER" in out_nospace
+        assert "arg3INTEGER" in out_nospace
+>       assert "[arg4]INTEGER" in out_nospace
+E       AssertionError: assert '[arg4]INTEGER' in '\nUsage:main[OPTIONS]ARG1ARG3[ARG4][meta7]ARG8arg9\n\n╭─Arguments──────────────────────────────────────────────────────────────────╮\n│*arg1INTEGER[required]│\n│*arg3INTEGER[required]│\n│arg4[ARG4][default:42]│\n│arg7[meta7][default:42]│\n│*arg8INTEGER[required]│\n│*arg9arg9[required]│\n╰──────────────────────────────────────────────────────────────────────────────╯\n╭─Options────────────────────────────────────────────────────────────────────╮\n│--arg2INTEGER[default:42]│\n│*--arg5INTEGER[required]│\n│--arg6INTEGER[default:42]│\n│--install-completionInstallcompletionforthecurrent│\n│shell.│\n│--show-completionShowcompletionforthecurrent│\n│shell,tocopyitorcustomizethe│\n│installation.│\n│--helpShowthismessageandexit.│\n╰──────────────────────────────────────────────────────────────────────────────╯\n\n'
+
+tests/test_rich_utils.py:253: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_rich_utils.py::test_metavar_highlighter[[ARGS]] - ImportErr...
+FAILED tests/test_rich_utils.py::test_metavar_highlighter[[ARGS]...] - Import...
+FAILED tests/test_rich_utils.py::test_rich_help_metavar - AssertionError: ass...
+========================= 3 failed, 25 passed in 3.10s =========================
+
+--- stderr ---
+

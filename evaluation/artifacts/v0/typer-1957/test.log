@@ -1,0 +1,46 @@
+$ pytest -v tests/test_core.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 0
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.6.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: xdist-3.8.0, sugar-1.1.1, cov-7.1.0
+collecting ... collected 28 items
+
+tests/test_core.py::test_human_readable_name PASSED                      [  3%]
+tests/test_core.py::test_parameter_metavar PASSED                        [  7%]
+tests/test_core.py::test_parameter_nargs_gt_1 PASSED                     [ 10%]
+tests/test_core.py::test_parameter_constructor PASSED                    [ 14%]
+tests/test_core.py::test_option_error_hint PASSED                        [ 17%]
+tests/test_core.py::test_group_init PASSED                               [ 21%]
+tests/test_core.py::test_group_result_callback[False] PASSED             [ 25%]
+tests/test_core.py::test_group_result_callback[True] PASSED              [ 28%]
+tests/test_core.py::test_group_add_command PASSED                        [ 32%]
+tests/test_core.py::test_group_click_resolve_command PASSED              [ 35%]
+tests/test_core.py::test_option_resolve_envvar[APP_NAME-None-True-my-precious] PASSED [ 39%]
+tests/test_core.py::test_option_resolve_envvar[None-APP-True-my-precious] PASSED [ 42%]
+tests/test_core.py::test_option_resolve_envvar[None-None-False-None] PASSED [ 46%]
+tests/test_core.py::test_option_resolve_envvar_list PASSED               [ 50%]
+tests/test_core.py::test_context_auto_envvar PASSED                      [ 53%]
+tests/test_core.py::test_context_with_resource PASSED                    [ 57%]
+tests/test_core.py::test_context_find_root PASSED                        [ 60%]
+tests/test_core.py::test_context_find_object PASSED                      [ 64%]
+tests/test_core.py::test_context_lookup_default_callable PASSED          [ 67%]
+tests/test_core.py::test_context_abort PASSED                            [ 71%]
+tests/test_core.py::test_command_help_disabled PASSED                    [ 75%]
+tests/test_core.py::test_command_help_deprecated PASSED                  [ 78%]
+tests/test_core.py::test_split_opt[--verbose----verbose] PASSED          [ 82%]
+tests/test_core.py::test_split_opt[//verbose-//-verbose] PASSED          [ 85%]
+tests/test_core.py::test_split_opt[-verbose---verbose] PASSED            [ 89%]
+tests/test_core.py::test_split_opt[verbose--verbose] PASSED              [ 92%]
+tests/test_core.py::test_nargs_default_map PASSED                        [ 96%]
+tests/test_core.py::test_parameter_name_casing PASSED                    [100%]
+
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+============================== 28 passed in 0.14s ==============================
+
+--- stderr ---
+

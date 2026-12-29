@@ -1,0 +1,131 @@
+$ pytest -v tests/test_options.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 664 items
+
+tests/test_options.py::test_prefixes PASSED                              [  0%]
+tests/test_options.py::test_invalid_option PASSED                        [  0%]
+tests/test_options.py::test_deprecated_usage[True] PASSED                [  0%]
+tests/test_options.py::test_deprecated_usage[USE B INSTEAD] PASSED       [  0%]
+tests/test_options.py::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)] PASSED [  0%]
+tests/test_options.py::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)] PASSED [  0%]
+tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-True-(DEPRECATED)] PASSED [  1%]
+tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)] PASSED [  1%]
+tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, --verbose] FAILED [  1%]
+tests/test_options.py::test_help_spec[False-param_decls1-kwargs1---config TEXT] FAILED [  1%]
+tests/test_options.py::test_help_spec[False-param_decls2-kwargs2---color / --no-color] FAILED [  1%]
+tests/test_options.py::test_help_spec[False-param_decls3-kwargs3-/debug; /no-debug] FAILED [  1%]
+tests/test_options.py::test_help_spec[True-param_decls0-kwargs0--v, --verbose] FAILED [  1%]
+tests/test_options.py::test_help_spec[True-param_decls1-kwargs1---config TEXT] FAILED [  2%]
+tests/test_options.py::test_help_spec[True-param_decls2-kwargs2---color / --no-color] FAILED [  2%]
+tests/test_options.py::test_help_spec[True-param_decls3-kwargs3-/debug; /no-debug] FAILED [  2%]
+tests/test_options.py::test_deprecated_warning[True] PASSED              [  2%]
+tests/test_options.py::test_deprecated_warning[USE B INSTEAD] PASSED     [  2%]
+tests/test_options.py::test_deprecated_required PASSED                   [  2%]
+tests/test_options.py::test_deprecated_prompt PASSED                     [  3%]
+tests/test_options.py::test_invalid_nargs PASSED                         [  3%]
+tests/test_options.py::test_nargs_tup_composite_mult PASSED              [  3%]
+tests/test_options.py::test_counting PASSED                              [  3%]
+tests/test_options.py::test_unknown_options[--foo] PASSED                [  3%]
+tests/test_options.py::test_unknown_options[-f] PASSED                   [  3%]
+tests/test_options.py::test_suggest_possible_options[--cat-Did you mean '--count'?] PASSED [  3%]
+tests/test_options.py::test_suggest_possible_options[--bounds-(Did you mean one of: '--bound', '--count'?)] PASSED [  4%]
+tests/test_options.py::test_suggest_possible_options[--bount-(Did you mean one of: '--bound', '--count'?)] PASSED [  4%]
+tests/test_options.py::test_multiple_required PASSED                     [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default0-expected0] PASSED [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default1-expected1] PASSED [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default2-expected2] PASSED [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default3-expected3] PASSED [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default4-expected4] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default5-expected5] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-None-expected6] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-Sentinel.UNSET-expected7] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default8-expected8] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default9-expected9] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-defau
+...[truncated]...
+still produces its spec via ``get_help_spec()``, unlike
+        ``get_help_record()``.
+        """
+        opt = click.Option(param_decls, hidden=hidden, **kwargs)
+        ctx = click.Context(click.Command("cli"))
+>       assert opt.get_help_spec(ctx) == expected
+E       AssertionError: assert ('--config TEXT', None) == '--config TEXT'
+E        +  where ('--config TEXT', None) = get_help_spec(<click.core.Context object at 0xe447930418d0>)
+E        +    where get_help_spec = <Option config>.get_help_spec
+
+tests/test_options.py:91: AssertionError
+________ test_help_spec[True-param_decls2-kwargs2---color / --no-color] ________
+
+param_decls = ['--color/--no-color'], kwargs = {}, hidden = True
+expected = '--color / --no-color'
+
+    @pytest.mark.parametrize(
+        ("param_decls", "kwargs", "expected"),
+        [
+            (["-v", "--verbose"], {"is_flag": True}, "-v, --verbose"),
+            (["--config"], {}, "--config TEXT"),
+            (["--color/--no-color"], {}, "--color / --no-color"),
+            (["/debug;/no-debug"], {}, "/debug; /no-debug"),
+        ],
+    )
+    @pytest.mark.parametrize("hidden", [False, True])
+    def test_help_spec(param_decls, kwargs, hidden, expected):
+        """A hidden option still produces its spec via ``get_help_spec()``, unlike
+        ``get_help_record()``.
+        """
+        opt = click.Option(param_decls, hidden=hidden, **kwargs)
+        ctx = click.Context(click.Command("cli"))
+>       assert opt.get_help_spec(ctx) == expected
+E       AssertionError: assert ('--color / --no-color', None) == '--color / --no-color'
+E        +  where ('--color / --no-color', None) = get_help_spec(<click.core.Context object at 0xe447931ece50>)
+E        +    where get_help_spec = <Option color>.get_help_spec
+
+tests/test_options.py:91: AssertionError
+_________ test_help_spec[True-param_decls3-kwargs3-/debug; /no-debug] __________
+
+param_decls = ['/debug;/no-debug'], kwargs = {}, hidden = True
+expected = '/debug; /no-debug'
+
+    @pytest.mark.parametrize(
+        ("param_decls", "kwargs", "expected"),
+        [
+            (["-v", "--verbose"], {"is_flag": True}, "-v, --verbose"),
+            (["--config"], {}, "--config TEXT"),
+            (["--color/--no-color"], {}, "--color / --no-color"),
+            (["/debug;/no-debug"], {}, "/debug; /no-debug"),
+        ],
+    )
+    @pytest.mark.parametrize("hidden", [False, True])
+    def test_help_spec(param_decls, kwargs, hidden, expected):
+        """A hidden option still produces its spec via ``get_help_spec()``, unlike
+        ``get_help_record()``.
+        """
+        opt = click.Option(param_decls, hidden=hidden, **kwargs)
+        ctx = click.Context(click.Command("cli"))
+>       assert opt.get_help_spec(ctx) == expected
+E       AssertionError: assert ('/debug; /no-debug', None) == '/debug; /no-debug'
+E        +  where ('/debug; /no-debug', None) = get_help_spec(<click.core.Context object at 0xe447937b7a90>)
+E        +    where get_help_spec = <Option debug>.get_help_spec
+
+tests/test_options.py:91: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, --verbose]
+FAILED tests/test_options.py::test_help_spec[False-param_decls1-kwargs1---config TEXT]
+FAILED tests/test_options.py::test_help_spec[False-param_decls2-kwargs2---color / --no-color]
+FAILED tests/test_options.py::test_help_spec[False-param_decls3-kwargs3-/debug; /no-debug]
+FAILED tests/test_options.py::test_help_spec[True-param_decls0-kwargs0--v, --verbose]
+FAILED tests/test_options.py::test_help_spec[True-param_decls1-kwargs1---config TEXT]
+FAILED tests/test_options.py::test_help_spec[True-param_decls2-kwargs2---color / --no-color]
+FAILED tests/test_options.py::test_help_spec[True-param_decls3-kwargs3-/debug; /no-debug]
+======================== 8 failed, 656 passed in 0.60s =========================
+
+--- stderr ---
+

@@ -1,0 +1,131 @@
+$ pytest -v tests/test_rich_markup_mode.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.6.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: xdist-3.8.0, sugar-1.1.1, cov-7.1.0
+collecting ... collected 30 items
+
+tests/test_rich_markup_mode.py::test_rich_markup_mode_none PASSED        [  3%]
+tests/test_rich_markup_mode.py::test_rich_markup_mode_rich PASSED        [  6%]
+tests/test_rich_markup_mode.py::test_rich_markup_mode_envvar[1-True] PASSED [ 10%]
+tests/test_rich_markup_mode.py::test_rich_markup_mode_envvar[True-True] PASSED [ 13%]
+tests/test_rich_markup_mode.py::test_rich_markup_mode_envvar[TRUE-True] PASSED [ 16%]
+tests/test_rich_markup_mode.py::test_rich_markup_mode_envvar[true-True] PASSED [ 20%]
+tests/test_rich_markup_mode.py::test_rich_markup_mode_envvar[0-False] PASSED [ 23%]
+tests/test_rich_markup_mode.py::test_rich_markup_mode_envvar[False-False] PASSED [ 26%]
+tests/test_rich_markup_mode.py::test_rich_markup_mode_envvar[FALSE-False] PASSED [ 30%]
+tests/test_rich_markup_mode.py::test_rich_markup_mode_envvar[false-False] PASSED [ 33%]
+tests/test_rich_markup_mode.py::test_rich_markup_mode_envvar[somerandomvalue-True] PASSED [ 36%]
+tests/test_rich_markup_mode.py::test_markup_mode_newline_pr815[markdown-lines0] PASSED [ 40%]
+tests/test_rich_markup_mode.py::test_markup_mode_newline_pr815[rich-lines1] PASSED [ 43%]
+tests/test_rich_markup_mode.py::test_markup_mode_newline_pr815[None-lines2] PASSED [ 46%]
+tests/test_rich_markup_mode.py::test_markup_mode_newline_issue447[markdown-lines0] PASSED [ 50%]
+tests/test_rich_markup_mode.py::test_markup_mode_newline_issue447[rich-lines1] PASSED [ 53%]
+tests/test_rich_markup_mode.py::test_markup_mode_newline_issue447[None-lines2] PASSED [ 56%]
+tests/test_rich_markup_mode.py::test_markup_mode_newline_mixed[markdown-lines0] PASSED [ 60%]
+tests/test_rich_markup_mode.py::test_markup_mode_newline_mixed[rich-lines1] PASSED [ 63%]
+tests/test_rich_markup_mode.py::test_markup_mode_newline_mixed[None-lines2] PASSED [ 66%]
+tests/test_rich_markup_mode.py::test_markup_mode_bullets_single_newline[markdown-lines0] XFAIL [ 70%]
+tests/test_rich_markup_mode.py::test_markup_mode_bullets_single_newline[rich-lines1] PASSED [ 73%]
+tests/test_rich_markup_mode.py::test_markup_mode_bullets_single_newline[None-lines2] PASSED [ 76%]
+tests/test_rich_markup_mode.py::test_markup_mode_bullets_double_newline[markdown-lines0] XFAIL [ 80%]
+tests/test_rich_markup_mode.py::test_markup_mode_bullets_double_newline[rich-lines1] PASSED [ 83%]
+tests/test_rich_markup_mode.py::test_markup_mode_bullets_double_newline[None-lines2] PASSED [ 86%]
+tests/test_rich_markup_mode.py::test_markup_mode_default PASSED          [ 90%]
+tests/test_rich_markup_mode.py::test_markup_mode_epilog[markdown] FAILED [ 93%]
+tests/test_rich_markup_mode.py::test_markup_mode_epilog[rich] FAILED     [ 96%]
+tests/test_rich_markup_mode.py::test_markup_mode_epilog[None] PASSED     [100%]
+
+=================================== FAILURES ===================================
+______________________ test_markup_mode_epilog[markdown] _______________________
+
+mode = 'markdown'
+
+    @pytest.mark.parametrize(
+        "mode",
+        ["markdown", "rich", None],
+    )
+    def test_markup_mode_epilog(mode):
+        app = typer.Typer(rich_markup_mode=mode)
+    
+        help_string = "Here is a help string"
+    
+        epilog_string = """
+        Just wrapping up:
+    
+        This is the first conclusion
+        Here is conclusion two
+    
+        That's all folks!
+        """
+    
+        @app.command(help=help_string, epilog=epilog_string)
+        def main():
+            print("Hello World")
+    
+        assert app.rich_markup_mode == mode
+    
+        result = runner.invoke(app)
+        assert "Hello World" in result.stdout
+    
+        result = runner.invoke(app, ["--help"])
+        result_lines = [line.strip() for line in result.stdout.split("\n")]
+>       first_index = result_lines.index("Just wrapping up:")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: 'Just wrapping up:' is not in list
+
+tests/test_rich_markup_mode.py:364: ValueError
+________________________ test_markup_mode_epilog[rich] _________________________
+
+mode = 'rich'
+
+    @pytest.mark.parametrize(
+        "mode",
+        ["markdown", "rich", None],
+    )
+    def test_markup_mode_epilog(mode):
+        app = typer.Typer(rich_markup_mode=mode)
+    
+        help_string = "Here is a help string"
+    
+        epilog_string = """
+        Just wrapping up:
+    
+        This is the first conclusion
+        Here is conclusion two
+    
+        That's all folks!
+        """
+    
+        @app.command(help=help_string, epilog=epilog_string)
+        def main():
+            print("Hello World")
+    
+        assert app.rich_markup_mode == mode
+    
+        result = runner.invoke(app)
+        assert "Hello World" in result.stdout
+    
+        result = runner.invoke(app, ["--help"])
+        result_lines = [line.strip() for line in result.stdout.split("\n")]
+        first_index = result_lines.index("Just wrapping up:")
+        assert first_index > 0
+>       assert result_lines[first_index + 1] == ""
+E       AssertionError: assert 'This is the ...onclusion two' == ''
+E         
+E         + This is the first conclusion     Here is conclusion two
+
+tests/test_rich_markup_mode.py:366: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_rich_markup_mode.py::test_markup_mode_epilog[markdown] - Va...
+FAILED tests/test_rich_markup_mode.py::test_markup_mode_epilog[rich] - Assert...
+=================== 2 failed, 26 passed, 2 xfailed in 3.35s ====================
+
+--- stderr ---
+

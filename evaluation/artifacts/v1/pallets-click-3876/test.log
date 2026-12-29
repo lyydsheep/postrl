@@ -1,0 +1,136 @@
+$ pytest -v tests/test_arguments.py tests/test_info_dict.py tests/test_types/test_Path.py tests/test_utils/test_make_default_short_help.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 199 items
+
+tests/test_arguments.py::test_nargs_star PASSED                          [  0%]
+tests/test_arguments.py::test_nargs_tup PASSED                           [  1%]
+tests/test_arguments.py::test_nargs_tup_composite[opts0] PASSED          [  1%]
+tests/test_arguments.py::test_nargs_tup_composite[opts1] PASSED          [  2%]
+tests/test_arguments.py::test_nargs_tup_composite[opts2] PASSED          [  2%]
+tests/test_arguments.py::test_nargs_tup_composite[opts3] PASSED          [  3%]
+tests/test_arguments.py::test_nargs_mismatch_with_tuple_type PASSED      [  3%]
+tests/test_arguments.py::test_nargs_err PASSED                           [  4%]
+tests/test_arguments.py::test_bytes_args PASSED                          [  4%]
+tests/test_arguments.py::test_file_args PASSED                           [  5%]
+tests/test_arguments.py::test_path_allow_dash PASSED                     [  5%]
+tests/test_arguments.py::test_file_atomics PASSED                        [  6%]
+tests/test_arguments.py::test_stdout_default PASSED                      [  6%]
+tests/test_arguments.py::test_nargs_envvar[2--None] PASSED               [  7%]
+tests/test_arguments.py::test_nargs_envvar[2-a-Takes 2 values but 1 was given.] PASSED [  7%]
+tests/test_arguments.py::test_nargs_envvar[2-a b-expect2] PASSED         [  8%]
+tests/test_arguments.py::test_nargs_envvar[2-a b c-Takes 2 values but 3 were given.] PASSED [  8%]
+tests/test_arguments.py::test_nargs_envvar[-1-a b c-expect4] PASSED      [  9%]
+tests/test_arguments.py::test_nargs_envvar[-1--expect5] PASSED           [  9%]
+tests/test_arguments.py::test_nargs_envvar_only_if_values_empty PASSED   [ 10%]
+tests/test_arguments.py::test_empty_nargs PASSED                         [ 10%]
+tests/test_arguments.py::test_missing_arg PASSED                         [ 11%]
+tests/test_arguments.py::test_required_argument[-False-] PASSED          [ 11%]
+tests/test_arguments.py::test_required_argument[  -False-  ] PASSED      [ 12%]
+tests/test_arguments.py::test_required_argument[foo-False-foo] PASSED    [ 12%]
+tests/test_arguments.py::test_required_argument[12-False-12_0] PASSED    [ 13%]
+tests/test_arguments.py::test_required_argument[12-False-12_1] PASSED    [ 13%]
+tests/test_arguments.py::test_required_argument[12.1-False-12.1] PASSED  [ 14%]
+tests/test_arguments.py::test_required_argument[value6-False-[]] PASSED  [ 14%]
+tests/test_arguments.py::test_required_argument[value7-False-()] PASSED  [ 15%]
+tests/test_arguments.py::test_required_argument[value8-False-set()] PASSED [ 15%]
+tests/test_arguments.py::test_required_argument[value9-False-frozenset()] PASSED [ 16%]
+tests/test_arguments.py::test_required_argument[value10-False-{}] PASSED [ 16%]
+tests/test_arguments.py::test_required_argument[None-False-None] PASSED  [ 17%]
+tests/test_arguments.py::test_required_argument[Sentinel.UNSET-True-None] PASSED [ 17%]
+tests/test_arguments.py::test_implicit_non_required PASSED               [ 18%]
+tests/test_arguments.py::test_argument_help PASSED                       [ 18%]
+tests/test_arguments.py::test_argument_help_options_only_no_arguments_section PASSED [ 19%]
+tests/test_arguments.py::test_argument_help_lists_undocumented_arguments FAILED [ 19%]
+tests/test_arguments.py::test_argument_help_undocumented_arguments_only_no_section PASSED [ 20%]
+tests/test_arguments.py::test_argument_help_deprecated_without_help_lists_all FAILED [ 20%]
+tests/test_arguments.py::test_argument_help_empty_string_lists_all FAILED [ 21%]
+tests/test_arguments.py::test_argument_get_help_record_never_none[None] FAILED [ 21%]
+tests/test_arguments.py::test_argument_get_help_record_never_none[empty] PASSED [ 22%]
+tests/test_arguments.py::test_argument_get_help_record_never_none[documented] PASSED [ 
+...[truncated]...
+al length, no dot"),
+            pytest.param("123 567 9. Aaaa bbb", 10, "123 567 9.", id="sentence < max"),
+            pytest.param("123 567 9.", 10, "123 567 9.", id="dot ends text"),
+            pytest.param("123 567\n\n 9. aaaa bbb", 10, "123 567", id="paragraph < max"),
+            pytest.param("123 567 90123.", 10, "123 567...", id="truncate"),
+            pytest.param("123 5678 xxxxxx", 10, "123...", id="length includes suffix"),
+            pytest.param(
+                "token in ~/.netrc ciao ciao",
+                20,
+                "token in ~/.netrc...",
+                id="ignore dot in word",
+            ),
+            pytest.param(
+                "Weigh apples vs. pears.",
+                30,
+                "Weigh apples vs. pears.",
+                id="abbreviation inside sentence",
+            ),
+            pytest.param(
+                "Weigh apples vs. pears and plums.",
+                20,
+                "Weigh apples vs....",
+                id="abbreviation inside truncated sentence",
+            ),
+            pytest.param("123 567 9. aaaa bbb", 10, "123 567...", id="lowercase after dot"),
+            pytest.param(
+                "Pick a fruit. 3 remain.", 20, "Pick a fruit.", id="digit after dot"
+            ),
+            pytest.param("well-behaved.", 8, "...", id="never split a hyphenated word"),
+            pytest.param("supercalifragilistic", 10, "...", id="never split a long word"),
+            pytest.param("ab cd", 3, "...", id="width fits the suffix only"),
+            pytest.param("ab cd", 2, "...", id="width below the suffix"),
+            pytest.param("ab", 2, "ab", id="text shorter than the suffix"),
+            pytest.param("ab cd", -1, "...", id="negative width"),
+        ],
+    )
+    @pytest.mark.parametrize(
+        "alter",
+        [
+            pytest.param(None, id=""),
+            pytest.param(
+                lambda text: "\n\b\n" + "  ".join(text.split(" ")) + "\n", id="no-wrap mark"
+            ),
+        ],
+    )
+    def test_make_default_short_help(value, max_length, alter, expect):
+        # A width too narrow for the suffix still returns the whole suffix.
+        assert len(expect) <= max(max_length, len("..."))
+    
+        if alter:
+            value = alter(value)
+    
+        out = click.utils._make_default_short_help(value, max_length)
+>       assert out == expect
+E       AssertionError: assert '123 567 9.' == '123 567...'
+E         
+E         - 123 567...
+E         ?         --
+E         + 123 567 9.
+E         ?        ++
+
+tests/test_utils/test_make_default_short_help.py:63: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_arguments.py::test_argument_help_lists_undocumented_arguments
+FAILED tests/test_arguments.py::test_argument_help_deprecated_without_help_lists_all
+FAILED tests/test_arguments.py::test_argument_help_empty_string_lists_all - A...
+FAILED tests/test_arguments.py::test_argument_get_help_record_never_none[None]
+FAILED tests/test_types/test_Path.py::test_path_converted_type_parameter_at_runtime
+FAILED tests/test_utils/test_make_default_short_help.py::test_make_default_short_help[-abbreviation inside sentence]
+FAILED tests/test_utils/test_make_default_short_help.py::test_make_default_short_help[-abbreviation inside truncated sentence]
+FAILED tests/test_utils/test_make_default_short_help.py::test_make_default_short_help[-lowercase after dot]
+FAILED tests/test_utils/test_make_default_short_help.py::test_make_default_short_help[no-wrap mark-abbreviation inside sentence]
+FAILED tests/test_utils/test_make_default_short_help.py::test_make_default_short_help[no-wrap mark-abbreviation inside truncated sentence]
+FAILED tests/test_utils/test_make_default_short_help.py::test_make_default_short_help[no-wrap mark-lowercase after dot]
+======================== 11 failed, 188 passed in 0.60s ========================
+
+--- stderr ---
+

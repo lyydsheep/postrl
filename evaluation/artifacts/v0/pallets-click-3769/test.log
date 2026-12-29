@@ -1,0 +1,142 @@
+$ pytest -v tests/test_termui.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 260 items
+
+tests/test_termui.py::test_progressbar_strip_regression PASSED           [  0%]
+tests/test_termui.py::test_progressbar_length_hint PASSED                [  0%]
+tests/test_termui.py::test_progressbar_no_tty PASSED                     [  1%]
+tests/test_termui.py::test_progressbar_hidden_manual PASSED              [  1%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-1] PASSED [  1%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-2] PASSED [  2%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-3] FAILED [  2%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-7] FAILED [  3%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-20] PASSED [  3%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-25] FAILED [  3%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-1] PASSED [  4%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-2] PASSED [  4%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-3] FAILED [  5%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-7] FAILED [  5%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-20] PASSED [  5%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-25] FAILED [  6%]
+tests/test_termui.py::test_progressbar_time_per_iteration[avg0-0.0] PASSED [  6%]
+tests/test_termui.py::test_progressbar_time_per_iteration[avg1-2.5] PASSED [  6%]
+tests/test_termui.py::test_progressbar_eta[False-5] PASSED               [  7%]
+tests/test_termui.py::test_progressbar_eta[True-0] PASSED                [  7%]
+tests/test_termui.py::test_progressbar_format_eta[0-00:00:00] PASSED     [  8%]
+tests/test_termui.py::test_progressbar_format_eta[30-00:00:30] PASSED    [  8%]
+tests/test_termui.py::test_progressbar_format_eta[90-00:01:30] PASSED    [  8%]
+tests/test_termui.py::test_progressbar_format_eta[900-00:15:00] PASSED   [  9%]
+tests/test_termui.py::test_progressbar_format_eta[9000-02:30:00] PASSED  [  9%]
+tests/test_termui.py::test_progressbar_format_eta[99999999999-1157407d 09:46:39] PASSED [ 10%]
+tests/test_termui.py::test_progressbar_format_eta[None-] PASSED          [ 10%]
+tests/test_termui.py::test_progressbar_format_pos[0-5] PASSED            [ 10%]
+tests/test_termui.py::test_progressbar_format_pos[-1-1] PASSED           [ 11%]
+tests/test_termui.py::test_progressbar_format_pos[5-5] PASSED            [ 11%]
+tests/test_termui.py::test_progressbar_format_pos[6-5] PASSED            [ 11%]
+tests/test_termui.py::test_progressbar_format_pos[4-0] PASSED            [ 12%]
+tests/test_termui.py::test_progressbar_format_bar[8-False-7-0-#######-] PASSED [ 12%]
+tests/test_termui.py::test_progressbar_format_bar[0-True-8-0-########] PASSED [ 13%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-True-True-0-  [--------]  0/0    0%] PASSED [ 13%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-False-True-0-  [--------]  0/0] PASSED [ 13%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-False-False-0-  [--------]0] PASSED [ 14%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-False-False-0-  [--------]1] PASSED [ 14%]
+tests/test_termui.py::test_progressbar_format_progress_line[8-True-True-8-  [########]  8/8  100%] PASSED [ 15%]
+tests/test_termui.py::test_progressbar_format_progress_line_with_show_func[test] PASSED [ 15%]
+tests/test_termui.py::test_progressbar_format_progress_line_with_show_func[None] PASSED [ 15%]
+tests/test_termui.py::test_progressbar_init_exceptions PASSED            [ 16%]
+tests/test_termui.py::test_progressbar_iter_outside_with_excep
+...[truncated]...
+t at 0xf89512dce350>.pos
+
+tests/test_termui.py:135: AssertionError
+______________ test_progressbar_lands_on_final_position[update-7] ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xf895131675d0>
+update_min_steps = 7, drive = 'update'
+
+    @pytest.mark.parametrize("update_min_steps", [1, 2, 3, 7, 20, 25])
+    @pytest.mark.parametrize("drive", ["iterate", "update"])
+    def test_progressbar_lands_on_final_position(monkeypatch, update_min_steps, drive):
+        """The bar reaches its total whatever the ``update_min_steps`` threshold.
+    
+        Regression for issue #3571: a threshold that does not divide the length
+        left a remainder pending, so `show_pos` froze below completion, reporting
+        `14/20` for a length of 20 and a threshold of 7. Thresholds of 1 and 2 do
+        divide 20, and 25 exceeds it, so nothing is ever rendered until the end.
+        """
+        monkeypatch.setattr(click._termui_impl, "isatty", lambda _: True)
+        stream = io.StringIO()
+    
+        if drive == "iterate":
+            with click.progressbar(
+                range(20), show_pos=True, update_min_steps=update_min_steps, file=stream
+            ) as bar:
+                for _ in bar:
+                    pass
+        else:
+            with click.progressbar(
+                length=20, show_pos=True, update_min_steps=update_min_steps, file=stream
+            ) as bar:
+                for _ in range(20):
+                    bar.update(1)
+    
+>       assert bar.pos == 20
+E       assert 14 == 20
+E        +  where 14 = <click._termui_impl.ProgressBar object at 0xf89513166e50>.pos
+
+tests/test_termui.py:135: AssertionError
+_____________ test_progressbar_lands_on_final_position[update-25] ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xf89512bb8fd0>
+update_min_steps = 25, drive = 'update'
+
+    @pytest.mark.parametrize("update_min_steps", [1, 2, 3, 7, 20, 25])
+    @pytest.mark.parametrize("drive", ["iterate", "update"])
+    def test_progressbar_lands_on_final_position(monkeypatch, update_min_steps, drive):
+        """The bar reaches its total whatever the ``update_min_steps`` threshold.
+    
+        Regression for issue #3571: a threshold that does not divide the length
+        left a remainder pending, so `show_pos` froze below completion, reporting
+        `14/20` for a length of 20 and a threshold of 7. Thresholds of 1 and 2 do
+        divide 20, and 25 exceeds it, so nothing is ever rendered until the end.
+        """
+        monkeypatch.setattr(click._termui_impl, "isatty", lambda _: True)
+        stream = io.StringIO()
+    
+        if drive == "iterate":
+            with click.progressbar(
+                range(20), show_pos=True, update_min_steps=update_min_steps, file=stream
+            ) as bar:
+                for _ in bar:
+                    pass
+        else:
+            with click.progressbar(
+                length=20, show_pos=True, update_min_steps=update_min_steps, file=stream
+            ) as bar:
+                for _ in range(20):
+                    bar.update(1)
+    
+>       assert bar.pos == 20
+E       assert 0 == 20
+E        +  where 0 = <click._termui_impl.ProgressBar object at 0xf89512bbb8d0>.pos
+
+tests/test_termui.py:135: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-3]
+FAILED tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-7]
+FAILED tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-25]
+FAILED tests/test_termui.py::test_progressbar_lands_on_final_position[update-3]
+FAILED tests/test_termui.py::test_progressbar_lands_on_final_position[update-7]
+FAILED tests/test_termui.py::test_progressbar_lands_on_final_position[update-25]
+================== 6 failed, 231 passed, 23 skipped in 0.34s ===================
+
+--- stderr ---
+

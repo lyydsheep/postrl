@@ -1,0 +1,108 @@
+$ pytest -v tests/test_filesink_rotation.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 0
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.2, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 197 items
+
+tests/test_filesink_rotation.py::test_renaming PASSED                    [  0%]
+tests/test_filesink_rotation.py::test_no_renaming PASSED                 [  1%]
+tests/test_filesink_rotation.py::test_size_rotation[8] PASSED            [  1%]
+tests/test_filesink_rotation.py::test_size_rotation[8.0] PASSED          [  2%]
+tests/test_filesink_rotation.py::test_size_rotation[7.99] PASSED         [  2%]
+tests/test_filesink_rotation.py::test_size_rotation[8 B] PASSED          [  3%]
+tests/test_filesink_rotation.py::test_size_rotation[8e-6MB] PASSED       [  3%]
+tests/test_filesink_rotation.py::test_size_rotation[0.008 kiB] PASSED    [  4%]
+tests/test_filesink_rotation.py::test_size_rotation[64b] PASSED          [  4%]
+tests/test_filesink_rotation.py::test_time_rotation[13-hours0] PASSED    [  5%]
+tests/test_filesink_rotation.py::test_time_rotation[13:00-hours1] PASSED [  5%]
+tests/test_filesink_rotation.py::test_time_rotation[13:00:00-hours2] PASSED [  6%]
+tests/test_filesink_rotation.py::test_time_rotation[13:00:00.123456-hours3] PASSED [  6%]
+tests/test_filesink_rotation.py::test_time_rotation[11:00-hours4] PASSED [  7%]
+tests/test_filesink_rotation.py::test_time_rotation[1:30 PM-hours5] PASSED [  7%]
+tests/test_filesink_rotation.py::test_time_rotation[1 PM-hours6] PASSED  [  8%]
+tests/test_filesink_rotation.py::test_time_rotation[12 am-hours7] PASSED [  8%]
+tests/test_filesink_rotation.py::test_time_rotation[12am-hours8] PASSED  [  9%]
+tests/test_filesink_rotation.py::test_time_rotation[1:30pm-hours9] PASSED [  9%]
+tests/test_filesink_rotation.py::test_time_rotation[w0-hours10] PASSED   [ 10%]
+tests/test_filesink_rotation.py::test_time_rotation[W0 at 00:00-hours11] PASSED [ 10%]
+tests/test_filesink_rotation.py::test_time_rotation[W6-hours12] PASSED   [ 11%]
+tests/test_filesink_rotation.py::test_time_rotation[saturday-hours13] PASSED [ 11%]
+tests/test_filesink_rotation.py::test_time_rotation[w6 at 00-hours14] PASSED [ 12%]
+tests/test_filesink_rotation.py::test_time_rotation[ W6 at 13 -hours15] PASSED [ 12%]
+tests/test_filesink_rotation.py::test_time_rotation[w2  at  11:00:00 AM-hours16] PASSED [ 13%]
+tests/test_filesink_rotation.py::test_time_rotation[MonDaY at 11:00:30.123-hours17] PASSED [ 13%]
+tests/test_filesink_rotation.py::test_time_rotation[sunday-hours18] PASSED [ 14%]
+tests/test_filesink_rotation.py::test_time_rotation[SUNDAY at 11:00-hours19] PASSED [ 14%]
+tests/test_filesink_rotation.py::test_time_rotation[sunDAY at 1:0:0.0 pm-hours20] PASSED [ 15%]
+tests/test_filesink_rotation.py::test_time_rotation[w1 at 13:00-hours21] PASSED [ 15%]
+tests/test_filesink_rotation.py::test_time_rotation[tuesday at 13:00-hours22] PASSED [ 16%]
+tests/test_filesink_rotation.py::test_time_rotation[monday at 13:00-hours23] PASSED [ 16%]
+tests/test_filesink_rotation.py::test_time_rotation[w3 at 11:00-hours24] PASSED [ 17%]
+tests/test_filesink_rotation.py::test_time_rotation[when25-hours25] PASSED [ 17%]
+tests/test_filesink_rotation.py::test_time_rotation[when26-hours26] PASSED [ 18%]
+tests/test_filesink_rotation.py::test_time_rotation[2 h-hours27] PASSED  [ 18%]
+tests/test_filesink_rotation.py::test_time_rotation[1 hour-hours28] PASSED [ 19%]
+tests/test_filesink_rotation.py::test_time_rotation[7 days-hours29] PASSED [ 19%]
+tests/test_filesink_rotation.py::test_time_rotation[1h 30 minutes-hours30] PASSED [ 20%]
+tests/test_filesink_rotation.py::test_time_rotation[1e6s-hours31] PASSED [ 20%]
+tests/test_filesink_rotation.py::test_time_rotation[1 w, 2D-hours32] PASSED [ 21%]
+tests/test_filesink_rotation.py::test_time_rotation[1.5d-hours33] PASSED [ 21%]
+tests/test_filesink_rotation.py::test_time_rotation[1.222 hours, 3.44s-hours34] PASSED [ 22%]
+tests/test_
+...[truncated]...
+tion[w1at13] PASSED [ 78%]
+tests/test_filesink_rotation.py::test_unparsable_rotation[www] PASSED    [ 78%]
+tests/test_filesink_rotation.py::test_unparsable_rotation[w] PASSED      [ 79%]
+tests/test_filesink_rotation.py::test_unparsable_rotation[K] PASSED      [ 79%]
+tests/test_filesink_rotation.py::test_unparsable_rotation[foobar MB] PASSED [ 80%]
+tests/test_filesink_rotation.py::test_unparsable_rotation[01:00:00!UTC] PASSED [ 80%]
+tests/test_filesink_rotation.py::test_unparsable_rotation[foobar] PASSED [ 81%]
+tests/test_filesink_rotation.py::test_unparsable_rotation[__dict__] PASSED [ 81%]
+tests/test_filesink_rotation.py::test_invalid_size_rotation[-1 MB] PASSED [ 82%]
+tests/test_filesink_rotation.py::test_invalid_size_rotation[-0.5] PASSED [ 82%]
+tests/test_filesink_rotation.py::test_invalid_size_rotation[-1e400 B] PASSED [ 83%]
+tests/test_filesink_rotation.py::test_invalid_size_rotation[nan] PASSED  [ 83%]
+tests/test_filesink_rotation.py::test_invalid_size_rotation[rotation4] PASSED [ 84%]
+tests/test_filesink_rotation.py::test_invalid_day_rotation[w7] PASSED    [ 84%]
+tests/test_filesink_rotation.py::test_invalid_day_rotation[w10] PASSED   [ 85%]
+tests/test_filesink_rotation.py::test_invalid_day_rotation[13 at w2] PASSED [ 85%]
+tests/test_filesink_rotation.py::test_invalid_day_rotation[[not|a|day] at 12:00] PASSED [ 86%]
+tests/test_filesink_rotation.py::test_invalid_time_rotation[2017.11.12] PASSED [ 86%]
+tests/test_filesink_rotation.py::test_invalid_time_rotation[11:99] PASSED [ 87%]
+tests/test_filesink_rotation.py::test_invalid_time_rotation[monday at 2017] PASSED [ 87%]
+tests/test_filesink_rotation.py::test_invalid_time_rotation[w5 at [not|a|time]] PASSED [ 88%]
+tests/test_filesink_rotation.py::test_invalid_value_size_rotation[111.111.111 kb] PASSED [ 88%]
+tests/test_filesink_rotation.py::test_invalid_value_size_rotation[e KB] PASSED [ 89%]
+tests/test_filesink_rotation.py::test_invalid_unit_rotation_duration[2 days 8 foobar] PASSED [ 89%]
+tests/test_filesink_rotation.py::test_invalid_unit_rotation_duration[1 foobar 3 days] PASSED [ 90%]
+tests/test_filesink_rotation.py::test_invalid_unit_rotation_duration[3 Ki] PASSED [ 90%]
+tests/test_filesink_rotation.py::test_invalid_value_rotation_duration[e days] PASSED [ 91%]
+tests/test_filesink_rotation.py::test_invalid_value_rotation_duration[1.2.3 days] PASSED [ 91%]
+tests/test_filesink_rotation.py::test_invalid_interval_rotation[rotation0] PASSED [ 92%]
+tests/test_filesink_rotation.py::test_invalid_interval_rotation[rotation1] PASSED [ 92%]
+tests/test_filesink_rotation.py::test_invalid_interval_rotation[0 seconds] PASSED [ 93%]
+tests/test_filesink_rotation.py::test_invalid_interval_rotation[-1 day] PASSED [ 93%]
+tests/test_filesink_rotation.py::test_zero_size_rotation_is_allowed[0] PASSED [ 94%]
+tests/test_filesink_rotation.py::test_zero_size_rotation_is_allowed[0.0] PASSED [ 94%]
+tests/test_filesink_rotation.py::test_zero_size_rotation_is_allowed[0 B] PASSED [ 95%]
+tests/test_filesink_rotation.py::test_zero_size_rotation_is_allowed[0 MB] PASSED [ 95%]
+tests/test_filesink_rotation.py::test_out_of_range_rotation_duration[1e14s] PASSED [ 96%]
+tests/test_filesink_rotation.py::test_out_of_range_rotation_duration[1e20s] PASSED [ 96%]
+tests/test_filesink_rotation.py::test_out_of_range_rotation_duration[1e309s] PASSED [ 97%]
+tests/test_filesink_rotation.py::test_none_in_rotation_collection_rejected[rotation0] PASSED [ 97%]
+tests/test_filesink_rotation.py::test_none_in_rotation_collection_rejected[rotation1] PASSED [ 98%]
+tests/test_filesink_rotation.py::test_none_in_rotation_collection_rejected[rotation2] PASSED [ 98%]
+tests/test_filesink_rotation.py::test_none_in_rotation_collection_rejected[rotation3] PASSED [ 99%]
+tests/test_filesink_rotation.py::test_none_in_rotation_collection_rejected[rotation4] PASSED [100%]
+
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+======================= 194 passed, 3 skipped in 31.29s ========================
+
+--- stderr ---
+

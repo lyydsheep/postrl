@@ -1,0 +1,68 @@
+$ pytest -v tests/test_utils.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 147 items
+
+tests/test_utils.py::test_unset_sentinel PASSED                          [  0%]
+tests/test_utils.py::test_echo PASSED                                    [  1%]
+tests/test_utils.py::test_echo_custom_file PASSED                        [  2%]
+tests/test_utils.py::test_echo_no_streams PASSED                         [  2%]
+tests/test_utils.py::test_styling[styles0-\x1b[30mx y\x1b[0m] PASSED     [  3%]
+tests/test_utils.py::test_styling[styles1-\x1b[31mx y\x1b[0m] PASSED     [  4%]
+tests/test_utils.py::test_styling[styles2-\x1b[32mx y\x1b[0m] PASSED     [  4%]
+tests/test_utils.py::test_styling[styles3-\x1b[33mx y\x1b[0m] PASSED     [  5%]
+tests/test_utils.py::test_styling[styles4-\x1b[34mx y\x1b[0m] PASSED     [  6%]
+tests/test_utils.py::test_styling[styles5-\x1b[35mx y\x1b[0m] PASSED     [  6%]
+tests/test_utils.py::test_styling[styles6-\x1b[36mx y\x1b[0m] PASSED     [  7%]
+tests/test_utils.py::test_styling[styles7-\x1b[37mx y\x1b[0m] PASSED     [  8%]
+tests/test_utils.py::test_styling[styles8-\x1b[40mx y\x1b[0m] PASSED     [  8%]
+tests/test_utils.py::test_styling[styles9-\x1b[41mx y\x1b[0m] PASSED     [  9%]
+tests/test_utils.py::test_styling[styles10-\x1b[42mx y\x1b[0m] PASSED    [ 10%]
+tests/test_utils.py::test_styling[styles11-\x1b[43mx y\x1b[0m] PASSED    [ 10%]
+tests/test_utils.py::test_styling[styles12-\x1b[44mx y\x1b[0m] PASSED    [ 11%]
+tests/test_utils.py::test_styling[styles13-\x1b[45mx y\x1b[0m] PASSED    [ 12%]
+tests/test_utils.py::test_styling[styles14-\x1b[46mx y\x1b[0m] PASSED    [ 12%]
+tests/test_utils.py::test_styling[styles15-\x1b[47mx y\x1b[0m] PASSED    [ 13%]
+tests/test_utils.py::test_styling[styles16-\x1b[48;5;91mx y\x1b[0m] PASSED [ 14%]
+tests/test_utils.py::test_styling[styles17-\x1b[48;2;135;0;175mx y\x1b[0m] PASSED [ 14%]
+tests/test_utils.py::test_styling[styles18-\x1b[1mx y\x1b[0m] PASSED     [ 15%]
+tests/test_utils.py::test_styling[styles19-\x1b[2mx y\x1b[0m] PASSED     [ 16%]
+tests/test_utils.py::test_styling[styles20-\x1b[4mx y\x1b[0m] PASSED     [ 17%]
+tests/test_utils.py::test_styling[styles21-\x1b[53mx y\x1b[0m] PASSED    [ 17%]
+tests/test_utils.py::test_styling[styles22-\x1b[3mx y\x1b[0m] PASSED     [ 18%]
+tests/test_utils.py::test_styling[styles23-\x1b[5mx y\x1b[0m] PASSED     [ 19%]
+tests/test_utils.py::test_styling[styles24-\x1b[7mx y\x1b[0m] PASSED     [ 19%]
+tests/test_utils.py::test_styling[styles25-\x1b[9mx y\x1b[0m] PASSED     [ 20%]
+tests/test_utils.py::test_styling[styles26-\x1b[22mx y\x1b[0m] PASSED    [ 21%]
+tests/test_utils.py::test_styling[styles27-\x1b[22mx y\x1b[0m] PASSED    [ 21%]
+tests/test_utils.py::test_styling[styles28-\x1b[24mx y\x1b[0m] PASSED    [ 22%]
+tests/test_utils.py::test_styling[styles29-\x1b[55mx y\x1b[0m] PASSED    [ 23%]
+tests/test_utils.py::test_styling[styles30-\x1b[23mx y\x1b[0m] PASSED    [ 23%]
+tests/test_utils.py::test_styling[styles31-\x1b[25mx y\x1b[0m] PASSED    [ 24%]
+tests/test_utils.py::test_styling[styles32-\x1b[27mx y\x1b[0m] PASSED    [ 25%]
+tests/test_utils.py::test_styling[styles33-\x1b[29mx y\x1b[0m] PASSED    [ 25%]
+tests/test_utils.py::test_styling[styles34-\x1b[30mx y] PASSED           [ 26%]
+tests/test_utils.py::test_unstyle_other_ansi[\x1b[?25lx y\x1b[?25h-x y] PASSED [ 27%]
+tests/test_utils.py::test_filename_formatting PASSED                     [ 27%]
+tests/test_utils.py::test_prompts PASSED                                 [ 28%]
+tests/test_utils.py::test_confirm_repeat PASSED                          [ 29%]
+tests/test_utils.py::test_prompts_abort PASSED                           [ 29%]
+tests/test_utils.py::test_full_prompt_passed_to_readline[prompt] PASSED  [ 30%]
+tests/test_utils.py::test_full_prompt_passed_to_readline[prompt-hidden] PASSED [ 31%]
+tests/test_utils.py::test_full_prompt_passed_to_readline[prompt-custom-suffix] PASSED [ 31%]
+tests/test_utils.py::test_full_prompt_passed_to_readline[confirm] PASSED [ 32%]
+tests/test_utils.py::test_prompts_eof PASSED                             [ 33%]
+tests/test_utils.py::test_echo_via_pager[test0-cat] PASSED               [ 34%]
+tests/test_utils.py::test_echo_via_pager[test0-cat ] PASSED              [ 34%]
+tests/test_utils.py::test_echo_via_pager[test0- cat ] PASSED             [ 35%]
+tests/test_utils.py::test_echo_via_pager[test0-less] 
+--- stderr ---
+Exception ignored in: <_io.FileIO name=14 mode='rb+' closefd=True>
+ResourceWarning: unclosed file <_io.TextIOWrapper name="<_io.FileIO name=14 mode='rb+' closefd=True>" mode='r+' encoding='utf-8'>
+

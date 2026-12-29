@@ -1,0 +1,117 @@
+$ pytest -v tests/test_arguments.py tests/test_deprecations.py tests/test_options.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 1025 items
+
+tests/test_arguments.py::test_nargs_star PASSED                          [  0%]
+tests/test_arguments.py::test_nargs_tup PASSED                           [  0%]
+tests/test_arguments.py::test_nargs_tup_composite[opts0] PASSED          [  0%]
+tests/test_arguments.py::test_nargs_tup_composite[opts1] PASSED          [  0%]
+tests/test_arguments.py::test_nargs_tup_composite[opts2] PASSED          [  0%]
+tests/test_arguments.py::test_nargs_tup_composite[opts3] PASSED          [  0%]
+tests/test_arguments.py::test_nargs_mismatch_with_tuple_type PASSED      [  0%]
+tests/test_arguments.py::test_nargs_err PASSED                           [  0%]
+tests/test_arguments.py::test_argument_names[src-src] PASSED             [  0%]
+tests/test_arguments.py::test_argument_names[foo-bar-foo_bar] PASSED     [  0%]
+tests/test_arguments.py::test_argument_names[FOO-BAR-foo_bar] PASSED     [  1%]
+tests/test_arguments.py::test_argument_names[Foo_Bar-foo_bar] PASSED     [  1%]
+tests/test_arguments.py::test_argument_names[foo__bar-foo__bar] PASSED   [  1%]
+tests/test_arguments.py::test_argument_names[_foo-_foo] PASSED           [  1%]
+tests/test_arguments.py::test_argument_names[__foo-__foo] PASSED         [  1%]
+tests/test_arguments.py::test_argument_normalizes_an_identifier_decl FAILED [  1%]
+tests/test_arguments.py::test_parameter_name_is_an_identifier_or_deprecated[True-1] PASSED [  1%]
+tests/test_arguments.py::test_parameter_name_is_an_identifier_or_deprecated[True-2] PASSED [  1%]
+tests/test_arguments.py::test_parameter_name_is_an_identifier_or_deprecated[False-1] PASSED [  1%]
+tests/test_arguments.py::test_parameter_name_is_an_identifier_or_deprecated[False-2] PASSED [  1%]
+tests/test_arguments.py::test_argument_requires_its_one_declaration PASSED [  2%]
+tests/test_arguments.py::test_argument_name_check_applies_when_not_exposed PASSED [  2%]
+tests/test_arguments.py::test_argument_metavar_renders_what_a_declaration_may_not PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[omega-argument] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[omega-option] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[dotted-capital-i-argument] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[dotted-capital-i-option] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[final-sigma-argument] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[final-sigma-option] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[capital-sharp-s-argument] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[capital-sharp-s-option] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[kelvin-sign-argument] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[kelvin-sign-option] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[arabic-indic-digit-argument] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[arabic-indic-digit-option] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[interior-singles-argument] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[interior-singles-option] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[interior-run-argument] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[interior-run-option] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[trailing-argument] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[trailing-option] PASSED [  4%]
+tests/test_arguments.py::test_parameter_name_transform[leading-survives-the-prefix-argument] PASSED [  4%]
+tests/test_arguments.p
+...[truncated]...
+egex pattern did not match any of the 1 warnings emitted.
+     Regex: 'lower case an explicit name'
+     Emitted warnings: [ DeprecationWarning("Option ['--other', 'Foo_Bar'] uses 'Foo_Bar' as its name. A future Click release will lower cases an explicit name like any other declaration, naming 'foo_bar' instead.")].
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+
+During handling of the above exception, another exception occurred:
+
+runner = <click.testing.CliRunner object at 0xe47627d28e90>
+
+    def test_auto_envvar_flattens_name_case(runner):
+        """Two names differing only by case share one auto envvar."""
+>       with pytest.warns(DeprecationWarning, match="lower case an explicit name"):
+E       DeprecationWarning: Option ['--other', 'Foo_Bar'] uses 'Foo_Bar' as its name. A future Click release will lower cases an explicit name like any other declaration, naming 'foo_bar' instead.
+
+tests/test_options.py:967: DeprecationWarning
+________________ test_optional_value_accepts_a_non_string_token ________________
+
+runner = <click.testing.CliRunner object at 0xe47628b97cd0>
+
+    def test_optional_value_accepts_a_non_string_token(runner):
+        """A token that is not a string is the value, not an option."""
+    
+        @click.command()
+        @click.option("--level", type=int, is_flag=False, flag_value=1)
+        def cli(level):
+            click.echo(level)
+    
+        result = runner.invoke(cli, ["--level", 3])
+>       assert not result.exception
+E       assert not TypeError("object of type 'int' has no len()")
+E        +  where TypeError("object of type 'int' has no len()") = <Result TypeError("object of type 'int' has no len()")>.exception
+
+tests/test_options.py:1180: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_arguments.py::test_argument_normalizes_an_identifier_decl
+FAILED tests/test_arguments.py::test_option_explicit_name_keeps_its_case[omega]
+FAILED tests/test_arguments.py::test_option_explicit_name_keeps_its_case[dotted-capital-i]
+FAILED tests/test_arguments.py::test_option_explicit_name_keeps_its_case[final-sigma]
+FAILED tests/test_arguments.py::test_option_explicit_name_keeps_its_case[capital-sharp-s]
+FAILED tests/test_arguments.py::test_option_explicit_name_keeps_its_case[kelvin-sign]
+FAILED tests/test_arguments.py::test_variadic_then_pair[False-required-pair]
+FAILED tests/test_arguments.py::test_variadic_then_pair[False-optional-then-pair]
+FAILED tests/test_arguments.py::test_variadic_then_pair[False-pair-then-optional]
+FAILED tests/test_arguments.py::test_variadic_then_pair[True-required-pair]
+FAILED tests/test_arguments.py::test_variadic_then_pair[True-optional-then-pair]
+FAILED tests/test_arguments.py::test_variadic_then_pair[True-pair-then-optional]
+FAILED tests/test_deprecations.py::test_parameter_human_readable_name_deprecated[option]
+FAILED tests/test_deprecations.py::test_parameter_human_readable_name_deprecated[argument]
+FAILED tests/test_deprecations.py::test_parameter_human_readable_name_override_deprecated[Parameter]
+FAILED tests/test_deprecations.py::test_parameter_human_readable_name_override_deprecated[Option]
+FAILED tests/test_deprecations.py::test_parameter_human_readable_name_override_deprecated[Argument]
+FAILED tests/test_deprecations.py::test_unnormalized_explicit_name_deprecated[mixed-case]
+FAILED tests/test_deprecations.py::test_unnormalized_explicit_name_deprecated[upper-case]
+FAILED tests/test_deprecations.py::test_unnormalized_explicit_name_deprecated[final-sigma]
+FAILED tests/test_deprecations.py::test_unnormalized_explicit_name_deprecated[kelvin-sign]
+FAILED tests/test_options.py::test_auto_envvar_flattens_name_case - Deprecati...
+FAILED tests/test_options.py::test_optional_value_accepts_a_non_string_token
+================== 23 failed, 1001 passed, 1 xfailed in 1.44s ==================
+
+--- stderr ---
+

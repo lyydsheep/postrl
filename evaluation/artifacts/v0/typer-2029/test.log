@@ -1,0 +1,62 @@
+$ pytest -v tests/test_coercion.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.6.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: xdist-3.8.0, sugar-1.1.1, cov-7.1.0
+collecting ... collected 13 items
+
+tests/test_coercion.py::test_coercion PASSED                             [  7%]
+tests/test_coercion.py::test_coercion_invalid PASSED                     [ 15%]
+tests/test_coercion.py::test_coercion_path PASSED                        [ 23%]
+tests/test_coercion.py::test_coercion_path_dash FAILED                   [ 30%]
+tests/test_coercion.py::test_coercion_tuple_files PASSED                 [ 38%]
+tests/test_coercion.py::test_coercion_tuple_file_modes PASSED            [ 46%]
+tests/test_coercion.py::test_coercion_tuple_file_and_int PASSED          [ 53%]
+tests/test_coercion.py::test_list_rejects_none PASSED                    [ 61%]
+tests/test_coercion.py::test_tuple_rejects_none PASSED                   [ 69%]
+tests/test_coercion.py::test_passthrough_runtime_param_default PASSED    [ 76%]
+tests/test_coercion.py::test_widget_parsed_from_cli_with_parser PASSED   [ 84%]
+tests/test_coercion.py::test_plugin_when_previously_unset PASSED         [ 92%]
+tests/test_coercion.py::test_plugin_when_previously_set PASSED           [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_coercion_path_dash ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_coercion_path_dash0')
+
+    def test_coercion_path_dash(tmp_path: Path) -> None:
+        """Ensure that allow_dash=True is honored with a Path annotation."""
+        existing = tmp_path / "config.txt"
+        existing.write_text("hello\n", encoding="utf-8")
+        app = typer.Typer()
+        seen: list[Path] = []
+    
+        @app.command()
+        def main(config: Path = typer.Argument(..., allow_dash=True, exists=True)):
+            seen.append(config)
+    
+        # regression test, cf. #2020
+        result = runner.invoke(app, ["-"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: main [OPTIONS] {config}
+E         Try 'main --help' for help.
+E         ╭─ Error ──────────────────────────────────────────────────────────────────────╮
+E         │ Invalid value for 'config': path '-' does not exist.                         │
+E         ╰──────────────────────────────────────────────────────────────────────────────╯
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_coercion.py:67: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_coercion.py::test_coercion_path_dash - AssertionError: Usag...
+========================= 1 failed, 12 passed in 0.23s =========================
+
+--- stderr ---
+

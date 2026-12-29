@@ -23,6 +23,7 @@ training/sft_train.jsonl
 
 # Logs & OS files
 *.log
+!evaluation/artifacts/**/test.log
 .DS_Store
 .env
 .env.local

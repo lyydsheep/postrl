@@ -1,0 +1,195 @@
+$ pytest -v tests/test_abort_interrupt.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-None] PASSED [ 12%]
+tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-1] FAILED [ 25%]
+tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-None] PASSED [ 37%]
+tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1] FAILED [ 50%]
+tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2] FAILED [ 62%]
+tests/test_abort_interrupt.py::test_interrupt_while_reporting_error FAILED [ 75%]
+tests/test_abort_interrupt.py::test_late_interrupt_with_disabled_standalone_mode PASSED [ 87%]
+tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success FAILED [100%]
+
+=================================== FAILURES ===================================
+________________ test_interrupt_while_reporting_abort[prompt-1] ________________
+
+self = <Command cli>, args = [], prog_name = 'cli', complete_var = None
+standalone_mode = True, windows_expand_args = True, extra = {}
+
+    def main(
+        self,
+        args: cabc.Sequence[str] | None = None,
+        prog_name: str | None = None,
+        complete_var: str | None = None,
+        standalone_mode: bool = True,
+        windows_expand_args: bool = True,
+        **extra: t.Any,
+    ) -> t.Any:
+        """This is the way to invoke a script with all the bells and
+        whistles as a command line application.  This will always terminate
+        the application after a call.  If this is not wanted, ``SystemExit``
+        needs to be caught.
+    
+        This method is also available by directly calling the instance of
+        a :class:`Command`.
+    
+        :param args: the arguments that should be used for parsing.  If not
+                     provided, ``sys.argv[1:]`` is used.
+        :param prog_name: the program name that should be used.  By default
+                          the program name is constructed by taking the file
+                          name from ``sys.argv[0]``.
+        :param complete_var: the environment variable that controls the
+                             bash completion support.  The default is
+                             ``"_<prog_name>_COMPLETE"`` with prog_name in
+                             uppercase.
+        :param standalone_mode: the default behavior is to invoke the script
+                                in standalone mode.  Click will then
+                                handle exceptions and convert them into
+                                error messages and the function will never
+                                return but shut down the interpreter.  If
+                                this is set to `False` they will be
+                                propagated to the caller and the return
+                                value of this function is the return value
+                                of :meth:`invoke`.
+        :param windows_expand_args: Expand glob patterns, user dir, and
+            env vars in command line args on Windows.
+        :param extra: extra keyword arguments are forwarded to the context
+                      constructor.  See :class:`Context` for more information.
+    
+        .. versionchanged:: 8.0.1
+            Added the ``windows_expand_args`` parameter to allow
+            disabling command line arg expansion on Windows.
+    
+        .. versionchanged:: 8.0
+            When taking arguments from ``sys.argv`` on Windows, glob
+            patterns, user dir, and env vars are expanded.
+    
+        .. versionchanged:: 3.0
+           Added the ``standalone_mode`` parameter.
+        """
+        if args is None:
+            args = sys.argv[1:]
+    
+            if os.name == "nt" and windows_expand_args:
+  
+...[truncated]...
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.core.Context object at 0xe82cfd9ad090>, code = 0
+
+    def exit(self, code: int = 0) -> t.NoReturn:
+        """Exits the application with a given exit code.
+    
+        .. versionchanged:: 8.2
+            Callbacks and context managers registered with :meth:`call_on_close`
+            and :meth:`with_resource` are closed before exiting.
+        """
+        self.close()
+>       raise Exit(code)
+E       click.exceptions.Exit: 0
+
+src/click/core.py:827: Exit
+
+During handling of the above exception, another exception occurred:
+
+cli = <Command cli>
+stderr = <test_abort_interrupt.RecordingStderr object at 0xe82cfd9ae990>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xe82cfd9ac9d0>
+
+    def _exit_code(cli, stderr, monkeypatch):
+        """Run *cli* in standalone mode and return its exit code."""
+        monkeypatch.setattr(sys, "stderr", stderr)
+    
+        try:
+>           cli.main([], "cli")
+
+tests/test_abort_interrupt.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1580: in main
+    sys.exit(e.exit_code)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 0
+
+    def interrupted_exit(code=None):
+        codes.append(code)
+    
+        if len(codes) == 1:
+>           raise KeyboardInterrupt
+E           KeyboardInterrupt
+
+tests/test_abort_interrupt.py:172: KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xe82cfd9ac9d0>
+
+    def test_interrupt_while_exiting_after_success(monkeypatch):
+        """A Ctrl-C while a successful exit propagates keeps exit code 0.
+    
+        The uniform policy: the run completed before the interrupt arrived, so the
+        intended outcome wins for success exactly as it does for aborts and
+        errors.
+        """
+    
+        @click.command()
+        def cli():
+            click.echo("done")
+    
+        real_exit = sys.exit
+        codes = []
+    
+        def interrupted_exit(code=None):
+            codes.append(code)
+    
+            if len(codes) == 1:
+                raise KeyboardInterrupt
+    
+            real_exit(code)
+    
+        monkeypatch.setattr(sys, "exit", interrupted_exit)
+    
+>       assert _exit_code(cli, RecordingStderr(), monkeypatch) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_abort_interrupt.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cli = <Command cli>
+stderr = <test_abort_interrupt.RecordingStderr object at 0xe82cfd9ae990>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xe82cfd9ac9d0>
+
+    def _exit_code(cli, stderr, monkeypatch):
+        """Run *cli* in standalone mode and return its exit code."""
+        monkeypatch.setattr(sys, "stderr", stderr)
+    
+        try:
+            cli.main([], "cli")
+        except SystemExit as e:
+            return e.code
+        except KeyboardInterrupt:
+>           pytest.fail("KeyboardInterrupt escaped Command.main()")
+E           Failed: KeyboardInterrupt escaped Command.main()
+
+tests/test_abort_interrupt.py:85: Failed
+----------------------------- Captured stdout call -----------------------------
+done
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-1]
+FAILED tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]
+FAILED tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]
+FAILED tests/test_abort_interrupt.py::test_interrupt_while_reporting_error - ...
+FAILED tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success
+========================= 5 failed, 3 passed in 0.15s ==========================
+
+--- stderr ---
+

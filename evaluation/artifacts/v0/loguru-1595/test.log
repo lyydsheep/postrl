@@ -1,0 +1,126 @@
+$ pytest -v tests/test_string_parsers.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.2, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 68 items
+
+tests/test_string_parsers.py::test_parse_size[1 b-0.125] PASSED          [  1%]
+tests/test_string_parsers.py::test_parse_size[1 B-1] PASSED              [  2%]
+tests/test_string_parsers.py::test_parse_size[1 KB-1000.0] PASSED        [  4%]
+tests/test_string_parsers.py::test_parse_size[1 MB-1000000.0] PASSED     [  5%]
+tests/test_string_parsers.py::test_parse_size[1 GB-1000000000.0] PASSED  [  7%]
+tests/test_string_parsers.py::test_parse_size[1 TB-1000000000000.0] PASSED [  8%]
+tests/test_string_parsers.py::test_parse_size[1 PB-1000000000000000.0] PASSED [ 10%]
+tests/test_string_parsers.py::test_parse_size[1 EB-1e+18] PASSED         [ 11%]
+tests/test_string_parsers.py::test_parse_size[1 ZB-1e+21] PASSED         [ 13%]
+tests/test_string_parsers.py::test_parse_size[1 YB-1e+24] PASSED         [ 14%]
+tests/test_string_parsers.py::test_parse_size[1 KiB-1024] PASSED         [ 16%]
+tests/test_string_parsers.py::test_parse_size[1 Mib-131072] PASSED       [ 17%]
+tests/test_string_parsers.py::test_parse_size[1.5 B-1.5] PASSED          [ 19%]
+tests/test_string_parsers.py::test_parse_size[1.5e1 KB-15000] PASSED     [ 20%]
+tests/test_string_parsers.py::test_parse_size[1.5 KiB-1536] PASSED       [ 22%]
+tests/test_string_parsers.py::test_parse_size[1.5e1EB-1.5e+19] PASSED    [ 23%]
+tests/test_string_parsers.py::test_parse_size[1e-1EB-1e+17] PASSED       [ 25%]
+tests/test_string_parsers.py::test_parse_size[1EB-1e+18] PASSED          [ 26%]
+tests/test_string_parsers.py::test_parse_size[1EiB-1152921504606846976] PASSED [ 27%]
+tests/test_string_parsers.py::test_parse_size_rejects_standalone_binary_prefix[1 iB] PASSED [ 29%]
+tests/test_string_parsers.py::test_parse_size_rejects_standalone_binary_prefix[100iB] PASSED [ 30%]
+tests/test_string_parsers.py::test_parse_size_rejects_standalone_binary_prefix[100ib] PASSED [ 32%]
+tests/test_string_parsers.py::test_parse_size_rejects_standalone_binary_prefix[100IB] PASSED [ 33%]
+tests/test_string_parsers.py::test_parse_duration_units[y year years-expected0] PASSED [ 35%]
+tests/test_string_parsers.py::test_parse_duration_units[month months-expected1] PASSED [ 36%]
+tests/test_string_parsers.py::test_parse_duration_units[w week weeks-expected2] PASSED [ 38%]
+tests/test_string_parsers.py::test_parse_duration_units[d day days-expected3] PASSED [ 39%]
+tests/test_string_parsers.py::test_parse_duration_units[h hour hours-expected4] PASSED [ 41%]
+tests/test_string_parsers.py::test_parse_duration_units[min mins minute minutes-expected5] PASSED [ 42%]
+tests/test_string_parsers.py::test_parse_duration_units[s sec secs second seconds-expected6] PASSED [ 44%]
+tests/test_string_parsers.py::test_parse_duration_units[ms millisecond milliseconds-expected7] PASSED [ 45%]
+tests/test_string_parsers.py::test_parse_duration_units[us microsecond microseconds-expected8] PASSED [ 47%]
+tests/test_string_parsers.py::test_parse_duration_multiple_units PASSED  [ 48%]
+tests/test_string_parsers.py::test_parse_duration_pathological_pattern PASSED [ 50%]
+tests/test_string_parsers.py::test_parse_duration_long_value_run PASSED  [ 51%]
+tests/test_string_parsers.py::test_parse_frequency[hourly-start0-expected0] PASSED [ 52%]
+tests/test_string_parsers.py::test_parse_frequency[daily-start1-expected1] PASSED [ 54%]
+tests/test_string_parsers.py::test_parse_frequency[weekly-start2-expected2] PASSED [ 55%]
+tests/test_string_parsers.py::test_parse_frequency[weekly-start3-expected3] PASSED [ 57%]
+tests/test_string_parsers.py::test_parse_frequency[monthly-start4-expected4] PASSED [ 58%]
+tests/test_string_parsers.py::test_parse_frequency[monthly-start5-expected5] PASSED [ 60%]
+tests/test_string_parsers.py::test_parse_frequency[yearly-start6-expected6] PASSED [ 61%]
+tests/test_string_parsers.py::test_parse_day[monday-0] PASSED            [ 63%]
+tests/test_string_parsers.py::test_parse_day[tuesday-1] PASSED           [ 64%]
+tests/test_string_parsers.py::test_parse_day[wednesday-2] PASSED         [ 66%]
+tests/test_string_parsers.py::test_parse_day[thursday-3] PASSED          [ 67%]
+tests/test_string_parsers.py::test_parse_day[friday-4] PASSED            [ 69%]
+tests/test_string_parsers.py::test_parse_day[saturday-5] PASSED          [ 70%]
+tests/test_string_parsers.py::test_parse_day[sunday-6] PASSED            [ 72%]
+tests/test_string_parsers.py::test_parse_day_non_ascii_digits[w\xb2-None] PASSED [ 73%]
+tests/test_string_parsers.py::test_parse_day_non_ascii_digits[w\u0966-0] FAILED [ 75%]
+tests/test_string_parsers.py::test_parse_day_non_ascii_digits[w\u0967-1] FAILED [ 76%]
+tests/test_string_parsers.py::test_parse_time[23-expected0] PASSED       [ 77%]
+tests/test_string_parsers.py::test_parse_time[23:04-expected1] PASSED    [ 79%]
+tests/test_string_parsers.py::test_parse_time[23:04:05-expected2] PASSED [ 80%]
+tests/test_string_parsers.py::test_parse_time[23:04:05.6-expected3] PASSED [ 82%]
+tests/test_string_parsers.py::test_parse_time[12 am-expected4] PASSED    [ 83%]
+tests/test_string_parsers.py::test_parse_time[12am-expected5] PASSED     [ 85%]
+tests/test_string_parsers.py::test_parse_time[12:04 PM-expected6] PASSED [ 86%]
+tests/test_string_parsers.py::test_parse_time[5:30pm-expected7] PASSED   [ 88%]
+tests/test_string_parsers.py::test_parse_time[11:04:05 pm-expected8] PASSED [ 89%]
+tests/test_string_parsers.py::test_parse_time[11:04:05pm-expected9] PASSED [ 91%]
+tests/test_string_parsers.py::test_parse_time[11:04:05.6 PM-expected10] PASSED [ 92%]
+tests/test_string_parsers.py::test_parse_time[11:04:05.6PM-expected11] PASSED [ 94%]
+tests/test_string_parsers.py::test_parse_time[12  am-expected12] PASSED  [ 95%]
+tests/test_string_parsers.py::test_parse_daytime[Friday at 23:45-expected0] PASSED [ 97%]
+tests/test_string_parsers.py::test_parse_daytime[w0-expected1] PASSED    [ 98%]
+tests/test_string_parsers.py::test_parse_daytime[00:00-expected2] PASSED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_parse_day_non_ascii_digits[w\u0966-0] __________________
+
+day = 'w०', expected = 0
+
+    @pytest.mark.parametrize(
+        ("day", "expected"),
+        [("w\u00b2", None), ("w\u0966", 0), ("w\u0967", 1)],
+    )
+    def test_parse_day_non_ascii_digits(day, expected):
+>       assert _string_parsers.parse_day(day) == expected
+E       AssertionError: assert None == 0
+E        +  where None = <function parse_day at 0xe78727ce5580>('w०')
+E        +    where <function parse_day at 0xe78727ce5580> = _string_parsers.parse_day
+
+day        = 'w०'
+expected   = 0
+
+tests/test_string_parsers.py:121: AssertionError
+__________________ test_parse_day_non_ascii_digits[w\u0967-1] __________________
+
+day = 'w१', expected = 1
+
+    @pytest.mark.parametrize(
+        ("day", "expected"),
+        [("w\u00b2", None), ("w\u0966", 0), ("w\u0967", 1)],
+    )
+    def test_parse_day_non_ascii_digits(day, expected):
+>       assert _string_parsers.parse_day(day) == expected
+E       AssertionError: assert None == 1
+E        +  where None = <function parse_day at 0xe78727ce5580>('w१')
+E        +    where <function parse_day at 0xe78727ce5580> = _string_parsers.parse_day
+
+day        = 'w१'
+expected   = 1
+
+tests/test_string_parsers.py:121: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_string_parsers.py::test_parse_day_non_ascii_digits[w\u0966-0]
+FAILED tests/test_string_parsers.py::test_parse_day_non_ascii_digits[w\u0967-1]
+========================= 2 failed, 66 passed in 0.14s =========================
+
+--- stderr ---
+

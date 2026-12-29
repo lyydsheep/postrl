@@ -1,0 +1,60 @@
+$ pytest -v tests/test_types/test_Path.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 9 items
+
+tests/test_types/test_Path.py::test_path_dash_no_byteswarning PASSED     [ 11%]
+tests/test_types/test_Path.py::test_path_resolve_symlink PASSED          [ 22%]
+tests/test_types/test_Path.py::test_path_surrogates PASSED               [ 33%]
+tests/test_types/test_Path.py::test_invalid_path_with_esc_sequence PASSED [ 44%]
+tests/test_types/test_Path.py::test_path_type[None-a/b/c.txt] PASSED     [ 55%]
+tests/test_types/test_Path.py::test_path_type[str-a/b/c.txt] PASSED      [ 66%]
+tests/test_types/test_Path.py::test_path_type[bytes-a/b/c.txt] PASSED    [ 77%]
+tests/test_types/test_Path.py::test_path_type[Path-expect3] PASSED       [ 88%]
+tests/test_types/test_Path.py::test_path_converted_type_parameter_at_runtime FAILED [100%]
+
+=================================== FAILURES ===================================
+________________ test_path_converted_type_parameter_at_runtime _________________
+
+    def test_path_converted_type_parameter_at_runtime():
+>       assert t.get_args(click.Path[pathlib.Path]) == (pathlib.Path,)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_Path.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:109: in __class_getitem__
+    return super().__class_getitem__(params)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/typing.py:379: in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/typing.py:1864: in __class_getitem__
+    _check_generic(cls, params, len(cls.__parameters__))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'click.types.Path'>, parameters = (<class 'pathlib.Path'>,)
+elen = 0
+
+    def _check_generic(cls, parameters, elen):
+        """Check correct count for parameters of a generic cls (internal helper).
+    
+        This gives a nice error message in case of count mismatch.
+        """
+        if not elen:
+>           raise TypeError(f"{cls} is not a generic class")
+E           TypeError: <class 'click.types.Path'> is not a generic class
+
+/usr/local/lib/python3.11/typing.py:290: TypeError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_types/test_Path.py::test_path_converted_type_parameter_at_runtime
+========================= 1 failed, 8 passed in 0.16s ==========================
+
+--- stderr ---
+

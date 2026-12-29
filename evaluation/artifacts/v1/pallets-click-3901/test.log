@@ -1,0 +1,111 @@
+$ pytest -v tests/test_commands.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 104 items
+
+tests/test_commands.py::test_other_command_invoke PASSED                 [  0%]
+tests/test_commands.py::test_other_command_forward PASSED                [  1%]
+tests/test_commands.py::test_forwarded_params_consistency PASSED         [  2%]
+tests/test_commands.py::test_auto_shorthelp PASSED                       [  3%]
+tests/test_commands.py::test_command_no_args_is_help PASSED              [  4%]
+tests/test_commands.py::test_default_maps PASSED                         [  5%]
+tests/test_commands.py::test_group_with_args[args0-2-Error: Missing command.] PASSED [  6%]
+tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.] PASSED [  7%]
+tests/test_commands.py::test_group_with_args[args2-0-obj=obj1\nmove\n] PASSED [  8%]
+tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.] PASSED [  9%]
+tests/test_commands.py::test_custom_parser PASSED                        [ 10%]
+tests/test_commands.py::test_object_propagation PASSED                   [ 11%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params0-42] PASSED [ 12%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params1-15] PASSED [ 13%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params2-expected2] PASSED [ 14%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params3-None] PASSED [ 15%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params4-None] PASSED [ 16%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params5-False] PASSED [ 17%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params6-True] PASSED [ 18%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params7-3.14] PASSED [ 19%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params8-expected8] PASSED [ 20%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params9-expected9] PASSED [ 21%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params10-None] PASSED [ 22%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params11-b] PASSED [ 23%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params12-/tmp] PASSED [ 24%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params13-False] PASSED [ 25%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params14-True] PASSED [ 25%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params15-0] PASSED [ 26%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params16-secret] PASSED [ 27%]
+tests/test_commands.py::test_invoked_subcommand PASSED                   [ 28%]
+tests/test_commands.py::test_subcommand_metavar_marks_optional[False-False-COMMAND [ARGS]...] PASSED [ 29%]
+tests/test_commands.py::test_subcommand_metavar_marks_optional[False-True-[COMMAND] [ARGS]...] PASSED [ 30%]
+tests/test_commands.py::test_subcommand_metavar_marks_optional[True-False-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...] PASSED [ 31%]
+tests/test_commands.py::test_subcommand_metavar_marks_optional[True-True-[COMMAND1] [ARGS]... [COMMAND2 [ARGS]...]...] PASSED [ 32%]
+tests/test_commands.py::test_aliased_command_canonical_name PASSED       [ 33%]
+tests/test_commands.py::test_group_add_command_name PASSED               [ 34%]
+tests/test_commands.py::test_iter_params_for_processing[invocation_order0-declaration_order0-expected_order0] PASSED [ 35%]
+tests/test_commands.py::test_iter_params_for_processing[invocation_order1-declaration_order1-expected_order1] PASSED [ 36%]
+tests/test_commands.py::test_iter_params_for_processing[invocation_order2-declaration_order2-
+...[truncated]...
+nds.py::test_get_help_option_names[conflict-flag-off] PASSED [ 77%]
+tests/test_commands.py::test_get_help_option_names[all-removed] PASSED   [ 78%]
+tests/test_commands.py::test_get_help_option_names[dedupe-and-conflict] PASSED [ 79%]
+tests/test_commands.py::test_help_param_priority PASSED                  [ 80%]
+tests/test_commands.py::test_unprocessed_options PASSED                  [ 81%]
+tests/test_commands.py::test_deprecated_in_help_messages[True-CLI HELP] PASSED [ 82%]
+tests/test_commands.py::test_deprecated_in_help_messages[True-None] PASSED [ 83%]
+tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP] PASSED [ 84%]
+tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None] PASSED [ 85%]
+tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True] PASSED [ 86%]
+tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD] PASSED [ 87%]
+tests/test_commands.py::test_deprecated_empty_help_no_leading_space[None-True] PASSED [ 88%]
+tests/test_commands.py::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD] PASSED [ 89%]
+tests/test_commands.py::test_deprecated_help_text_is_not_translated FAILED [ 90%]
+tests/test_commands.py::test_deprecated_in_invocation[True] PASSED       [ 91%]
+tests/test_commands.py::test_deprecated_in_invocation[USE OTHER COMMAND INSTEAD] PASSED [ 92%]
+tests/test_commands.py::test_command_parse_args_collects_option_prefixes PASSED [ 93%]
+tests/test_commands.py::test_group_parse_args_collects_base_option_prefixes PASSED [ 94%]
+tests/test_commands.py::test_group_invoke_collects_used_option_prefixes PASSED [ 95%]
+tests/test_commands.py::test_abort_exceptions_with_disabled_standalone_mode[EOFError] PASSED [ 96%]
+tests/test_commands.py::test_abort_exceptions_with_disabled_standalone_mode[KeyboardInterrupt] PASSED [ 97%]
+tests/test_commands.py::test_unknown_command PASSED                      [ 98%]
+tests/test_commands.py::test_suggest_possible_commands[pause-Did you mean 'push'?] PASSED [ 99%]
+tests/test_commands.py::test_suggest_possible_commands[decline-(Did you mean one of: 'declare', 'refine'?)] PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_deprecated_help_text_is_not_translated __________________
+
+runner = <click.testing.CliRunner object at 0xe675576c2190>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xe675576c2990>
+
+    def test_deprecated_help_text_is_not_translated(runner, monkeypatch):
+        """Only the label goes through ``gettext``. A command's help text is
+        application data, and a command that is not deprecated never translates it.
+        """
+        monkeypatch.setattr(click.core, "_", lambda message: message.upper())
+    
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command(deprecated="REASON", help="sub help")
+        def sub():
+            pass
+    
+        # Long help, from ``format_help_text``.
+>       assert "sub help (DEPRECATED: REASON)" in runner.invoke(sub, ["--help"]).output
+E       AssertionError: assert 'sub help (DEPRECATED: REASON)' in 'Usage: sub [OPTIONS]\n\n  SUB HELP (DEPRECATED: REASON)\n\nOPTIONS:\n  --help  Show this message and exit.\n'
+E        +  where 'Usage: sub [OPTIONS]\n\n  SUB HELP (DEPRECATED: REASON)\n\nOPTIONS:\n  --help  Show this message and exit.\n' = <Result okay>.output
+E        +    where <Result okay> = invoke(<Command sub>, ['--help'])
+E        +      where invoke = <click.testing.CliRunner object at 0xe675576c2190>.invoke
+
+tests/test_commands.py:602: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_commands.py::test_deprecated_help_text_is_not_translated - ...
+======================== 1 failed, 103 passed in 0.10s =========================
+
+--- stderr ---
+

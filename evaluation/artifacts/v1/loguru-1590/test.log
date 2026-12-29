@@ -1,0 +1,112 @@
+$ pytest -v tests/test_filesink_rotation.py tests/test_string_parsers.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.2, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 263 items
+
+tests/test_filesink_rotation.py::test_renaming PASSED                    [  0%]
+tests/test_filesink_rotation.py::test_no_renaming PASSED                 [  0%]
+tests/test_filesink_rotation.py::test_size_rotation[8] PASSED            [  1%]
+tests/test_filesink_rotation.py::test_size_rotation[8.0] PASSED          [  1%]
+tests/test_filesink_rotation.py::test_size_rotation[7.99] PASSED         [  1%]
+tests/test_filesink_rotation.py::test_size_rotation[8 B] FAILED          [  2%]
+tests/test_filesink_rotation.py::test_size_rotation[8e-6MB] FAILED       [  2%]
+tests/test_filesink_rotation.py::test_size_rotation[0.008 kiB] FAILED    [  3%]
+tests/test_filesink_rotation.py::test_size_rotation[64b] FAILED          [  3%]
+tests/test_filesink_rotation.py::test_time_rotation[13-hours0] PASSED    [  3%]
+tests/test_filesink_rotation.py::test_time_rotation[13:00-hours1] PASSED [  4%]
+tests/test_filesink_rotation.py::test_time_rotation[13:00:00-hours2] PASSED [  4%]
+tests/test_filesink_rotation.py::test_time_rotation[13:00:00.123456-hours3] PASSED [  4%]
+tests/test_filesink_rotation.py::test_time_rotation[11:00-hours4] PASSED [  5%]
+tests/test_filesink_rotation.py::test_time_rotation[1:30 PM-hours5] PASSED [  5%]
+tests/test_filesink_rotation.py::test_time_rotation[1 PM-hours6] PASSED  [  6%]
+tests/test_filesink_rotation.py::test_time_rotation[12 am-hours7] PASSED [  6%]
+tests/test_filesink_rotation.py::test_time_rotation[12am-hours8] PASSED  [  6%]
+tests/test_filesink_rotation.py::test_time_rotation[1:30pm-hours9] PASSED [  7%]
+tests/test_filesink_rotation.py::test_time_rotation[w0-hours10] PASSED   [  7%]
+tests/test_filesink_rotation.py::test_time_rotation[W0 at 00:00-hours11] PASSED [  7%]
+tests/test_filesink_rotation.py::test_time_rotation[W6-hours12] PASSED   [  8%]
+tests/test_filesink_rotation.py::test_time_rotation[saturday-hours13] PASSED [  8%]
+tests/test_filesink_rotation.py::test_time_rotation[w6 at 00-hours14] PASSED [  9%]
+tests/test_filesink_rotation.py::test_time_rotation[ W6 at 13 -hours15] PASSED [  9%]
+tests/test_filesink_rotation.py::test_time_rotation[w2  at  11:00:00 AM-hours16] PASSED [  9%]
+tests/test_filesink_rotation.py::test_time_rotation[MonDaY at 11:00:30.123-hours17] PASSED [ 10%]
+tests/test_filesink_rotation.py::test_time_rotation[sunday-hours18] PASSED [ 10%]
+tests/test_filesink_rotation.py::test_time_rotation[SUNDAY at 11:00-hours19] PASSED [ 11%]
+tests/test_filesink_rotation.py::test_time_rotation[sunDAY at 1:0:0.0 pm-hours20] PASSED [ 11%]
+tests/test_filesink_rotation.py::test_time_rotation[w1 at 13:00-hours21] PASSED [ 11%]
+tests/test_filesink_rotation.py::test_time_rotation[tuesday at 13:00-hours22] PASSED [ 12%]
+tests/test_filesink_rotation.py::test_time_rotation[monday at 13:00-hours23] PASSED [ 12%]
+tests/test_filesink_rotation.py::test_time_rotation[w3 at 11:00-hours24] PASSED [ 12%]
+tests/test_filesink_rotation.py::test_time_rotation[when25-hours25] PASSED [ 13%]
+tests/test_filesink_rotation.py::test_time_rotation[when26-hours26] PASSED [ 13%]
+tests/test_filesink_rotation.py::test_time_rotation[2 h-hours27] PASSED  [ 14%]
+tests/test_filesink_rotation.py::test_time_rotation[1 hour-hours28] PASSED [ 14%]
+tests/test_filesink_rotation.py::test_time_rotation[7 days-hours29] PASSED [ 14%]
+tests/test_filesink_rotation.py::test_time_rotation[1h 30 minutes-hours30] PASSED [ 15%]
+tests/test_filesink_rotation.py::test_time_rotation[1e6s-hours31] PASSED [ 15%]
+tests/test_filesink_rotation.py::test_time_rotation[1 w, 2D-hours32] PASSED [ 15%]
+tests/test_filesink_rotation.py::test_time_rotation[1.5d-hours33] PASSED [ 16%]
+tests/test_filesink_rotation.py::test_time_rotation[1.222 hours, 3.44s-hours34] PASSED [ 16%]
+tests/test_
+...[truncated]...
+5), match='100IB'>
+reg        = re.compile('([e\\+\\-\\.\\d]+?)\\s*([kmgtpezy])?(?:i)?(b)', re.IGNORECASE)
+size       = '100IB'
+
+loguru/_string_parsers.py:130: ValueError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_filesink_rotation.py::test_size_rotation[8 B] - ValueError:...
+FAILED tests/test_filesink_rotation.py::test_size_rotation[8e-6MB] - ValueErr...
+FAILED tests/test_filesink_rotation.py::test_size_rotation[0.008 kiB] - Value...
+FAILED tests/test_filesink_rotation.py::test_size_rotation[64b] - ValueError:...
+FAILED tests/test_filesink_rotation.py::test_rotation_at_remove[w] - ValueErr...
+FAILED tests/test_filesink_rotation.py::test_rotation_at_remove[x] - ValueErr...
+FAILED tests/test_filesink_rotation.py::test_no_rotation_at_remove[a] - Value...
+FAILED tests/test_filesink_rotation.py::test_no_rotation_at_remove[a+] - Valu...
+FAILED tests/test_filesink_rotation.py::test_multiple_rotation_conditions - V...
+FAILED tests/test_filesink_rotation.py::test_invalid_size_rotation[-1 MB] - A...
+FAILED tests/test_filesink_rotation.py::test_invalid_size_rotation[-1e400 B]
+FAILED tests/test_filesink_rotation.py::test_invalid_value_size_rotation[111.111.111 kb]
+FAILED tests/test_filesink_rotation.py::test_invalid_value_size_rotation[e KB]
+FAILED tests/test_filesink_rotation.py::test_invalid_unit_rotation_duration[100iB]
+FAILED tests/test_filesink_rotation.py::test_zero_size_rotation_is_allowed[0 B]
+FAILED tests/test_filesink_rotation.py::test_zero_size_rotation_is_allowed[0 MB]
+FAILED tests/test_filesink_rotation.py::test_none_in_rotation_collection_rejected[rotation1]
+FAILED tests/test_filesink_rotation.py::test_none_in_rotation_collection_rejected[rotation2]
+FAILED tests/test_filesink_rotation.py::test_none_in_rotation_collection_rejected[rotation3]
+FAILED tests/test_filesink_rotation.py::test_none_in_rotation_collection_rejected[rotation4]
+FAILED tests/test_string_parsers.py::test_parse_size[1 b-0.125] - ValueError:...
+FAILED tests/test_string_parsers.py::test_parse_size[1 B-1] - ValueError: not...
+FAILED tests/test_string_parsers.py::test_parse_size[1 KB-1000.0] - ValueErro...
+FAILED tests/test_string_parsers.py::test_parse_size[1 MB-1000000.0] - ValueE...
+FAILED tests/test_string_parsers.py::test_parse_size[1 GB-1000000000.0] - Val...
+FAILED tests/test_string_parsers.py::test_parse_size[1 TB-1000000000000.0] - ...
+FAILED tests/test_string_parsers.py::test_parse_size[1 PB-1000000000000000.0]
+FAILED tests/test_string_parsers.py::test_parse_size[1 EB-1e+18] - ValueError...
+FAILED tests/test_string_parsers.py::test_parse_size[1 ZB-1e+21] - ValueError...
+FAILED tests/test_string_parsers.py::test_parse_size[1 YB-1e+24] - ValueError...
+FAILED tests/test_string_parsers.py::test_parse_size[1 KiB-1024] - ValueError...
+FAILED tests/test_string_parsers.py::test_parse_size[1 Mib-131072] - ValueErr...
+FAILED tests/test_string_parsers.py::test_parse_size[1.5 B-1.5] - ValueError:...
+FAILED tests/test_string_parsers.py::test_parse_size[1.5e1 KB-15000] - ValueE...
+FAILED tests/test_string_parsers.py::test_parse_size[1.5 KiB-1536] - ValueErr...
+FAILED tests/test_string_parsers.py::test_parse_size[1.5e1EB-1.5e+19] - Value...
+FAILED tests/test_string_parsers.py::test_parse_size[1e-1EB-1e+17] - ValueErr...
+FAILED tests/test_string_parsers.py::test_parse_size[1EB-1e+18] - ValueError:...
+FAILED tests/test_string_parsers.py::test_parse_size[1EiB-1152921504606846976]
+FAILED tests/test_string_parsers.py::test_parse_size_rejects_standalone_binary_prefix[1 iB]
+FAILED tests/test_string_parsers.py::test_parse_size_rejects_standalone_binary_prefix[100iB]
+FAILED tests/test_string_parsers.py::test_parse_size_rejects_standalone_binary_prefix[100ib]
+FAILED tests/test_string_parsers.py::test_parse_size_rejects_standalone_binary_prefix[100IB]
+================== 43 failed, 217 passed, 3 skipped in 32.57s ==================
+
+--- stderr ---
+

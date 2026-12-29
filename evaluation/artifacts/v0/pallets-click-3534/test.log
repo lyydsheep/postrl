@@ -1,0 +1,101 @@
+$ pytest -v tests/test_termui.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 0
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 238 items
+
+tests/test_termui.py::test_progressbar_strip_regression PASSED           [  0%]
+tests/test_termui.py::test_progressbar_length_hint PASSED                [  0%]
+tests/test_termui.py::test_progressbar_no_tty PASSED                     [  1%]
+tests/test_termui.py::test_progressbar_hidden_manual PASSED              [  1%]
+tests/test_termui.py::test_progressbar_time_per_iteration[avg0-0.0] PASSED [  2%]
+tests/test_termui.py::test_progressbar_time_per_iteration[avg1-2.5] PASSED [  2%]
+tests/test_termui.py::test_progressbar_eta[False-5] PASSED               [  2%]
+tests/test_termui.py::test_progressbar_eta[True-0] PASSED                [  3%]
+tests/test_termui.py::test_progressbar_format_eta[0-00:00:00] PASSED     [  3%]
+tests/test_termui.py::test_progressbar_format_eta[30-00:00:30] PASSED    [  4%]
+tests/test_termui.py::test_progressbar_format_eta[90-00:01:30] PASSED    [  4%]
+tests/test_termui.py::test_progressbar_format_eta[900-00:15:00] PASSED   [  5%]
+tests/test_termui.py::test_progressbar_format_eta[9000-02:30:00] PASSED  [  5%]
+tests/test_termui.py::test_progressbar_format_eta[99999999999-1157407d 09:46:39] PASSED [  5%]
+tests/test_termui.py::test_progressbar_format_eta[None-] PASSED          [  6%]
+tests/test_termui.py::test_progressbar_format_pos[0-5] PASSED            [  6%]
+tests/test_termui.py::test_progressbar_format_pos[-1-1] PASSED           [  7%]
+tests/test_termui.py::test_progressbar_format_pos[5-5] PASSED            [  7%]
+tests/test_termui.py::test_progressbar_format_pos[6-5] PASSED            [  7%]
+tests/test_termui.py::test_progressbar_format_pos[4-0] PASSED            [  8%]
+tests/test_termui.py::test_progressbar_format_bar[8-False-7-0-#######-] PASSED [  8%]
+tests/test_termui.py::test_progressbar_format_bar[0-True-8-0-########] PASSED [  9%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-True-True-0-  [--------]  0/0    0%] PASSED [  9%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-False-True-0-  [--------]  0/0] PASSED [ 10%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-False-False-0-  [--------]0] PASSED [ 10%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-False-False-0-  [--------]1] PASSED [ 10%]
+tests/test_termui.py::test_progressbar_format_progress_line[8-True-True-8-  [########]  8/8  100%] PASSED [ 11%]
+tests/test_termui.py::test_progressbar_format_progress_line_with_show_func[test] PASSED [ 11%]
+tests/test_termui.py::test_progressbar_format_progress_line_with_show_func[None] PASSED [ 12%]
+tests/test_termui.py::test_progressbar_init_exceptions PASSED            [ 12%]
+tests/test_termui.py::test_progressbar_iter_outside_with_exceptions PASSED [ 13%]
+tests/test_termui.py::test_progressbar_is_iterator PASSED                [ 13%]
+tests/test_termui.py::test_choices_list_in_prompt PASSED                 [ 13%]
+tests/test_termui.py::test_file_prompt_default_format[file_kwargs0] PASSED [ 14%]
+tests/test_termui.py::test_file_prompt_default_format[file_kwargs1] PASSED [ 14%]
+tests/test_termui.py::test_file_prompt_default_format[file_kwargs2] PASSED [ 15%]
+tests/test_termui.py::test_secho PASSED                                  [ 15%]
+tests/test_termui.py::test_secho_non_text[123-\x1b[45m123\x1b[0m] PASSED [ 15%]
+tests/test_termui.py::test_secho_non_text[test-test] PASSED              [ 16%]
+tests/test_termui.py::test_progressbar_yields_all_items PASSED           [ 16%]
+tests/test_termui.py::test_progressbar_update PASSED                     [ 17%]
+tests/test_termui.py::test_progressbar_item_show_func PASSED             [ 17%]
+tests/test_termui.py::test_progressbar_update_with_item_show_func PASSED [ 18%]
+tests/test_termui.py::test_progress_bar_update_min_steps PASSED     
+...[truncated]...
+gs61-[Y/n]-y-True] PASSED [ 84%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params62-args62-[Y/n]-n-False] PASSED [ 84%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params63-args63-[y/N]--False] PASSED [ 84%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params64-args64-[y/N]-y-True] PASSED [ 85%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params65-args65-[y/N]-n-False] PASSED [ 85%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params66-args66-[y/N]--False] PASSED [ 86%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params67-args67-[y/N]-y-True] PASSED [ 86%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params68-args68-[y/N]-n-False] PASSED [ 86%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params69-args69-[y/n]--expected69] PASSED [ 87%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params70-args70-[y/n]-y-True] PASSED [ 87%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params71-args71-[y/n]-n-False] PASSED [ 88%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params72-args72-[y/n]--expected72] PASSED [ 88%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params73-args73-[y/n]-y-True] PASSED [ 89%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params74-args74-[y/n]-n-False] PASSED [ 89%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params75-args75---expected75] PASSED [ 89%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params76-args76--y-y] PASSED [ 90%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params77-args77--n-n] PASSED [ 90%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params78-args78-[False]--False] PASSED [ 91%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params79-args79-[False]-y-y] PASSED [ 91%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params80-args80-[False]-n-n] PASSED [ 92%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params81-args81---expected81] PASSED [ 92%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params82-args82--y-y] PASSED [ 92%]
+tests/test_termui.py::test_flag_value_prompt[--flag-opt_params83-args83--n-n] PASSED [ 93%]
+tests/test_termui.py::test_hide_input_error_message[builtin-int-masks-repr-value] PASSED [ 93%]
+tests/test_termui.py::test_hide_input_error_message[custom-no-value-shows-message] PASSED [ 94%]
+tests/test_termui.py::test_hide_input_error_message[custom-raw-value-masked] PASSED [ 94%]
+tests/test_termui.py::test_hide_input_error_message[unquoted-custom-message-should-mask-not-fallback] PASSED [ 94%]
+tests/test_termui.py::test_hide_input_error_message[mixed-quoted-and-raw-both-masked-at-source] PASSED [ 95%]
+tests/test_termui.py::test_hide_input_error_message[intrange-numeric-substring-falls-back-to-generic] PASSED [ 95%]
+tests/test_termui.py::test_hide_input_error_message[partial-word-match-falls-back-to-generic] PASSED [ 96%]
+tests/test_termui.py::test_hide_input_error_message[raw-value-should-be-masked-not-fallback] PASSED [ 96%]
+tests/test_termui.py::test_hide_input_error_message[multi-occurrence-raw-mask-all] PASSED [ 97%]
+tests/test_termui.py::test_hide_input_error_message[multi-occurrence-repr-mask-all] PASSED [ 97%]
+tests/test_termui.py::test_hide_input_error_message[regex-special-chars-must-be-escaped] PASSED [ 97%]
+tests/test_termui.py::test_hide_input_error_message[unicode-value-masked] PASSED [ 98%]
+tests/test_termui.py::test_hide_input_error_message[apostrophe-in-value-uses-double-quote-repr] PASSED [ 98%]
+tests/test_termui.py::test_hide_input_error_message[mixed-quoted-and-raw-mask-both] PASSED [ 99%]
+tests/test_termui.py::test_hide_input_confirmation_prompt_mismatch_unaffected PASSED [ 99%]
+tests/test_termui.py::test_hide_input_value_never_leaks_when_err_true PASSED [100%]
+
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+======================= 215 passed, 23 skipped in 0.21s ========================
+
+--- stderr ---
+
