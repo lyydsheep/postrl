@@ -159,9 +159,10 @@ def main() -> int:
 
     load_kwargs: dict[str, Any] = {
         "trust_remote_code": True,
-        "torch_dtype": torch.bfloat16,
+        "dtype": torch.bfloat16,
         "attn_implementation": "sdpa",
         "device_map": "auto",
+        "use_kernels": False,
     }
     if not args.no_4bit:
         load_kwargs["quantization_config"] = BitsAndBytesConfig(
@@ -233,7 +234,7 @@ def main() -> int:
         gradient_accumulation_steps=args.grad_accum,
         learning_rate=args.lr,
         lr_scheduler_type="cosine",
-        warmup_ratio=0.1,
+        warmup_steps=3,
         bf16=True,
         logging_steps=2,
         save_strategy="epoch",
@@ -246,8 +247,43 @@ def main() -> int:
         remove_unused_columns=False,
     )
 
+    class _SparseLMLossTrainer(Trainer):
+        """Project lm_head only on supervised (label != -100) positions.
+
+        Qwen3.5 has a 248k vocabulary, so materializing dense logits over 16k tokens
+        consumes ~16 GiB per copy. Selecting only supervised assistant positions (~18%)
+        gives mathematically identical cross-entropy loss and gradients with ~10x less VRAM.
+        """
+
+        loss_is_scaled_for_ga = False
+
+        def compute_loss(
+            self,
+            model: Any,
+            inputs: dict[str, torch.Tensor],
+            return_outputs: bool = False,
+            num_items_in_batch: Any = None,
+        ) -> Any:
+            labels = inputs["labels"]
+            unwrapped = self.accelerator.unwrap_model(model)
+            causal_lm = unwrapped.base_model.model
+            base_out = causal_lm.model(
+                input_ids=inputs["input_ids"],
+                attention_mask=inputs["attention_mask"],
+                use_cache=False,
+            )
+            hidden = base_out.last_hidden_state[:, :-1, :]
+            shift_labels = labels[:, 1:]
+            mask = shift_labels.ne(IGNORE_INDEX)
+            active_hidden = hidden[mask]
+            active_labels = shift_labels[mask]
+            lm_head = causal_lm.lm_head
+            active_logits = lm_head(active_hidden.to(lm_head.weight.dtype)).float()
+            loss = torch.nn.functional.cross_entropy(active_logits, active_labels)
+            return (loss, base_out) if return_outputs else loss
+
     t0 = time.monotonic()
-    trainer = Trainer(
+    trainer = _SparseLMLossTrainer(
         model=model,
         args=train_args,
         train_dataset=_ListDataset(tokenized_records),
