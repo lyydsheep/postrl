@@ -263,7 +263,7 @@ def render_blind_eval_report_md(
         examples = training_summary.get("examples", "?")
         lora_r = training_summary.get("lora_rank")
         lora_a = training_summary.get("lora_alpha")
-        lr = training_summary.get("lr")
+        lr = training_summary.get("learning_rate") or training_summary.get("lr")
         epochs = training_summary.get("epochs")
         loss = training_summary.get("train_loss")
         elapsed = training_summary.get("elapsed_sec")
