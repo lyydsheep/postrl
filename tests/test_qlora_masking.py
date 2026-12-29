@@ -4,7 +4,11 @@ from typing import Any
 
 import pytest
 
-from postrl.training.masking import IGNORE_INDEX, build_assistant_only_labels
+from postrl.training.masking import (
+    IGNORE_INDEX,
+    build_assistant_only_labels,
+    normalize_messages_for_chat_template,
+)
 
 
 def _fake_render_ids(
@@ -85,3 +89,25 @@ def test_build_assistant_only_labels_validates_inputs() -> None:
         )
     with pytest.raises(ValueError, match="empty"):
         build_assistant_only_labels([], [], _fake_render_ids)
+
+
+def test_normalize_messages_for_chat_template_parses_json_arguments() -> None:
+    msgs = [
+        {"role": "user", "content": "hi"},
+        {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "id": "1",
+                    "type": "function",
+                    "function": {"name": "read", "arguments": '{"a": 1}'},
+                }
+            ],
+        },
+    ]
+    out = normalize_messages_for_chat_template(msgs)
+    assert out[1]["tool_calls"][0]["function"]["arguments"] == {"a": 1}
+    # Original input is not mutated
+    assert isinstance(msgs[1]["tool_calls"][0]["function"]["arguments"], str)
+

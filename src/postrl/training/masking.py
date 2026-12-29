@@ -1,10 +1,34 @@
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
 IGNORE_INDEX = -100
+
+
+def normalize_messages_for_chat_template(
+    messages: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Convert JSON-string tool_call arguments to dicts for Jinja templates (e.g. Qwen3.5)."""
+    normalized: list[dict[str, Any]] = []
+    for msg in messages:
+        tool_calls = msg.get("tool_calls")
+        if not tool_calls:
+            normalized.append(msg)
+            continue
+        new_tcs: list[dict[str, Any]] = []
+        for tc in tool_calls:
+            fn = tc.get("function")
+            if isinstance(fn, dict) and isinstance(fn.get("arguments"), str):
+                raw_args = fn["arguments"].strip()
+                parsed_args: Any = json.loads(raw_args) if raw_args else {}
+                new_tcs.append({**tc, "function": {**fn, "arguments": parsed_args}})
+            else:
+                new_tcs.append(tc)
+        normalized.append({**msg, "tool_calls": new_tcs})
+    return normalized
 
 
 @dataclass(frozen=True)

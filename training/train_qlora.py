@@ -24,7 +24,11 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(_REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT / "src"))
 
-from postrl.training.masking import IGNORE_INDEX, build_assistant_only_labels  # noqa: E402
+from postrl.training.masking import (  # noqa: E402
+    IGNORE_INDEX,
+    build_assistant_only_labels,
+    normalize_messages_for_chat_template,
+)
 
 
 def _parse_args() -> argparse.Namespace:
@@ -73,7 +77,7 @@ def _make_render_ids(tokenizer: Any):
         add_generation_prompt: bool,
     ) -> list[int]:
         rendered = tokenizer.apply_chat_template(
-            messages,
+            normalize_messages_for_chat_template(messages),
             tools=tools or None,
             tokenize=True,
             add_generation_prompt=add_generation_prompt,
@@ -185,6 +189,9 @@ def main() -> int:
             "k_proj",
             "v_proj",
             "o_proj",
+            "in_proj_qkv",
+            "in_proj_z",
+            "out_proj",
             "gate_proj",
             "up_proj",
             "down_proj",

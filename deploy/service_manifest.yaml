@@ -1,0 +1,34 @@
+service_name: postrl-code-repair-agent
+schema_version: "1.0"
+endpoint:
+  base_url: http://127.0.0.1:8000/v1
+  health_path: /models
+  serving_engine: vllm
+  tool_call_parser: qwen3_coder
+  thinking_enabled: false
+harness:
+  version: "0.2.0"
+  max_steps: 25
+  sandbox_policy:
+    network_mode: none
+    strip_future_git_history: true
+    host_execution_allowed: false
+routing:
+  active_model: qwen3.5-9b-v1
+  rollback_model: qwen3.5-9b-v0
+models:
+  qwen3.5-9b-v0:
+    role: baseline_fallback
+    base_model: Qwen/Qwen3.5-9B
+    adapter_path: null
+    status: standby
+  qwen3.5-9b-v1:
+    role: post_trained_sft
+    base_model: Qwen/Qwen3.5-9B
+    adapter_path: saves/qwen3_5-9b-postrl-v1
+    training_summary: training/training_summary_v1.json
+    status: active
+feedback_policy:
+  queue_path: deploy/feedback_queue.jsonl
+  auto_ingest_failures_to_sft: false
+  requires_human_review_and_test_pass: true
