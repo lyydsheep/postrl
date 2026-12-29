@@ -1,0 +1,13 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index f29dc46..1f8d10e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1180,7 +1180,7 @@ class Command:
+         for param in self.params:
+             all_names.difference_update(param.opts)
+             all_names.difference_update(param.secondary_opts)
+-        return list(all_names)
++        return sorted(all_names)
+ 
+     def get_help_option(self, ctx: Context) -> Option | None:
+         """Returns the help option object.

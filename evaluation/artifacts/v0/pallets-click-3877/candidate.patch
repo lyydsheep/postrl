@@ -1,0 +1,37 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index 1f9323a..d4c75f4 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2353,6 +2353,32 @@ class Parameter(ABC):
+     deprecated: bool | str
+     help: str | None
+ 
++    @property
++    def spec(self) -> str:
++        """Returns the human-readable name of this parameter as it appears in
++        help text. This is the same as the name for options, but the metavar
++        for arguments.
++
++        .. versionadded:: 8.6.0
++        """
++        return self._get_spec()
++
++    @property
++    def human_readable_name(self) -> str:
++        """Deprecated. Use :attr:`spec` instead.
++
++        .. deprecated:: 8.6.0
++        """
++        import warnings
++
++        warnings.warn(
++            "Parameter.human_readable_name is deprecated and will be removed in Click 9.0. "
++            "Use Parameter.spec instead.",
++            DeprecationWarning,
++            stacklevel=2,
++        )
++        return self.spec
++
+     def __init__(
+         self,
+         param_decls: cabc.Sequence[str] | None = None,

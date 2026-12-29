@@ -1,0 +1,13 @@
+diff --git a/typer/core.py b/typer/core.py
+index edd9370..0a08d3e 100644
+--- a/typer/core.py
++++ b/typer/core.py
+@@ -673,6 +673,8 @@ class TyperOption(_click.Parameter):
+         if rv is None:
+             return None
+ 
++        return rv
++
+     def resolve_envvar_value(self, ctx: _click.Context) -> str | None:
+         rv = super().resolve_envvar_value(ctx)
+ 

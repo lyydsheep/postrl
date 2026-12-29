@@ -1,0 +1,30 @@
+diff --git a/loguru/_file_sink.py b/loguru/_file_sink.py
+index 21689de..0a42e8d 100644
+--- a/loguru/_file_sink.py
++++ b/loguru/_file_sink.py
+@@ -229,7 +229,7 @@ class FileSink:
+         self._path = str(path)
+ 
+         self._glob_patterns = self._make_glob_patterns(self._path)
+-        self._rotation_function = self._make_rotation_function(rotation)
++        self._rotation_function = self._make_rotation_function(rotation) if rotation is not None else None
+         self._retention_function = self._make_retention_function(retention)
+         self._compression_function = self._make_compression_function(compression)
+ 
+@@ -382,14 +382,14 @@ class FileSink:
+ 
+     @staticmethod
+     def _make_rotation_function(rotation):
+-        if rotation is None:
+-            return None
+         if isinstance(rotation, (list, tuple, set)):
+             if len(rotation) == 0:
+                 raise ValueError("Must provide at least one rotation condition")
+             return Rotation.RotationGroup(
+                 [FileSink._make_rotation_function(rot) for rot in rotation]
+             )
++        if rotation is None:
++            raise TypeError("Cannot infer rotation for objects of type: 'NoneType'")
+         if isinstance(rotation, str):
+             size = string_parsers.parse_size(rotation)
+             if size is not None:

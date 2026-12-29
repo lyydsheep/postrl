@@ -13,7 +13,9 @@ from postrl.schemas.trajectory import Trajectory
 class RunMetrics:
     model_version: str
     harness_version: str
-    total: int
+    split_total: int
+    completed: int
+    errored: int
     resolved: int
     resolve_rate: float
     patch_applied: int
@@ -41,22 +43,30 @@ def _index_latest_by_task(trajectories: list[Trajectory]) -> dict[str, Trajector
     return latest
 
 
-def _summarize_run(trajs: list[Trajectory], fallback_model: str = "unknown") -> RunMetrics:
-    total = len(trajs)
+def _summarize_run(
+    trajs: list[Trajectory],
+    *,
+    split_total: int,
+    fallback_model: str = "unknown",
+) -> RunMetrics:
+    completed = len(trajs)
+    denom = split_total if split_total > 0 else completed
     resolved = sum(1 for t in trajs if t.outcome and t.outcome.resolved)
     patch_applied = sum(1 for t in trajs if t.outcome and t.outcome.patch_applied)
     regression_tasks = sum(1 for t in trajs if t.outcome and t.outcome.regression_count > 0)
-    avg_steps = (sum(len(t.steps) for t in trajs) / total) if total else 0.0
-    avg_tokens = (sum(t.total_tokens for t in trajs) / total) if total else 0.0
+    avg_steps = (sum(len(t.steps) for t in trajs) / completed) if completed else 0.0
+    avg_tokens = (sum(t.total_tokens for t in trajs) / completed) if completed else 0.0
     stops = dict(sorted(Counter(t.stop_reason.value for t in trajs).items()))
     model_version = trajs[0].model_version if trajs else fallback_model
     harness_version = trajs[0].harness_version if trajs else "unknown"
     return RunMetrics(
         model_version=model_version,
         harness_version=harness_version,
-        total=total,
+        split_total=denom,
+        completed=completed,
+        errored=max(0, denom - completed),
         resolved=resolved,
-        resolve_rate=(resolved / total) if total else 0.0,
+        resolve_rate=(resolved / denom) if denom else 0.0,
         patch_applied=patch_applied,
         regression_tasks=regression_tasks,
         avg_steps=avg_steps,
@@ -143,8 +153,8 @@ def compare_blind_runs(
 
     per_repo = [(repo, vals[0], vals[1], vals[2]) for repo, vals in sorted(repo_stats.items())]
     return BlindComparison(
-        v0=_summarize_run(v0_ordered, fallback_model="v0"),
-        v1=_summarize_run(v1_ordered, fallback_model="v1"),
+        v0=_summarize_run(v0_ordered, split_total=len(blind_tasks), fallback_model="v0"),
+        v1=_summarize_run(v1_ordered, split_total=len(blind_tasks), fallback_model="v1"),
         per_repo=per_repo,
         newly_fixed=newly_fixed,
         regressed=regressed,
@@ -193,11 +203,13 @@ def render_blind_eval_report_md(
         ),
         (
             f"- **Baseline (`{cmp.v0.model_version}`)**: "
-            f"`{cmp.v0.resolved}/{cmp.v0.total}` (`{v0_pct:.1f}%`)."
+            f"`{cmp.v0.resolved}/{cmp.v0.split_total}` (`{v0_pct:.1f}%`; "
+            f"{cmp.v0.completed} completed, {cmp.v0.errored} context/timeout errors)."
         ),
         (
             f"- **Post-trained (`{cmp.v1.model_version}`)**: "
-            f"`{cmp.v1.resolved}/{cmp.v1.total}` (`{v1_pct:.1f}%`)."
+            f"`{cmp.v1.resolved}/{cmp.v1.split_total}` (`{v1_pct:.1f}%`; "
+            f"{cmp.v1.completed} completed, {cmp.v1.errored} context/timeout errors)."
         ),
         (
             f"- **Net delta**: `{delta_sign}{delta_resolved}` tasks "
@@ -210,12 +222,20 @@ def render_blind_eval_report_md(
         "| Metric | `v0` Baseline | `v1` SFT | Delta |",
         "| :--- | :---: | :---: | :---: |",
         (
-            f"| Resolved | {cmp.v0.resolved}/{cmp.v0.total} ({v0_pct:.1f}%) | "
-            f"{cmp.v1.resolved}/{cmp.v1.total} ({v1_pct:.1f}%) | {delta_sign}{delta_pp:.1f} pp |"
+            f"| Resolved (full blind split) | "
+            f"{cmp.v0.resolved}/{cmp.v0.split_total} ({v0_pct:.1f}%) | "
+            f"{cmp.v1.resolved}/{cmp.v1.split_total} ({v1_pct:.1f}%) | "
+            f"{delta_sign}{delta_pp:.1f} pp |"
         ),
         (
-            f"| Patch applied | {cmp.v0.patch_applied}/{cmp.v0.total} | "
-            f"{cmp.v1.patch_applied}/{cmp.v1.total} | {d_patch:+d} |"
+            f"| Completed without API/context error | "
+            f"{cmp.v0.completed}/{cmp.v0.split_total} | "
+            f"{cmp.v1.completed}/{cmp.v1.split_total} | "
+            f"{cmp.v1.completed - cmp.v0.completed:+d} |"
+        ),
+        (
+            f"| Patch applied | {cmp.v0.patch_applied}/{cmp.v0.completed} | "
+            f"{cmp.v1.patch_applied}/{cmp.v1.completed} | {d_patch:+d} |"
         ),
         (
             f"| Tasks with P2P regressions | {cmp.v0.regression_tasks} | "

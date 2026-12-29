@@ -14,20 +14,22 @@ harness:
     strip_future_git_history: true
     host_execution_allowed: false
 routing:
-  active_model: qwen3.5-9b-v1
+  active_model: qwen3.5-9b-v0
   rollback_model: qwen3.5-9b-v0
+  previous_model: qwen3.5-9b-v1
+  rollback_reason: "Blind test regression: v1 4/41 (9.8%) vs v0 10/41 (24.4%) caused by silent-teacher CoT suppression (99.6% empty thoughts)."
 models:
   qwen3.5-9b-v0:
     role: baseline_fallback
     base_model: Qwen/Qwen3.5-9B
     adapter_path: null
-    status: standby
+    status: active
   qwen3.5-9b-v1:
     role: post_trained_sft
     base_model: Qwen/Qwen3.5-9B
     adapter_path: saves/qwen3_5-9b-postrl-v1
     training_summary: training/training_summary_v1.json
-    status: active
+    status: rolled_back
 feedback_policy:
   queue_path: deploy/feedback_queue.jsonl
   auto_ingest_failures_to_sft: false

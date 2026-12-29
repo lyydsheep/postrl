@@ -1,0 +1,20 @@
+diff --git a/loguru/_string_parsers.py b/loguru/_string_parsers.py
+index fb8cbfa..c50e94f 100644
+--- a/loguru/_string_parsers.py
++++ b/loguru/_string_parsers.py
+@@ -1,5 +1,5 @@
+-import datetime
+ import re
++import datetime
+ from typing import Optional, Tuple
+ 
+ 
+@@ -269,7 +269,7 @@ def parse_day(day: str) -> Optional[int]:
+     day = day.strip().lower()
+     if day in days:
+         return days[day]
+-    if day.startswith("w") and day[1:].isdigit():
++    if day.startswith("w") and re.fullmatch(r"[0-9]+", day[1:]):
+         day = int(day[1:])
+         if not 0 <= day < 7:
+             raise ValueError("Invalid weekday value while parsing day (expected [0-6]): '%d'" % day)

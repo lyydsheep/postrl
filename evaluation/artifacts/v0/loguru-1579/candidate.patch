@@ -1,0 +1,36 @@
+diff --git a/loguru/_file_sink.py b/loguru/_file_sink.py
+index 21689de..77acf4e 100644
+--- a/loguru/_file_sink.py
++++ b/loguru/_file_sink.py
+@@ -388,7 +388,11 @@ class FileSink:
+             if len(rotation) == 0:
+                 raise ValueError("Must provide at least one rotation condition")
+             return Rotation.RotationGroup(
+-                [FileSink._make_rotation_function(rot) for rot in rotation]
++                [
++                    FileSink._make_rotation_function(rot)
++                    for rot in rotation
++                    if rot is not None
++                ]
+             )
+         if isinstance(rotation, str):
+             size = string_parsers.parse_size(rotation)
+diff --git a/tests/test_filesink_rotation.py b/tests/test_filesink_rotation.py
+index 90c930f..2f8d3b2 100644
+--- a/tests/test_filesink_rotation.py
++++ b/tests/test_filesink_rotation.py
+@@ -1559,3 +1559,14 @@ def test_out_of_range_rotation_duration(rotation):
+         ValueError, match=r"^Duration out of range while parsing duration: '[^']+'$"
+     ):
+         logger.add("test.log", rotation=rotation)
++
++
++def test_none_in_rotation_collection_rejected(tmp_path):
++    with pytest.raises(TypeError, match=r"^Cannot infer rotation for objects of type: 'NoneType'$"):
++        logger.add(tmp_path / "test.log", rotation=[None, "100 MB"])
++    with pytest.raises(TypeError, match=r"^Cannot infer rotation for objects of type: 'NoneType'$"):
++        logger.add(tmp_path / "test.log", rotation=(None, "100 MB"))
++    with pytest.raises(TypeError, match=r"^Cannot infer rotation for objects of type: 'NoneType'$"):
++        logger.add(tmp_path / "test.log", rotation={None, "100 MB"})
++    with pytest.raises(TypeError, match=r"^Cannot infer rotation for objects of type: 'NoneType'$"):
++        logger.add(tmp_path / "test.log", rotation=[100, None, "100 MB"])

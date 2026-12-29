@@ -1,0 +1,25 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index bb6ced1..af8d715 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -637,8 +637,19 @@ def _tempfilepager(
+         f.flush()
+         f.close()
+         subprocess.call([str(cmd_path), f.name])
++    except Exception:
++        # In case there is an exception we want to close the file immediately
++        # and let the caller handle it.
++        # Otherwise the file will keep being written to, and the user may not
++        # notice the error message, or worse yet it may leave the terminal in a
++        # broken state.
++        f.close()
++        raise
+     finally:
+-        os.unlink(f.name)
++        try:
++            os.unlink(f.name)
++        except Exception:
++            pass
+ 
+ 
+ @contextlib.contextmanager

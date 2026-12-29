@@ -1,0 +1,20 @@
+diff --git a/typer/main.py b/typer/main.py
+index 700648d..b04fcfa 100644
+--- a/typer/main.py
++++ b/typer/main.py
+@@ -1362,12 +1362,9 @@ def get_command_name(name: str) -> str:
+ 
+ 
+ def get_default_option_flag_name(name: str, metavar: str | None) -> str:
+-    flag_name = name.replace("_", "-")
+-    if metavar is not None:
+-        meta_flag = metavar.replace("_", "-")
+-        if meta_flag.lower() == flag_name.lower():
+-            return meta_flag
+-    return flag_name
++    # Metavar is only for display purposes and should never influence
++    # how an option is used. The option flag name is derived from the parameter name.
++    return name.replace("_", "-")
+ 
+ 
+ def get_params_convertors_ctx_param_name_from_function(

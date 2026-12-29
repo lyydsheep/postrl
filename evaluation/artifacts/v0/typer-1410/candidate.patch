@@ -1,0 +1,42 @@
+diff --git a/typer/rich_utils.py b/typer/rich_utils.py
+index e5b1061..315f887 100644
+--- a/typer/rich_utils.py
++++ b/typer/rich_utils.py
+@@ -375,7 +375,7 @@ def _print_options_panel(
+             else:
+                 secondary_opt_short_strs.append(opt_str)
+ 
+-        # Column for a metavar, if we have one
++        # Column for a metavar/name, if we have one
+         metavar = Text(style=STYLE_METAVAR, overflow="fold")
+         metavar_str = param.make_metavar(ctx=ctx)
+         # Do it ourselves if this is a positional argument
+@@ -402,6 +402,14 @@ def _print_options_panel(
+             if range_str:
+                 metavar.append(RANGE_STRING.format(range_str))
+ 
++        # Column for the type
++        type_str = param.type.name.upper()
++        # Skip booleans (handled above)
++        if type_str != "BOOLEAN":
++            type_text = Text(type_str, style=STYLE_METAVAR)
++        else:
++            type_text = Text()
++
+         # Required asterisk
+         required: str | Text = ""
+         if param.required:
+@@ -410,11 +418,12 @@ def _print_options_panel(
+         required_rows.append(required)
+         options_rows.append(
+             [
++                metavar_highlighter(metavar),
++                type_text,
+                 highlighter(",".join(opt_long_strs)),
+                 highlighter(",".join(opt_short_strs)),
+                 negative_highlighter(",".join(secondary_opt_long_strs)),
+                 negative_highlighter(",".join(secondary_opt_short_strs)),
+-                metavar_highlighter(metavar),
+                 _get_parameter_help(
+                     param=param,
+                     ctx=ctx,

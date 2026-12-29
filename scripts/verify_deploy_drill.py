@@ -151,6 +151,7 @@ def main() -> int:
             rec = ReviewRecord(
                 run_id=traj.run_id,
                 task_id=task.task_id,
+                split=task.split,
                 reviewer="deploy-feedback-router",
                 status=ReviewStatus.PENDING,
                 failure_categories=[],

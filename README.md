@@ -24,8 +24,27 @@
 | :--- | :--- | :--- | :--- |
 | Stage 0 | 仓库初始化、沙盒方案选型、核心 Schema 与协议契约 | 已完成 | [系统架构与数据契约](docs/00_architecture.md) |
 | Stage 1 | 3 题最小闭环 MVP（沙盒实现 + Agent Harness + 轨迹落盘 + 独立验收） | 已完成 | [Stage 1 最小闭环运行指南](docs/01_mvp_pipeline.md) |
-| Stage 2 | 正式训练与盲测划分（69 训 / 41 盲测）、泄漏审计、教师采样与 `Qwen3.5-9B` LoRA SFT（`v1`） | 进行中 | [泄漏审计报告](benchmarks/leakage_report.md) |
-| Stage 3 | 盲测报告、版本化部署、回滚演练与分阶段教程 | 待开始 | 待补充 |
+| Stage 2 | 7 仓 160 题（119 训 / 41 盲测）、防泄漏与防作弊加固、119 条人工审核（39 条入训）与 `Qwen3.5-9B` QLoRA SFT | 已完成 | [Stage 2 数据集与微调指南](docs/02_dataset_and_sft.md) |
+| Stage 3 | 41 题同口径盲测对比、归因分析、版本化部署、失败队列与真实 `v1 -> v0` 回滚演练 | 已完成 | [Stage 3 盲测、部署与回滚](docs/03_eval_deploy_rollback.md) |
+
+## 实验结果摘要（`Qwen/Qwen3.5-9B`，41 题三仓盲测）
+
+| 指标 | `v0` 基线 | `v1` QLoRA（39 条） | 关键发现 |
+| :--- | :---: | :---: | :--- |
+| 41 题盲测解决率 | **10/41 (24.4%)** | 4/41 (9.8%) | `v1` 触发盲测退化门禁，真实回滚至 `v0` |
+| 无上下文溢出完成率 | 34/41（6 次 400） | **40/41**（1 次 400） | 多轮上下文稳定性提升 |
+| 幻觉工具名调用 | 6 次 | **0 次** | 工具格式对齐完全生效 |
+| 空思考（`thought == ""`）率 | 21.1% | **99.6%** | 根因：39 条 SFT 数据中 84.5% 步骤无显式思维链，微调压制了规划习惯 |
+
+## 核心交付物索引
+
+1. **分阶段教程与架构图**：[00_architecture.md](docs/00_architecture.md)、[01_mvp_pipeline.md](docs/01_mvp_pipeline.md)、[02_dataset_and_sft.md](docs/02_dataset_and_sft.md)、[03_eval_deploy_rollback.md](docs/03_eval_deploy_rollback.md)（配图见 `docs/assets/`）
+2. **任务与划分清单**：[benchmarks/manifest.yaml](benchmarks/manifest.yaml)（160 题）、[benchmarks/splits.json](benchmarks/splits.json)
+3. **隔离容器沙盒**：`docker/`（7 个断网镜像 Dockerfile）、`src/postrl/sandbox/`（含未来 git 历史物理清除防作弊）
+4. **基线与微调评测产物**：[evaluation/blind_eval_report.md](evaluation/blind_eval_report.md)（逐题可回查至 `evaluation/artifacts/{v0,v1}/<task_id>/`）
+5. **数据卡与防泄漏报告**：[training/data_card.md](training/data_card.md)、[benchmarks/leakage_report.md](benchmarks/leakage_report.md)、[training/reviews.jsonl](training/reviews.jsonl)
+6. **训练脚本与运行摘要**：[training/train_qlora.py](training/train_qlora.py)（含 248k 词表稀疏 `lm_head` 显存优化）、[training/training_summary_v1.json](training/training_summary_v1.json)
+7. **部署清单、失败队列与回滚记录**：[deploy/service_manifest.yaml](deploy/service_manifest.yaml)、[deploy/feedback_queue.jsonl](deploy/feedback_queue.jsonl)、[deploy/rollback_drill_v1_to_v0.md](deploy/rollback_drill_v1_to_v0.md)
 
 ## 本地验证
 

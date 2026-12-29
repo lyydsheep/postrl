@@ -1,0 +1,22 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index a0f12c2..769b351 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1310,12 +1310,13 @@ class Command:
+                 formatter.write_dl(opts)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes the arguments that have a help record into the formatter."""
++        """Writes all the arguments into the formatter if they exist."""
+         args = []
+         for param in self.get_params(ctx):
+-            rv = param.get_help_record(ctx)
+-            if rv is not None and isinstance(param, Argument):
+-                args.append(rv)
++            if isinstance(param, Argument):
++                rv = param.get_help_record(ctx)
++                if rv is not None:
++                    args.append(rv)
+ 
+         if args:
+             with formatter.section(_("Positional arguments")):

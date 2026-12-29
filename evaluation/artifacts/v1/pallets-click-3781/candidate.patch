@@ -1,0 +1,13 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index 9fcc7f6..70aabf8 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -710,7 +710,7 @@ class Editor:
+                 return editor
+         return "vi"
+ 
+-    def edit_files(self, filenames: cabc.Iterable[str]) -> None:
++    def edit_files(self, filenames: cabc.Iterable[str | os.PathLike[str]]) -> None:
+         """Open files in the user's editor."""
+         import shlex
+         import subprocess

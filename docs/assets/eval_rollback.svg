@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 320" width="1080" height="320">
+  <rect width="1080" height="320" rx="14" fill="#ffffff" />
+  <text x="28" y="34" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1e1e1e">Stage 3 — 同口径盲测门禁、线上回滚 (v1 -&gt; v0) 与失败反馈队列</text>
+
+  <!-- Box 1: Blind Eval Gate -->
+  <rect x="28" y="56" width="236" height="118" rx="12" fill="#e7f5ff" />
+  <path d="M 40 55.4 Q 146 56.5 252 55.3 Q 264 56 264.2 68 Q 263.5 115 264.1 162 Q 264 174 252 174.3 Q 146 173.5 40 174.2 Q 28 174 28.2 162 Q 27.7 115 28.3 68 Q 28 56 40 55.4" fill="none" stroke="#1971c2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="146" y="84" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#1e1e1e">1. 41 题三仓同口径盲测</text>
+  <text x="146" y="108" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">v0 基线: 10/41 (24.4%)</text>
+  <text x="146" y="128" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#c92a2a">v1 SFT:  4/41 (9.8%, -14.6 pp)</text>
+  <text x="146" y="148" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">Harness 0.2.0 冻结 · 逐题 patch/log</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 270 115 Q 288 114.6 304 115.2" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 297 111 L 305 115.2 L 297 119.4" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Box 2: Root Cause Diagnosis -->
+  <rect x="310" y="56" width="236" height="118" rx="12" fill="#fff9db" />
+  <path d="M 322 55.6 Q 428 56.6 534 55.4 Q 546 56 546.2 68 Q 545.6 115 546.1 162 Q 546 174 534 174.4 Q 428 173.6 322 174.2 Q 310 174 310.3 162 Q 309.8 115 310.2 68 Q 310 56 322 55.6" fill="none" stroke="#e67700" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="428" y="84" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#1e1e1e">2. 退化归因定位</text>
+  <text x="428" y="108" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">SFT 数据 84.5% 步缺少思维链</text>
+  <text x="428" y="128" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#e67700">v1 空思考率飙至 99.6% (v0 为 21.1%)</text>
+  <text x="428" y="148" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">工具零幻觉但搜索翻倍、编辑减半</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 552 115 Q 570 115.4 586 115" fill="none" stroke="#c92a2a" stroke-width="1.9" stroke-linecap="round" />
+  <path d="M 579 111 L 587 115 L 579 119.2" fill="none" stroke="#c92a2a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Box 3: Live Rollback v1 -> v0 -->
+  <rect x="592" y="56" width="218" height="118" rx="12" fill="#fff5f5" />
+  <path d="M 604 55.5 Q 701 56.5 798 55.4 Q 810 56 810.2 68 Q 809.5 115 810.1 162 Q 810 174 798 174.3 Q 701 173.4 604 174.2 Q 592 174 592.2 162 Q 591.7 115 592.4 68 Q 592 56 604 55.5" fill="none" stroke="#c92a2a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="701" y="84" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#1e1e1e">3. 拦截发布并实操回滚</text>
+  <text x="701" y="108" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">vLLM 同进程托管 v0 + LoRA v1</text>
+  <text x="701" y="128" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#c92a2a">service_manifest 切回 v0 (&lt;5s)</text>
+  <text x="701" y="148" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#2f9e44">48s 完成 typer-2005 恢复 (1/1)</text>
+
+  <!-- Arrow 3->4 -->
+  <path d="M 816 115 Q 834 114.6 850 115" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 843 111 L 851 115 L 843 119.2" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Box 4: Feedback Queue & v2 Plan -->
+  <rect x="856" y="56" width="196" height="118" rx="12" fill="#ebfbee" />
+  <path d="M 868 55.6 Q 954 56.5 1040 55.4 Q 1052 56 1052.2 68 Q 1051.6 115 1052.1 162 Q 1052 174 1040 174.4 Q 954 173.6 868 174.2 Q 856 174 856.3 162 Q 855.8 115 856.2 68 Q 856 56 868 55.6" fill="none" stroke="#2f9e44" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="954" y="84" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#1e1e1e">4. 失败队列与 v2 方向</text>
+  <text x="954" y="108" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">失败样本入 feedback_queue</text>
+  <text x="954" y="128" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#2f9e44">status=pending（不自动入训）</text>
+  <text x="954" y="148" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">v2 保留显式思维链 + 扩量至 100+</text>
+
+  <!-- Bottom Timeline Strip -->
+  <rect x="28" y="206" width="1024" height="72" rx="12" fill="#f8f9fa" />
+  <path d="M 40 205.6 Q 540 206.4 1040 205.5 Q 1052 206 1052 218 Q 1051.7 242 1052.1 266 Q 1052 278 1040 278.2 Q 540 277.5 40 278.3 Q 28 278 28.2 266 Q 27.8 242 28.3 218 Q 28 206 40 205.6" fill="none" stroke="#868e96" stroke-width="1.6" stroke-dasharray="6 5" />
+  <text x="540" y="234" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#1e1e1e">真实回滚演练时间线（2026-12-29 UTC）</text>
+  <text x="540" y="259" text-anchor="middle" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#495057">09:00:02Z 探测 v1 失败并入 pending 队列  ──&gt;  09:00:45Z 切换路由至 v0  ──&gt;  09:00:50Z 验证 v0 健康且 typer-2005 复测通过 (1/1 F2P)</text>
+
+  <text x="28" y="304" font-family="'Virgil', 'Chalkboard SE', 'Segoe Print', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#868e96">注：训练 loss 从 0.884 降至 0.404 并不等于线上收益，冻结盲测与可回滚机制在上线前成功拦截了退化版本。</text>
+</svg>

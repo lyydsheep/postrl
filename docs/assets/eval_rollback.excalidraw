@@ -1,0 +1,83 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "postrl",
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 28,
+      "y": 16,
+      "width": 560,
+      "height": 24,
+      "text": "Stage 3 — 同口径盲测门禁、线上回滚 (v1 -> v0) 与失败反馈队列",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "box1",
+      "type": "rectangle",
+      "x": 28,
+      "y": 56,
+      "width": 236,
+      "height": 118,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "solid",
+      "roughness": 1
+    },
+    {
+      "id": "box2",
+      "type": "rectangle",
+      "x": 310,
+      "y": 56,
+      "width": 236,
+      "height": 118,
+      "strokeColor": "#e67700",
+      "backgroundColor": "#fff9db",
+      "fillStyle": "solid",
+      "roughness": 1
+    },
+    {
+      "id": "box3",
+      "type": "rectangle",
+      "x": 592,
+      "y": 56,
+      "width": 218,
+      "height": 118,
+      "strokeColor": "#c92a2a",
+      "backgroundColor": "#fff5f5",
+      "fillStyle": "solid",
+      "roughness": 1
+    },
+    {
+      "id": "box4",
+      "type": "rectangle",
+      "x": 856,
+      "y": 56,
+      "width": 196,
+      "height": 118,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "solid",
+      "roughness": 1
+    },
+    {
+      "id": "timeline",
+      "type": "rectangle",
+      "x": 28,
+      "y": 206,
+      "width": 1024,
+      "height": 72,
+      "strokeColor": "#868e96",
+      "backgroundColor": "#f8f9fa",
+      "fillStyle": "solid",
+      "strokeStyle": "dashed",
+      "roughness": 1
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  }
+}
