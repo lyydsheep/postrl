@@ -239,6 +239,7 @@ def _cmd_mine(args: argparse.Namespace) -> int:
         max_p2p=args.max_p2p,
         timeout_sec=args.timeout,
         require_fix_keyword=args.require_fix_keyword,
+        min_issue_chars=args.min_issue_chars,
     )
     mined = mine_repo_tasks(
         config,
@@ -412,6 +413,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_mine.add_argument("--max-p2p", type=int, default=15)
     p_mine.add_argument("--timeout", type=int, default=120)
     p_mine.add_argument("--require-fix-keyword", action="store_true")
+    p_mine.add_argument(
+        "--min-issue-chars",
+        type=int,
+        default=0,
+        help="Minimum character length for PR title+body issue_text.",
+    )
     p_mine.add_argument("--append", action="store_true", help="Append to existing output YAML.")
     p_mine.add_argument("--output", required=True, help="Output manifest YAML path.")
     p_mine.set_defaults(func=_cmd_mine)

@@ -65,6 +65,7 @@ class MineConfig(BaseModel):
     max_p2p: int = Field(default=15, ge=1)
     timeout_sec: int = Field(default=120, ge=1)
     require_fix_keyword: bool = False
+    min_issue_chars: int = Field(default=0, ge=0)
 
 
 class SplitDiffResult(BaseModel):
@@ -404,6 +405,14 @@ def mine_repo_tasks(
             if config.require_fix_keyword and not matches_fix_keyword(pr.title):
                 if on_progress:
                     on_progress(f"[SKIP] {task_id}: title missing fix keyword")
+                continue
+            issue_text = build_issue_text(pr.title, pr.body)
+            if config.min_issue_chars > 0 and len(issue_text) < config.min_issue_chars:
+                if on_progress:
+                    on_progress(
+                        f"[SKIP] {task_id}: issue_text too short "
+                        f"({len(issue_text)} < {config.min_issue_chars})"
+                    )
                 continue
 
             task, status = _probe_pr_in_sandbox(pr, config, sb)

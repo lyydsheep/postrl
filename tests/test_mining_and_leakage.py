@@ -231,6 +231,42 @@ def test_mine_repo_tasks_end_to_end_and_yaml_roundtrip(tmp_path: Path) -> None:
     assert reloaded.tasks == tasks
 
 
+def test_mine_repo_tasks_skips_short_issue_text() -> None:
+    cfg = MineConfig(
+        repo="encode/starlette",
+        split="train",
+        env_image="postrl-env/starlette:v1",
+        target_count=2,
+        min_issue_chars=120,
+    )
+    prs = [
+        PullRequestMeta(
+            number=101,
+            title="Refactor routing",
+            body="Short body",
+            merged_at="2026-12-20T00:00:00Z",
+            merge_commit_sha=SHA_MERGE,
+        ),
+        PullRequestMeta(
+            number=102,
+            title="Fix add() subtraction bug in core module",
+            body="Detailed bug description: " + ("explains reproduction and root cause. " * 4),
+            merged_at="2026-12-21T00:00:00Z",
+            merge_commit_sha=SHA_MERGE,
+        ),
+    ]
+    logs: list[str] = []
+    tasks = mine_repo_tasks(
+        cfg,
+        lambda: _MiningFakeSandbox(SAMPLE_DIFF),
+        prs=prs,
+        anchor_commit=SHA_ANCHOR,
+        on_progress=logs.append,
+    )
+    assert [t.task_id for t in tasks] == ["encode-starlette-102"]
+    assert any("issue_text too short" in line for line in logs)
+
+
 def test_leakage_audit_passes_for_disjoint_repos_and_writes_splits(tmp_path: Path) -> None:
     manifest = TaskManifest(
         version="1",
