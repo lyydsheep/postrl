@@ -17,7 +17,7 @@ checkpoints/
 models/
 saves/
 runs/
-training/sft_train.jsonl
+training/sft_train*.jsonl
 .cache/
 .tmp/
 
