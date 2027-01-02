@@ -1,0 +1,32 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index 9cf05a9..4c2aae0 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3271,7 +3271,12 @@ class Option(Parameter):
+     def get_error_hint(self, ctx: Context | None) -> str:
+         result = super().get_error_hint(ctx)
+         if self.show_envvar and self.envvar is not None:
+-            result += f" (env var: '{self.envvar}')"
++            if isinstance(self.envvar, str):
++                if self.envvar:
++                    result += f" (env var: '{self.envvar}')"
++            else:
++                if self.envvar:
++                    result += f" (env var: {', '.join(repr(e) for e in self.envvar)})"
+         return result
+ 
+     def _parse_decls(
+@@ -3449,9 +3454,11 @@ class Option(Parameter):
+ 
+             if envvar is not None:
+                 if isinstance(envvar, str):
+-                    extra["envvars"] = (envvar,)
++                    if envvar:
++                        extra["envvars"] = (envvar,)
+                 else:
+-                    extra["envvars"] = tuple(str(d) for d in envvar)
++                    if envvar:
++                        extra["envvars"] = tuple(repr(d) for d in envvar)
+ 
+         # Temporarily enable resilient parsing to avoid type casting
+         # failing for the default. Might be possible to extend this to

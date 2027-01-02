@@ -1,0 +1,58 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index cc123d4..1afc9e2 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -478,6 +478,15 @@ class CliRunner:
+                 val = next(text_input).rstrip("\r\n")
+             except StopIteration as e:
+                 raise EOFError() from e
++            # Translate control bytes to ^D\n or ^Z\n and raise EOFError
++            if val == "\x04":
++                sys.stdout.write("^D\n")
++                sys.stdout.flush()
++                raise EOFError()
++            if val == "\x1a":
++                sys.stdout.write("^Z\n")
++                sys.stdout.flush()
++                raise EOFError()
+             sys.stdout.write(f"{val}\n")
+             sys.stdout.flush()
+             return val
+@@ -487,14 +496,36 @@ class CliRunner:
+             sys.stdout.write(f"{prompt or ''}\n")
+             sys.stdout.flush()
+             try:
+-                return next(text_input).rstrip("\r\n")
++                val = next(text_input).rstrip("\r\n")
+             except StopIteration as e:
+                 raise EOFError() from e
++            # Translate control bytes to ^D\n or ^Z\n and raise EOFError
++            if val == "\x04":
++                sys.stdout.write("^D\n")
++                sys.stdout.flush()
++                raise EOFError()
++            if val == "\x1a":
++                sys.stdout.write("^Z\n")
++                sys.stdout.flush()
++                raise EOFError()
++            return val
+ 
+         @_pause_echo(echo_input)  # type: ignore
+         def _getchar(echo: bool) -> str:
+             char = sys.stdin.read(1)
+ 
++            if char == "\x04":
++                # Ctrl+D: translate to ^D\n and raise EOFError
++                sys.stdout.write("^D\n")
++                sys.stdout.flush()
++                raise EOFError()
++
++            if char == "\x1a":
++                # Ctrl+Z: translate to ^Z\n and raise EOFError
++                sys.stdout.write("^Z\n")
++                sys.stdout.flush()
++                raise EOFError()
++
+             if echo:
+                 sys.stdout.write(char)
+ 

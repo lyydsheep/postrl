@@ -1,0 +1,20 @@
+diff --git a/typer/core.py b/typer/core.py
+index 2c11e9c..4043082 100644
+--- a/typer/core.py
++++ b/typer/core.py
+@@ -186,7 +186,14 @@ class _TyperParameter(_click.core.Parameter):
+             c: normalize_choice_value(c, self.type_descriptor.case_sensitive, ctx)
+             for c in choices
+         }
+-        return "|".join(normalized_mapping.values())
++        # When choices have equal values but different types, use the original values
++        # to avoid confusion in the help text
++        label_values = []
++        for c in choices:
++            normed = normalized_mapping[c]
++            if normed not in label_values:
++                label_values.append(str(c))
++        return "|".join(label_values)
+ 
+     def display_type(self, ctx: _click.Context) -> str:
+         """Formatted type string for help, e.g. ``<int>``"""

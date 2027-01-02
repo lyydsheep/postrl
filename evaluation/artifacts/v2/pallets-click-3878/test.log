@@ -1,0 +1,165 @@
+$ pytest -v tests/test_testing.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 53 items
+
+tests/test_testing.py::test_runner PASSED                                [  1%]
+tests/test_testing.py::test_echo_stdin_stream PASSED                     [  3%]
+tests/test_testing.py::test_echo_stdin_prompts PASSED                    [  5%]
+tests/test_testing.py::test_echo_stdin_control_bytes[eot-ends-input] FAILED [  7%]
+tests/test_testing.py::test_echo_stdin_control_bytes[sub-ends-input] FAILED [  9%]
+tests/test_testing.py::test_echo_stdin_control_bytes[eot-alone] FAILED   [ 11%]
+tests/test_testing.py::test_echo_stdin_control_bytes[eot-mid-chunk] FAILED [ 13%]
+tests/test_testing.py::test_echo_stdin_control_bytes[no-control-byte] PASSED [ 15%]
+tests/test_testing.py::test_echo_stdin_control_byte_is_not_a_line[text] FAILED [ 16%]
+tests/test_testing.py::test_echo_stdin_control_byte_is_not_a_line[binary] FAILED [ 18%]
+tests/test_testing.py::test_echo_stdin_control_byte_is_not_a_line[readlines] FAILED [ 20%]
+tests/test_testing.py::test_runner_with_stream PASSED                    [ 22%]
+tests/test_testing.py::test_prompts PASSED                               [ 24%]
+tests/test_testing.py::test_getchar PASSED                               [ 26%]
+tests/test_testing.py::test_catch_exceptions PASSED                      [ 28%]
+tests/test_testing.py::test_catch_exceptions_cli_runner PASSED           [ 30%]
+tests/test_testing.py::test_with_color PASSED                            [ 32%]
+tests/test_testing.py::test_with_color_errors PASSED                     [ 33%]
+tests/test_testing.py::test_with_color_but_pause_not_blocking PASSED     [ 35%]
+tests/test_testing.py::test_with_echo_via_pager PASSED                   [ 37%]
+tests/test_testing.py::test_exit_code_and_output_from_sys_exit PASSED    [ 39%]
+tests/test_testing.py::test_env PASSED                                   [ 41%]
+tests/test_testing.py::test_stderr PASSED                                [ 43%]
+tests/test_testing.py::test_args[None-bar\n] PASSED                      [ 45%]
+tests/test_testing.py::test_args[args1-bar\n] PASSED                     [ 47%]
+tests/test_testing.py::test_args[-bar\n] PASSED                          [ 49%]
+tests/test_testing.py::test_args[args3-one two\n] PASSED                 [ 50%]
+tests/test_testing.py::test_args[--foo "one two"-one two\n] PASSED       [ 52%]
+tests/test_testing.py::test_setting_prog_name_in_extra PASSED            [ 54%]
+tests/test_testing.py::test_command_standalone_mode_returns_value PASSED [ 56%]
+tests/test_testing.py::test_file_stdin_attrs PASSED                      [ 58%]
+tests/test_testing.py::test_isolated_runner PASSED                       [ 60%]
+tests/test_testing.py::test_isolated_runner_custom_tempdir PASSED        [ 62%]
+tests/test_testing.py::test_tempdir_replacement_pattern PASSED           [ 64%]
+tests/test_testing.py::test_tempdir_isolation_is_thread_safe PASSED      [ 66%]
+tests/test_testing.py::test_isolation_stderr_errors PASSED               [ 67%]
+tests/test_testing.py::test_isolation_flushes_unflushed_stderr PASSED    [ 69%]
+tests/test_testing.py::test_pdb_uses_real_streams PASSED                 [ 71%]
+tests/test_testing.py::test_pdb_explicit_streams_honored PASSED          [ 73%]
+tests/test_testing.py::test_pdb_init_restored_after_invoke PASSED        [ 75%]
+tests/test_testing.py::test_capture_invalid_mode PASSED                  [ 77%]
+tests/test_testing.py::test_capture_fd_windows_error SKIPPED (Window...) [ 79%]
+tests/test_testing.py::test_capture_fd_os_write PASSED                   [ 81%]
+tests/test_testing.py::test_capture_fd_stale_reference PASSED            [ 83%]
+tests/test_testing.py::test_capture_fd_logging_handler PASSED            [ 84%]
+tests/test_testing.py::test_capture_fd_faulthandler PASSED               [ 86%]
+test
+...[truncated]...
+______ test_echo_stdin_control_byte_is_not_a_line[text] _______________
+
+read_lines = <function <lambda> at 0xfcf1f3caed40>
+
+    @pytest.mark.parametrize(
+        "read_lines",
+        [
+            pytest.param(lambda: list(sys.stdin), id="text"),
+            pytest.param(lambda: list(_get_binary_stream("stdin")), id="binary"),
+            pytest.param(lambda: _get_binary_stream("stdin").readlines(), id="readlines"),
+        ],
+    )
+    def test_echo_stdin_control_byte_is_not_a_line(read_lines):
+        """A control byte that ends `<stdin>` is not handed over as a last line."""
+    
+        @click.command()
+        def test():
+            click.echo(len(read_lines()))
+    
+        result = CliRunner(echo_stdin=True).invoke(test, input="bar\nbaz\n\x04")
+        assert not result.exception
+>       assert result.output == "bar\nbaz\n^D\n2\n"
+E       AssertionError: assert 'bar\nbaz\n\x043\n' == 'bar\nbaz\n^D\n2\n'
+E         
+E           bar
+E           baz
+E         + 3
+E         - ^D
+E         - 2
+
+tests/test_testing.py:133: AssertionError
+______________ test_echo_stdin_control_byte_is_not_a_line[binary] ______________
+
+read_lines = <function <lambda> at 0xfcf1f3caede0>
+
+    @pytest.mark.parametrize(
+        "read_lines",
+        [
+            pytest.param(lambda: list(sys.stdin), id="text"),
+            pytest.param(lambda: list(_get_binary_stream("stdin")), id="binary"),
+            pytest.param(lambda: _get_binary_stream("stdin").readlines(), id="readlines"),
+        ],
+    )
+    def test_echo_stdin_control_byte_is_not_a_line(read_lines):
+        """A control byte that ends `<stdin>` is not handed over as a last line."""
+    
+        @click.command()
+        def test():
+            click.echo(len(read_lines()))
+    
+        result = CliRunner(echo_stdin=True).invoke(test, input="bar\nbaz\n\x04")
+        assert not result.exception
+>       assert result.output == "bar\nbaz\n^D\n2\n"
+E       AssertionError: assert 'bar\nbaz\n\x043\n' == 'bar\nbaz\n^D\n2\n'
+E         
+E           bar
+E           baz
+E         + 3
+E         - ^D
+E         - 2
+
+tests/test_testing.py:133: AssertionError
+____________ test_echo_stdin_control_byte_is_not_a_line[readlines] _____________
+
+read_lines = <function <lambda> at 0xfcf1f3caee80>
+
+    @pytest.mark.parametrize(
+        "read_lines",
+        [
+            pytest.param(lambda: list(sys.stdin), id="text"),
+            pytest.param(lambda: list(_get_binary_stream("stdin")), id="binary"),
+            pytest.param(lambda: _get_binary_stream("stdin").readlines(), id="readlines"),
+        ],
+    )
+    def test_echo_stdin_control_byte_is_not_a_line(read_lines):
+        """A control byte that ends `<stdin>` is not handed over as a last line."""
+    
+        @click.command()
+        def test():
+            click.echo(len(read_lines()))
+    
+        result = CliRunner(echo_stdin=True).invoke(test, input="bar\nbaz\n\x04")
+        assert not result.exception
+>       assert result.output == "bar\nbaz\n^D\n2\n"
+E       AssertionError: assert 'bar\nbaz\n\x043\n' == 'bar\nbaz\n^D\n2\n'
+E         
+E           bar
+E           baz
+E         + 3
+E         - ^D
+E         - 2
+
+tests/test_testing.py:133: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_testing.py::test_echo_stdin_control_bytes[eot-ends-input]
+FAILED tests/test_testing.py::test_echo_stdin_control_bytes[sub-ends-input]
+FAILED tests/test_testing.py::test_echo_stdin_control_bytes[eot-alone] - asse...
+FAILED tests/test_testing.py::test_echo_stdin_control_bytes[eot-mid-chunk] - ...
+FAILED tests/test_testing.py::test_echo_stdin_control_byte_is_not_a_line[text]
+FAILED tests/test_testing.py::test_echo_stdin_control_byte_is_not_a_line[binary]
+FAILED tests/test_testing.py::test_echo_stdin_control_byte_is_not_a_line[readlines]
+=================== 7 failed, 45 passed, 1 skipped in 0.11s ====================
+
+--- stderr ---
+

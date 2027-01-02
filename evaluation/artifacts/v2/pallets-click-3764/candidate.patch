@@ -1,0 +1,15 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index bb6ced1..e34a7a9 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -580,6 +580,10 @@ def _pipepager(
+                 c.wait()
+             except KeyboardInterrupt:
+                 pass
++            except Exception:
++                # Ignore any other exceptions from c.wait() as they're not
++                # relevant to the original exception.
++                pass
+             else:
+                 break
+ 

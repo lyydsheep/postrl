@@ -30,6 +30,13 @@ models:
     adapter_path: saves/qwen3_5-9b-postrl-v1
     training_summary: training/training_summary_v1.json
     status: rolled_back
+  qwen3.5-9b-v2:
+    role: post_trained_sft_cot
+    base_model: Qwen/Qwen3.5-9B
+    adapter_path: saves/qwen3_5-9b-postrl-v2
+    training_summary: training/training_summary_v2.json
+    status: gated_not_promoted
+    gate_note: "Recovered CoT (empty thought 99.6% -> 26.6%) and doubled v1 (4/41 -> 8/41, beating v0 on pallets/click 7/25 vs 5/25), but total 8/41 (19.5%) remains below v0 10/41 (24.4%); held at gate."
 feedback_policy:
   queue_path: deploy/feedback_queue.jsonl
   auto_ingest_failures_to_sft: false

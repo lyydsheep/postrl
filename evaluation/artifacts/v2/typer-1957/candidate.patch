@@ -1,0 +1,13 @@
+diff --git a/typer/main.py b/typer/main.py
+index 700648d..54605e3 100644
+--- a/typer/main.py
++++ b/typer/main.py
+@@ -1365,8 +1365,6 @@ def get_default_option_flag_name(name: str, metavar: str | None) -> str:
+     flag_name = name.replace("_", "-")
+     if metavar is not None:
+         meta_flag = metavar.replace("_", "-")
+-        if meta_flag.lower() == flag_name.lower():
+-            return meta_flag
+     return flag_name
+ 
+ 

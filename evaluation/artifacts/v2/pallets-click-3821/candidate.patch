@@ -1,0 +1,44 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index c3e68b1..9b7f344 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3408,6 +3408,39 @@ class Option(Parameter):
+ 
+         return ("; " if any_prefix_is_slash else " / ").join(rv), help
+ 
++    def get_help_spec(self, ctx: Context) -> str:
++        """Get the option's invocation specification.
++
++        This returns the left part of the help record (the options string)
++        regardless of whether the option is hidden. This is useful for
++        introspection of the Click machinery and its rendering pipeline.
++
++        :param ctx: Invocation context for this option.
++
++        .. versionadded:: 8.1.7
++        """
++        any_prefix_is_slash = False
++
++        def _write_opts(opts: cabc.Sequence[str]) -> str:
++            nonlocal any_prefix_is_slash
++
++            rv, any_slashes = join_options(opts)
++
++            if any_slashes:
++                any_prefix_is_slash = True
++
++            if not self.is_flag and not self.count:
++                rv += f" {self.make_metavar(ctx=ctx)}"
++
++            return rv
++
++        rv = [_write_opts(self.opts)]
++
++        if self.secondary_opts:
++            rv.append(_write_opts(self.secondary_opts))
++
++        return ("; " if any_prefix_is_slash else " / ").join(rv)
++
+     def get_help_extra(self, ctx: Context) -> types.OptionHelpExtra:
+         extra: types.OptionHelpExtra = {}
+ 

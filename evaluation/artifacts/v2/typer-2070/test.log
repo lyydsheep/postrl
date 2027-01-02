@@ -1,0 +1,111 @@
+$ pytest -v tests/test_type_conversion.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.6.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: xdist-3.8.0, sugar-1.1.1, cov-7.1.0
+collecting ... collected 107 items
+
+tests/test_type_conversion.py::test_optional PASSED                      [  0%]
+tests/test_type_conversion.py::test_union_type_optional PASSED           [  1%]
+tests/test_type_conversion.py::test_optional_tuple PASSED                [  2%]
+tests/test_type_conversion.py::test_no_type PASSED                       [  3%]
+tests/test_type_conversion.py::test_list_parameters_convert_to_lists[list0] PASSED [  4%]
+tests/test_type_conversion.py::test_list_parameters_convert_to_lists[list1] PASSED [  5%]
+tests/test_type_conversion.py::test_list_parameters_convert_to_lists[list2] PASSED [  6%]
+tests/test_type_conversion.py::test_list_scalar_default_map PASSED       [  7%]
+tests/test_type_conversion.py::test_list_requires_single_type PASSED     [  8%]
+tests/test_type_conversion.py::test_literal_equal_values_with_different_types[1-1] FAILED [  9%]
+tests/test_type_conversion.py::test_literal_equal_values_with_different_types[True-True] FAILED [ 10%]
+tests/test_type_conversion.py::test_literal_list_and_tuple PASSED        [ 11%]
+tests/test_type_conversion.py::test_tuple_parameter_elements_are_converted_recursively[tuple0] PASSED [ 12%]
+tests/test_type_conversion.py::test_tuple_parameter_elements_are_converted_recursively[tuple1] PASSED [ 13%]
+tests/test_type_conversion.py::test_tuple_parameter_elements_are_converted_recursively[tuple2] PASSED [ 14%]
+tests/test_type_conversion.py::test_tuple_parameter_elements_are_converted_recursively[tuple3] PASSED [ 14%]
+tests/test_type_conversion.py::test_tuple_parameter_elements_are_converted_recursively[tuple4] PASSED [ 15%]
+tests/test_type_conversion.py::test_tuple_wrong_arity FAILED             [ 16%]
+tests/test_type_conversion.py::test_tuple_rejects_non_sequence PASSED    [ 17%]
+tests/test_type_conversion.py::test_custom_parse PASSED                  [ 18%]
+tests/test_type_conversion.py::test_custom_parse_value_error PASSED      [ 19%]
+tests/test_type_conversion.py::test_custom_parser_hex PASSED             [ 20%]
+tests/test_type_conversion.py::test_bool_convert_valid[true-True] PASSED [ 21%]
+tests/test_type_conversion.py::test_bool_convert_valid[false-False] PASSED [ 22%]
+tests/test_type_conversion.py::test_bool_convert_valid[yes-True] PASSED  [ 23%]
+tests/test_type_conversion.py::test_bool_convert_valid[no-False] PASSED  [ 24%]
+tests/test_type_conversion.py::test_bool_convert_valid[1-True] PASSED    [ 25%]
+tests/test_type_conversion.py::test_bool_convert_valid[0-False] PASSED   [ 26%]
+tests/test_type_conversion.py::test_bool_convert_valid[on-True] PASSED   [ 27%]
+tests/test_type_conversion.py::test_bool_convert_valid[off-False] PASSED [ 28%]
+tests/test_type_conversion.py::test_bool_convert_valid[t-True] PASSED    [ 28%]
+tests/test_type_conversion.py::test_bool_convert_valid[f-False] PASSED   [ 29%]
+tests/test_type_conversion.py::test_bool_convert_valid[y-True] PASSED    [ 30%]
+tests/test_type_conversion.py::test_bool_convert_valid[n-False] PASSED   [ 31%]
+tests/test_type_conversion.py::test_bool_convert_valid[-False] PASSED    [ 32%]
+tests/test_type_conversion.py::test_bool_convert_valid[ true -True] PASSED [ 33%]
+tests/test_type_conversion.py::test_bool_convert_valid[ FALSE -False] PASSED [ 34%]
+tests/test_type_conversion.py::test_bool_convert_valid[TRUE-True] PASSED [ 35%]
+tests/test_type_conversion.py::test_bool_convert_valid[No-False] PASSED  [ 36%]
+tests/test_type_conversion.py::test_bool_convert_invalid PASSED          [ 37%]
+tests/test_type_conversion.py::test_bool_convert_invalid_envvar PASSED   [ 38%]
+tests/test_type_conversion.py::test_bool_option_default_map_string[yes-True] PASSED [ 39%]
+tests/test_type_conversion.py::test_bool_option_default_map_string[off-False] PAS
+...[truncated]...
+   pytest.param(Annotated[Literal["x", "y"], typer.Option(...)], "<x|y>"),
+            pytest.param(Annotated[Literal[1, True], typer.Option(...)], "<1|True>"),
+            pytest.param(
+                Annotated[
+                    tuple[Literal["A", "B"], int], typer.Option(case_sensitive=False)
+                ],
+                "<a|b,int>...",
+            ),
+            pytest.param(
+                Annotated[tuple[Literal[1, 2], str], typer.Option(show_choices=False)],
+                "<int,str>...",
+            ),
+            pytest.param(Annotated[typer.FileText, typer.Option(...)], "<FileText>"),
+            pytest.param(Annotated[datetime, typer.Option(...)], "<datetime>"),
+            pytest.param(
+                Annotated[datetime, typer.Option(..., formats=["%Y-%m-%d", "%d/%m/%Y"])],
+                "<%Y-%m-%d|%d/%m/%Y>",
+            ),
+        ],
+    )
+    def test_param_type_help_metavar(parameter: Any, expected_metavar: str) -> None:
+        app = typer.Typer()
+    
+        @app.command()
+        def with_default(value: parameter = "my_default"):
+            pass  # pragma: no cover
+    
+        @app.command()
+        def without_default(value: parameter):
+            pass  # pragma: no cover
+    
+        result = runner.invoke(app, ["with-default", "--help"])
+        assert result.exit_code == 0
+>       assert expected_metavar in result.output
+E       AssertionError: assert '<a|b,int>...' in '                                                                                \n Usage: root with-default [OPTIONS]                                             \n                                                                                \n╭─ Options ────────────────────────────────────────────────────────────────────╮\n│ --value        <A|B,int>...  [default: my_default]                           │\n│ --help         <bool>        Show this message and exit.                     │\n╰──────────────────────────────────────────────────────────────────────────────╯\n\n'
+E        +  where '                                                                                \n Usage: root with-default [OPTIONS]                                             \n                                                                                \n╭─ Options ────────────────────────────────────────────────────────────────────╮\n│ --value        <A|B,int>...  [default: my_default]                           │\n│ --help         <bool>        Show this message and exit.                     │\n╰──────────────────────────────────────────────────────────────────────────────╯\n\n' = <Result okay>.output
+
+tests/test_type_conversion.py:695: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_type_conversion.py::test_literal_equal_values_with_different_types[1-1]
+FAILED tests/test_type_conversion.py::test_literal_equal_values_with_different_types[True-True]
+FAILED tests/test_type_conversion.py::test_tuple_wrong_arity - assert '2 valu...
+FAILED tests/test_type_conversion.py::test_path_convert_failures[True-option_kwargs0-None-is a file]
+FAILED tests/test_type_conversion.py::test_path_convert_failures[False-option_kwargs1-None-is a directory]
+FAILED tests/test_type_conversion.py::test_path_convert_failures[True-option_kwargs2-4-is not readable]
+FAILED tests/test_type_conversion.py::test_path_convert_failures[True-option_kwargs3-2-is not writable]
+FAILED tests/test_type_conversion.py::test_param_type_help_metavar[Annotated-<one|two|three>0]
+FAILED tests/test_type_conversion.py::test_param_type_help_metavar[Annotated-<one|two|three>1]
+FAILED tests/test_type_conversion.py::test_param_type_help_metavar[Annotated-<list[one|two|three]>]
+FAILED tests/test_type_conversion.py::test_param_type_help_metavar[Annotated-<a|b,int>...]
+============= 11 failed, 94 passed, 1 skipped, 1 xfailed in 0.86s ==============
+
+--- stderr ---
+

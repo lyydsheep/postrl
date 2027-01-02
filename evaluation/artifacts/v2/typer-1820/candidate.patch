@@ -1,0 +1,13 @@
+diff --git a/typer/_click/_termui_impl.py b/typer/_click/_termui_impl.py
+index c621810..13df2fe 100644
+--- a/typer/_click/_termui_impl.py
++++ b/typer/_click/_termui_impl.py
+@@ -400,7 +400,7 @@ def open_url(url: str, wait: bool = False, locate: bool = False) -> int:
+             url = os.path.dirname(_unquote_file(url)) or "."
+         else:
+             url = _unquote_file(url)
+-        c = subprocess.Popen(["xdg-open", url])
++        c = subprocess.Popen(["xdg-open", url], wait=wait)
+         if wait:
+             return c.wait()
+         return 0

@@ -1,0 +1,146 @@
+$ pytest -v tests/test_filesink_rotation.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.2, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 197 items
+
+tests/test_filesink_rotation.py::test_renaming PASSED                    [  0%]
+tests/test_filesink_rotation.py::test_no_renaming PASSED                 [  1%]
+tests/test_filesink_rotation.py::test_size_rotation[8] PASSED            [  1%]
+tests/test_filesink_rotation.py::test_size_rotation[8.0] PASSED          [  2%]
+tests/test_filesink_rotation.py::test_size_rotation[7.99] PASSED         [  2%]
+tests/test_filesink_rotation.py::test_size_rotation[8 B] PASSED          [  3%]
+tests/test_filesink_rotation.py::test_size_rotation[8e-6MB] PASSED       [  3%]
+tests/test_filesink_rotation.py::test_size_rotation[0.008 kiB] PASSED    [  4%]
+tests/test_filesink_rotation.py::test_size_rotation[64b] PASSED          [  4%]
+tests/test_filesink_rotation.py::test_time_rotation[13-hours0] PASSED    [  5%]
+tests/test_filesink_rotation.py::test_time_rotation[13:00-hours1] PASSED [  5%]
+tests/test_filesink_rotation.py::test_time_rotation[13:00:00-hours2] PASSED [  6%]
+tests/test_filesink_rotation.py::test_time_rotation[13:00:00.123456-hours3] PASSED [  6%]
+tests/test_filesink_rotation.py::test_time_rotation[11:00-hours4] PASSED [  7%]
+tests/test_filesink_rotation.py::test_time_rotation[1:30 PM-hours5] PASSED [  7%]
+tests/test_filesink_rotation.py::test_time_rotation[1 PM-hours6] PASSED  [  8%]
+tests/test_filesink_rotation.py::test_time_rotation[12 am-hours7] PASSED [  8%]
+tests/test_filesink_rotation.py::test_time_rotation[12am-hours8] PASSED  [  9%]
+tests/test_filesink_rotation.py::test_time_rotation[1:30pm-hours9] PASSED [  9%]
+tests/test_filesink_rotation.py::test_time_rotation[w0-hours10] PASSED   [ 10%]
+tests/test_filesink_rotation.py::test_time_rotation[W0 at 00:00-hours11] PASSED [ 10%]
+tests/test_filesink_rotation.py::test_time_rotation[W6-hours12] PASSED   [ 11%]
+tests/test_filesink_rotation.py::test_time_rotation[saturday-hours13] PASSED [ 11%]
+tests/test_filesink_rotation.py::test_time_rotation[w6 at 00-hours14] PASSED [ 12%]
+tests/test_filesink_rotation.py::test_time_rotation[ W6 at 13 -hours15] PASSED [ 12%]
+tests/test_filesink_rotation.py::test_time_rotation[w2  at  11:00:00 AM-hours16] PASSED [ 13%]
+tests/test_filesink_rotation.py::test_time_rotation[MonDaY at 11:00:30.123-hours17] PASSED [ 13%]
+tests/test_filesink_rotation.py::test_time_rotation[sunday-hours18] PASSED [ 14%]
+tests/test_filesink_rotation.py::test_time_rotation[SUNDAY at 11:00-hours19] PASSED [ 14%]
+tests/test_filesink_rotation.py::test_time_rotation[sunDAY at 1:0:0.0 pm-hours20] PASSED [ 15%]
+tests/test_filesink_rotation.py::test_time_rotation[w1 at 13:00-hours21] PASSED [ 15%]
+tests/test_filesink_rotation.py::test_time_rotation[tuesday at 13:00-hours22] PASSED [ 16%]
+tests/test_filesink_rotation.py::test_time_rotation[monday at 13:00-hours23] PASSED [ 16%]
+tests/test_filesink_rotation.py::test_time_rotation[w3 at 11:00-hours24] PASSED [ 17%]
+tests/test_filesink_rotation.py::test_time_rotation[when25-hours25] PASSED [ 17%]
+tests/test_filesink_rotation.py::test_time_rotation[when26-hours26] PASSED [ 18%]
+tests/test_filesink_rotation.py::test_time_rotation[2 h-hours27] PASSED  [ 18%]
+tests/test_filesink_rotation.py::test_time_rotation[1 hour-hours28] PASSED [ 19%]
+tests/test_filesink_rotation.py::test_time_rotation[7 days-hours29] PASSED [ 19%]
+tests/test_filesink_rotation.py::test_time_rotation[1h 30 minutes-hours30] PASSED [ 20%]
+tests/test_filesink_rotation.py::test_time_rotation[1e6s-hours31] PASSED [ 20%]
+tests/test_filesink_rotation.py::test_time_rotation[1 w, 2D-hours32] PASSED [ 21%]
+tests/test_filesink_rotation.py::test_time_rotation[1.5d-hours33] PASSED [ 21%]
+tests/test_filesink_rotation.py::test_time_rotation[1.222 hours, 3.44s-hours34] PASSED [ 22%]
+tests/test_
+...[truncated]...
+ndition(rot) for rot in rotation]
+        .0         = <list_iterator object at 0xf39ab15f83d0>
+        rot        = ['10 MB', None]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rotation = ['10 MB', None]
+
+    @staticmethod
+    def _make_rotation_condition(rotation):
+        if rotation is None:
+            raise TypeError("Cannot infer rotation for objects of type: 'NoneType'")
+        if isinstance(rotation, str):
+            size = string_parsers.parse_size(rotation)
+            if size is not None:
+                return FileSink._make_rotation_condition(size)
+            frequency = string_parsers.parse_frequency(rotation)
+            if frequency is not None:
+                return Rotation.RotationTime(frequency)
+            daytime = string_parsers.parse_daytime(rotation)
+            if daytime is not None:
+                day, time = daytime
+                if day is None:
+                    return FileSink._make_rotation_condition(time)
+                if time is None:
+                    time = datetime.time(0, 0, 0)
+                step_forward = partial(Rotation.forward_weekday, weekday=day)
+                return Rotation.RotationTime(step_forward, time, day)
+            interval = string_parsers.parse_duration(rotation)
+            if interval is not None:
+                return FileSink._make_rotation_condition(interval)
+            raise ValueError("Cannot parse rotation from: '%s'" % rotation)
+        if isinstance(rotation, bool):
+            raise TypeError(
+                "Invalid rotation, it should be a size, a time, a timedelta, or a callable, "
+                "not a bool"
+            )
+        if isinstance(rotation, (numbers.Real, decimal.Decimal)):
+            if not rotation >= 0:
+                raise ValueError("Invalid rotation size (expected >= 0): '%s'" % rotation)
+            return partial(Rotation.rotation_size, size_limit=rotation)
+        if isinstance(rotation, datetime.time):
+            return Rotation.RotationTime(Rotation.forward_day, rotation)
+        if isinstance(rotation, datetime.timedelta):
+            if rotation <= datetime.timedelta(0):
+                raise ValueError("Invalid rotation interval (expected > 0): '%s'" % rotation)
+            step_forward = partial(Rotation.forward_interval, interval=rotation)
+            return Rotation.RotationTime(step_forward, interval=rotation)
+        if callable(rotation):
+            return rotation
+>       raise TypeError("Cannot infer rotation for objects of type: '%s'" % type(rotation).__name__)
+E       TypeError: Cannot infer rotation for objects of type: 'list'
+
+rotation   = ['10 MB', None]
+
+loguru/_file_sink.py:437: TypeError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_none_in_rotation_collecti4')
+rotation = [['10 MB', None]]
+
+    @pytest.mark.parametrize(
+        "rotation",
+        [
+            [None],
+            ["10 MB", None],
+            ("10 MB", None),
+            {"10 MB", None},
+            [["10 MB", None]],
+        ],
+    )
+    def test_none_in_rotation_collection_rejected(tmp_path, rotation):
+>       with pytest.raises(TypeError, match=r"^Cannot infer rotation for objects of type: 'NoneType'$"):
+E       AssertionError: Regex pattern did not match.
+E        Regex: "^Cannot infer rotation for objects of type: 'NoneType'$"
+E        Input: "Cannot infer rotation for objects of type: 'list'"
+
+rotation   = [['10 MB', None]]
+tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_none_in_rotation_collecti4')
+
+tests/test_filesink_rotation.py:1575: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_filesink_rotation.py::test_none_in_rotation_collection_rejected[rotation4]
+================== 1 failed, 193 passed, 3 skipped in 31.20s ===================
+
+--- stderr ---
+

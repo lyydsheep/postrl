@@ -87,17 +87,20 @@ uv run postrl run benchmarks/mvp_manifest.yaml \
 
 Evaluated on all 41 unseen `blind_test` tasks under frozen `Harness 0.2.0` (`temperature=0.0`, `max_steps=25`, `max_model_len=24576`, `enable_thinking=False`):
 
-| Metric | `v0` Baseline | `v1` QLoRA (39 traces) | Delta |
+| Metric | `v0` Baseline | `v1` QLoRA (39 silent traces) | `v2` QLoRA (56 native-CoT traces) |
 | :--- | :---: | :---: | :---: |
-| **41-task blind resolve rate** | **10 / 41 (24.4%)** | 4 / 41 (9.8%) | `-14.6 pp` |
-| Runs without context overflow | 34 / 41 (6 HTTP 400s) | **40 / 41** (1 HTTP 400) | `+6 runs` |
-| Hallucinated tool names | 6 | **0** | `-6` |
-| Empty-thought (`thought == ""`) rate | 21.1% | **99.6%** | `+78.5 pp` |
+| **41-task blind resolve rate** | **10 / 41 (24.4%)** | 4 / 41 (9.8%) | **8 / 41 (19.5%)** (`+9.7 pp` vs `v1`) |
+| `pallets/click` (25 tasks) | 5 / 25 (20.0%) | 2 / 25 (8.0%) | **7 / 25 (28.0%)** (`+8.0 pp` vs `v0`) |
+| `fastapi/typer` (11 tasks) | **4 / 11 (36.4%)** | 1 / 11 (9.1%) | 1 / 11 (9.1%) |
+| `Delgan/loguru` (5 tasks) | **1 / 5 (20.0%)** | **1 / 5 (20.0%)** | 0 / 5 (0.0%) |
+| HTTP 400 context overflows | 6 | 1 | **0** |
+| Empty-thought (`thought == ""`) rate | 21.1% | 99.6% | **26.6%** (planning restored) |
+| `edit_file` calls | 45 | 23 | **49** |
 
-> **Why `v1` regressed — and why we kept the honest result:**
-> Training loss dropped cleanly (`0.884 -> 0.404`), tool formatting became 100% clean (`0` hallucinated tools), and context stability improved (`40/41`). However, an audit of `v1`'s 39 teacher traces revealed that **84.5% of assistant steps had empty thoughts** (because the teacher model ran without `reasoning_effort`). Fine-tuning suppressed `Qwen3.5-9B`'s natural pre-tool planning (`21.1% -> 99.6%` empty thoughts), triggering blind `search_code` loops on unseen repos.
->
-> `v1` triggered our blind-eval regression gate and was rolled back live to `v0` in 48 seconds ([rollback_drill_v1_to_v0.md](deploy/rollback_drill_v1_to_v0.md)). `v2` is now resampling the `train` split with explicit native CoT (`--reasoning-effort high` + teacher prompt suffix).
+> **What the `v0 -> v1 -> v2` ablation proved:**
+> 1. **`v1` failed from silent-teacher CoT suppression, not bad training.** Training loss dropped smoothly (`0.884 -> 0.404`) and hallucinated tools dropped to `0`, but because **84.5% of `v1`'s SFT steps had empty thoughts**, fine-tuning wiped out `Qwen3.5-9B`'s pre-tool planning (`21.1% -> 99.6%` empty thoughts). `v1` triggered the blind-eval gate and rolled back live to `v0` in 48 seconds ([rollback_drill_v1_to_v0.md](deploy/rollback_drill_v1_to_v0.md)).
+> 2. **`v2` confirmed the diagnosis cleanly.** Resampling with native CoT (`--reasoning-effort high`, 56 traces with 76.0% nonempty thoughts averaging 258 chars/step) and gentler hyperparameters (`lr=2e-5`, `epochs=2`, `rank=16`) restored planning (`99.6% -> 26.6%` empty thoughts), doubled `edit_file` calls (`23 -> 49`), eliminated HTTP 400 overflows (`0`), doubled total resolve rate vs `v1` (`4/41 -> 8/41`), and **beat `v0` on `pallets/click` (`7/25 = 28.0%` vs `5/25 = 20.0%`)** ([blind_eval_report_v2.md](evaluation/blind_eval_report_v2.md)).
+> 3. **Release gate discipline held.** Because overall `v2` resolve rate (`19.5%`) still trailed `v0` (`24.4%`) on the 56-trace data scale, `v2` was marked `gated_not_promoted` while `v0` remains active in production.
 
 ---
 
@@ -155,4 +158,5 @@ Each milestone includes a concise technical walkthrough and editable Excalidraw 
 - [x] **Stage 0–1:** Typed schemas, offline Docker sandbox protocol, 3-task MVP pipeline
 - [x] **Stage 2:** 7-repo 160-task benchmark, zero-leakage splits, `Qwen3.5-9B` QLoRA `v1`
 - [x] **Stage 3:** 41-task traceable blind evaluation, root-cause diagnosis, live `v1 -> v0` rollback
-- [ ] **`v2` Iteration:** Complete native CoT teacher resampling (`--reasoning-effort high`, 51/119 tasks collected so far), train gentler QLoRA `v2`, and verify positive blind-test gain over `v0`
+- [x] **`v2` Controlled Ablation:** Full 119-task native-CoT resampling (56 curated traces), gentler QLoRA `v2` (`lr=2e-5`, `epochs=2`, `rank=16`), 41-task blind eval confirming CoT recovery (`4/41 -> 8/41`, `click` `20% -> 28%`)
+- [ ] **`v3` Scale-up / RLVR:** Scale curated CoT dataset to 300–500 traces (including CLI repos) and layer sandbox-verified GRPO / RLVR on top of SFT to clear the `v0` promotion gate across all repos

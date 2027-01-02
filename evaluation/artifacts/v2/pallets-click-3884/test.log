@@ -1,0 +1,120 @@
+$ pytest -v tests/test_options.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 676 items
+
+tests/test_options.py::test_prefixes PASSED                              [  0%]
+tests/test_options.py::test_invalid_option PASSED                        [  0%]
+tests/test_options.py::test_deprecated_usage[True] PASSED                [  0%]
+tests/test_options.py::test_deprecated_usage[USE B INSTEAD] PASSED       [  0%]
+tests/test_options.py::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)] PASSED [  0%]
+tests/test_options.py::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)] PASSED [  0%]
+tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-True-(DEPRECATED)] PASSED [  1%]
+tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)] PASSED [  1%]
+tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, --verbose] PASSED [  1%]
+tests/test_options.py::test_help_spec[False-param_decls1-kwargs1---config TEXT] PASSED [  1%]
+tests/test_options.py::test_help_spec[False-param_decls2-kwargs2---color / --no-color] PASSED [  1%]
+tests/test_options.py::test_help_spec[False-param_decls3-kwargs3-/debug; /no-debug] PASSED [  1%]
+tests/test_options.py::test_help_spec[True-param_decls0-kwargs0--v, --verbose] PASSED [  1%]
+tests/test_options.py::test_help_spec[True-param_decls1-kwargs1---config TEXT] PASSED [  2%]
+tests/test_options.py::test_help_spec[True-param_decls2-kwargs2---color / --no-color] PASSED [  2%]
+tests/test_options.py::test_help_spec[True-param_decls3-kwargs3-/debug; /no-debug] PASSED [  2%]
+tests/test_options.py::test_deprecated_warning[True] PASSED              [  2%]
+tests/test_options.py::test_deprecated_warning[USE B INSTEAD] PASSED     [  2%]
+tests/test_options.py::test_deprecated_required PASSED                   [  2%]
+tests/test_options.py::test_deprecated_prompt PASSED                     [  2%]
+tests/test_options.py::test_invalid_nargs PASSED                         [  3%]
+tests/test_options.py::test_nargs_tup_composite_mult PASSED              [  3%]
+tests/test_options.py::test_counting PASSED                              [  3%]
+tests/test_options.py::test_unknown_options[--foo] PASSED                [  3%]
+tests/test_options.py::test_unknown_options[-f] PASSED                   [  3%]
+tests/test_options.py::test_suggest_possible_options[--cat-Did you mean '--count'?] PASSED [  3%]
+tests/test_options.py::test_suggest_possible_options[--bounds-(Did you mean one of: '--bound', '--count'?)] PASSED [  3%]
+tests/test_options.py::test_suggest_possible_options[--bount-(Did you mean one of: '--bound', '--count'?)] PASSED [  4%]
+tests/test_options.py::test_multiple_required PASSED                     [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default0-expected0] PASSED [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default1-expected1] PASSED [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default2-expected2] PASSED [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default3-expected3] PASSED [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default4-expected4] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default5-expected5] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-None-expected6] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-Sentinel.UNSET-expected7] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default8-expected8] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default9-expected9] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-defau
+...[truncated]...
+ault-map-falls-through-to-explicit-default] PASSED [ 98%]
+tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[real-default-map-beats-explicit-default] PASSED [ 99%]
+tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[str-args0-Default\n] PASSED [ 99%]
+tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[str-args1-FlagValue\n] PASSED [ 99%]
+tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[str-args2-value\n] PASSED [ 99%]
+tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[int-args3-0\n] PASSED [ 99%]
+tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[int-args4-1\n] PASSED [ 99%]
+tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[int-args5-2\n] PASSED [100%]
+
+=================================== FAILURES ===================================
+_ test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\n-envvar1] _
+
+runner = <click.testing.CliRunner object at 0xfc114d4d6c50>, envvar = []
+auto_envvar_prefix = 'WEATHER'
+expected = '  --units TEXT  [env var: WEATHER_UNITS]\n'
+
+    @pytest.mark.parametrize("envvar", [None, [], ""])
+    @pytest.mark.parametrize(
+        ("auto_envvar_prefix", "expected"),
+        [
+            (None, "  --units TEXT\n"),
+            ("WEATHER", "  --units TEXT  [env var: WEATHER_UNITS]\n"),
+        ],
+    )
+    def test_show_envvar_empty(runner, envvar, auto_envvar_prefix, expected):
+        """An empty ``envvar`` shows the same help as no ``envvar``."""
+        option = click.Option(["--units"], envvar=envvar, show_envvar=True)
+        cli = click.Command("cli", params=[option])
+        result = runner.invoke(cli, ["--help"], auto_envvar_prefix=auto_envvar_prefix)
+        assert not result.exception
+>       assert expected in result.output
+E       AssertionError: assert '  --units TEXT  [env var: WEATHER_UNITS]\n' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --units TEXT\n  --help        Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --units TEXT\n  --help        Show this message and exit.\n' = <Result okay>.output
+
+tests/test_options.py:892: AssertionError
+_ test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\n-] __
+
+runner = <click.testing.CliRunner object at 0xfc114d4eda50>, envvar = ''
+auto_envvar_prefix = 'WEATHER'
+expected = '  --units TEXT  [env var: WEATHER_UNITS]\n'
+
+    @pytest.mark.parametrize("envvar", [None, [], ""])
+    @pytest.mark.parametrize(
+        ("auto_envvar_prefix", "expected"),
+        [
+            (None, "  --units TEXT\n"),
+            ("WEATHER", "  --units TEXT  [env var: WEATHER_UNITS]\n"),
+        ],
+    )
+    def test_show_envvar_empty(runner, envvar, auto_envvar_prefix, expected):
+        """An empty ``envvar`` shows the same help as no ``envvar``."""
+        option = click.Option(["--units"], envvar=envvar, show_envvar=True)
+        cli = click.Command("cli", params=[option])
+        result = runner.invoke(cli, ["--help"], auto_envvar_prefix=auto_envvar_prefix)
+        assert not result.exception
+>       assert expected in result.output
+E       AssertionError: assert '  --units TEXT  [env var: WEATHER_UNITS]\n' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --units TEXT\n  --help        Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --units TEXT\n  --help        Show this message and exit.\n' = <Result okay>.output
+
+tests/test_options.py:892: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_options.py::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\n-envvar1]
+FAILED tests/test_options.py::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\n-]
+======================== 2 failed, 674 passed in 0.63s =========================
+
+--- stderr ---
+

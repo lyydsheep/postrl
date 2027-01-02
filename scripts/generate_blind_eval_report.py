@@ -16,7 +16,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Render v0 vs v1 blind evaluation report.")
     parser.add_argument("--manifest", default="benchmarks/manifest.yaml")
     parser.add_argument("--v0", required=True, help="Path to v0 trajectories.jsonl")
-    parser.add_argument("--v1", required=True, help="Path to v1 trajectories.jsonl")
+    parser.add_argument("--v1", required=True, help="Path to candidate trajectories.jsonl")
+    parser.add_argument("--candidate-label", default="v1", help="Archive label (e.g. v1, v2)")
     parser.add_argument("--training-summary", default="training/training_summary_v1.json")
     parser.add_argument("--output", default="evaluation/blind_eval_report.md")
     parser.add_argument("--archive-dir", default="evaluation/artifacts")
@@ -28,7 +29,7 @@ def main() -> int:
 
     archive_root = Path(args.archive_dir)
     v0_art = archive_eval_artifacts(v0_trajs, archive_root, "v0")
-    v1_art = archive_eval_artifacts(v1_trajs, archive_root, "v1")
+    v1_art = archive_eval_artifacts(v1_trajs, archive_root, args.candidate_label)
 
     summary_path = Path(args.training_summary)
     training_summary = (

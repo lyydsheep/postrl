@@ -1,0 +1,63 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index 9fcc7f6..e4a79bb 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -710,7 +710,7 @@ class Editor:
+                 return editor
+         return "vi"
+ 
+-    def edit_files(self, filenames: cabc.Iterable[str]) -> None:
++    def edit_files(self, filenames: cabc.Iterable[str | os.PathLike[str]]) -> None:
+         """Open files in the user's editor."""
+         import shlex
+         import subprocess
+@@ -722,6 +722,9 @@ class Editor:
+             environ = os.environ.copy()
+             environ.update(self.env)
+ 
++        # Convert Path objects to strings
++        filenames = [os.fspath(f) if isinstance(f, os.PathLike) else f for f in filenames]
++
+         try:
+             # Split in POSIX mode (the default) for the same reasons as
+             # in pager(): strips quotes from tokens and preserves quoted
+diff --git a/src/click/termui.py b/src/click/termui.py
+index bb53f9c..c493f16 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -4,6 +4,7 @@ import collections.abc as cabc
+ import inspect
+ import io
+ import itertools
++import os
+ import re
+ import sys
+ import typing as t
+@@ -837,7 +838,7 @@ def edit(
+     env: cabc.Mapping[str, str] | None = None,
+     require_save: bool = True,
+     extension: str = ".txt",
+-    filename: str | cabc.Iterable[str] | None = None,
++    filename: str | os.PathLike[str] | cabc.Iterable[str | os.PathLike[str]] | None = None,
+ ) -> None: ...
+ 
+ 
+@@ -847,7 +848,7 @@ def edit(
+     env: cabc.Mapping[str, str] | None = None,
+     require_save: bool = True,
+     extension: str = ".txt",
+-    filename: str | cabc.Iterable[str] | None = None,
++    filename: str | os.PathLike[str] | cabc.Iterable[str | os.PathLike[str]] | None = None,
+ ) -> str | bytes | bytearray | None:
+     r"""Edits the given text in the defined editor.  If an editor is given
+     (should be the full path to the executable but the regular operating
+@@ -892,6 +893,9 @@ def edit(
+     if filename is None:
+         return ed.edit(text)
+ 
++    if isinstance(filename, os.PathLike):
++        filename = os.fspath(filename)
++
+     if isinstance(filename, str):
+         filename = (filename,)
+ 

@@ -1,0 +1,66 @@
+$ pytest -v tests/test_others.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.6.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: xdist-3.8.0, sugar-1.1.1, cov-7.1.0
+collecting ... collected 29 items
+
+tests/test_others.py::test_help_from_info PASSED                         [  3%]
+tests/test_others.py::test_defaults_from_info PASSED                     [  6%]
+tests/test_others.py::test_too_many_parsers PASSED                       [ 10%]
+tests/test_others.py::test_valid_parser_permutations PASSED              [ 13%]
+tests/test_others.py::test_install_invalid_shell SKIPPED (Test requi...) [ 17%]
+tests/test_others.py::test_callback_too_many_parameters PASSED           [ 20%]
+tests/test_others.py::test_callback_2_untyped_parameters PASSED          [ 24%]
+tests/test_others.py::test_bad_parameter_callback[--name-option_decls0-Invalid value for --name] PASSED [ 27%]
+tests/test_others.py::test_bad_parameter_callback[None-option_decls1-Invalid value for '--name' / '-n'] PASSED [ 31%]
+tests/test_others.py::test_bad_parameter_main PASSED                     [ 34%]
+tests/test_others.py::test_missing_parameter_msg[kw0-Missing parameter '--name' / '-n'.] PASSED [ 37%]
+tests/test_others.py::test_missing_parameter_msg[kw1-Missing value.] PASSED [ 41%]
+tests/test_others.py::test_missing_parameter_callback_msg PASSED         [ 44%]
+tests/test_others.py::test_missing_parameter_str PASSED                  [ 48%]
+tests/test_others.py::test_click_exception_show_default_file PASSED      [ 51%]
+tests/test_others.py::test_no_args_is_help_show PASSED                   [ 55%]
+tests/test_others.py::test_callback_3_untyped_parameters PASSED          [ 58%]
+tests/test_others.py::test_callback_4_list_none PASSED                   [ 62%]
+tests/test_others.py::test_multiple_bool_flags PASSED                    [ 65%]
+tests/test_others.py::test_empty_list_default_generator PASSED           [ 68%]
+tests/test_others.py::test_option_envvar PASSED                          [ 72%]
+tests/test_others.py::test_option_envvar_list FAILED                     [ 75%]
+tests/test_others.py::test_completion_argument PASSED                    [ 79%]
+tests/test_others.py::test_completion_untyped_parameters PASSED          [ 82%]
+tests/test_others.py::test_completion_untyped_parameters_different_order_correct_names PASSED [ 86%]
+tests/test_others.py::test_autocompletion_too_many_parameters PASSED     [ 89%]
+tests/test_others.py::test_forward_references PASSED                     [ 93%]
+tests/test_others.py::test_context_settings_inheritance_single_command PASSED [ 96%]
+tests/test_others.py::test_options_metadata_typer_default PASSED         [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_option_envvar_list ____________________________
+
+    def test_option_envvar_list():
+        app = typer.Typer()
+    
+        @app.command()
+        def main(users: Annotated[list[str], typer.Option(envvar="ME")]):
+            for u in users:
+                print(f"Hello {u}")
+    
+        result = runner.invoke(app, env={"ME": "rick morty"})
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_others.py:349: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_others.py::test_option_envvar_list - assert 2 == 0
+=================== 1 failed, 27 passed, 1 skipped in 1.92s ====================
+
+--- stderr ---
+

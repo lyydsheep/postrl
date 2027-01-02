@@ -1,0 +1,46 @@
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 223d6b8..de7456c 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -294,11 +294,12 @@ def echo(
+         out = message
+ 
+     if nl:
+-        out = out or ""
+-        if isinstance(out, str):
+-            out += "\n"
+-        else:
++        if isinstance(out, (bytes, bytearray)):
++            out = out or b""
+             out += b"\n"
++        else:
++            out = out or ""
++            out += "\n"
+ 
+     if not out:
+         file.flush()
+diff --git a/tests/test_utils.py b/tests/test_utils.py
+index a16493b..e92bd1f 100644
+--- a/tests/test_utils.py
++++ b/tests/test_utils.py
+@@ -88,9 +88,19 @@ def test_echo(runner):
+ 
+     # Ensure we do not strip for bytes.
+     with runner.isolation() as outstreams:
+-        click.echo(bytearray(b"\x1b[31mx\x1b[39m"), nl=False)
++        click.echo(bytearray(b"\x1b[31mx\x1b[39m"], nl=False)
+         assert outstreams[0].getvalue() == b"\x1b[31mx\x1b[39m"
+ 
++    # Test empty bytes with nl=True (issue #3487)
++    with runner.isolation() as outstreams:
++        click.echo(b"", nl=True)
++        assert outstreams[0].getvalue() == b"\n"
++
++    # Test empty bytearray with nl=True
++    with runner.isolation() as outstreams:
++        click.echo(bytearray(b""), nl=True)
++        assert outstreams[0].getvalue() == b"\n"
++
+ 
+ def test_echo_custom_file():
+     f = StringIO()

@@ -1,0 +1,111 @@
+$ pytest -v tests/test_coercion.py tests/test_terminal_control_characters.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.6.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: xdist-3.8.0, sugar-1.1.1, cov-7.1.0
+collecting ... collected 135 items
+
+tests/test_coercion.py::test_coercion PASSED                             [  0%]
+tests/test_coercion.py::test_coercion_invalid PASSED                     [  1%]
+tests/test_coercion.py::test_coercion_path PASSED                        [  2%]
+tests/test_coercion.py::test_coercion_tuple_files PASSED                 [  2%]
+tests/test_coercion.py::test_coercion_tuple_file_modes PASSED            [  3%]
+tests/test_coercion.py::test_coercion_tuple_file_and_int PASSED          [  4%]
+tests/test_coercion.py::test_list_rejects_none PASSED                    [  5%]
+tests/test_coercion.py::test_tuple_rejects_none PASSED                   [  5%]
+tests/test_coercion.py::test_passthrough_runtime_param_default PASSED    [  6%]
+tests/test_coercion.py::test_widget_parsed_from_cli_with_parser PASSED   [  7%]
+tests/test_coercion.py::test_plugin_when_previously_unset PASSED         [  8%]
+tests/test_coercion.py::test_plugin_when_previously_set PASSED           [  8%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-extra-argument-False] PASSED [  9%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-extra-argument-True] PASSED [ 10%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-unknown-option-False] PASSED [ 11%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-unknown-option-True] PASSED [ 11%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-file-open-False] PASSED [ 12%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-file-open-True] PASSED [ 13%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-custom-parser-False] PASSED [ 14%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-custom-parser-True] PASSED [ 14%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-custom-parser-message-False] FAILED [ 15%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-custom-parser-message-True] FAILED [ 16%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-extra-argument-False] PASSED [ 17%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-extra-argument-True] PASSED [ 17%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-unknown-option-False] PASSED [ 18%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-unknown-option-True] PASSED [ 19%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-file-open-False] PASSED [ 20%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-file-open-True] PASSED [ 20%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-custom-parser-False] PASSED [ 21%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-custom-parser-True] PASSED [ 22%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-custom-parser-message-False] FAILED [ 22%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-custom-parser-message-True] FAILED [ 23%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-extra-argument-False] PASSED [ 24%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-extra-argument-True] PASSED [ 25%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-unknown-option-False] PASSED [ 25%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-unknown-option-True] PASSED [ 26%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-file-open-False] PASSED 
+...[truncated]...
+c-\U0001f469\u200d\U0001f4bb-'quoted'-\\text",
+            ),
+        ],
+        ids=["screen", "osc-bel", "osc-st", "c1", "whitespace-controls", "unicode"],
+    )
+    def test_error_values(
+        app: typer.Typer,
+        command: str,
+        prefix: str,
+        message: str,
+        value: str,
+        escaped: str,
+        color: bool,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        from typer import rich_utils
+    
+        monkeypatch.delenv("NO_COLOR", raising=False)
+        monkeypatch.setenv("TERM", "xterm-256color")
+        monkeypatch.setattr(rich_utils, "FORCE_TERMINAL", color)
+        monkeypatch.setattr(rich_utils, "MAX_WIDTH", 3000)
+        result = runner.invoke(app, [command, prefix + "input-" + value], color=color)
+    
+        assert result.exit_code == 2
+        # Remove only generated color styles so other terminal controls cannot hide.
+        output = re.sub(r"\x1b\[[0-9;]*m", "", result.stderr)
+        assert message in output
+        if command == "parse":
+            # int() already uses repr() for the input in its error message.
+            assert repr(prefix + "input-" + value) in output
+        else:
+>           assert prefix + "input-" + escaped in output
+E           assert (('' + 'input-') + '\\x0d\\x0a\\x09\\x08\\x7f') in "Usage: root parse-custom [OPTIONS] {value}\nTry 'root parse-custom --help' for help.\n\nError: Invalid value for 'value': Value error, Invalid item: input-\n\t\x08\x7f\n"
+
+tests/test_terminal_control_characters.py:101: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_terminal_control_characters.py::test_error_values[rich-screen-custom-parser-message-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[rich-screen-custom-parser-message-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-custom-parser-message-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-custom-parser-message-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-custom-parser-message-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-custom-parser-message-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[rich-c1-custom-parser-message-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[rich-c1-custom-parser-message-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[rich-whitespace-controls-custom-parser-message-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[rich-whitespace-controls-custom-parser-message-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-screen-custom-parser-message-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-screen-custom-parser-message-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-bel-custom-parser-message-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-bel-custom-parser-message-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-st-custom-parser-message-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-st-custom-parser-message-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-c1-custom-parser-message-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-c1-custom-parser-message-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-whitespace-controls-custom-parser-message-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-whitespace-controls-custom-parser-message-True]
+======================== 20 failed, 115 passed in 0.84s ========================
+
+--- stderr ---
+

@@ -1,0 +1,17 @@
+diff --git a/src/click/_utils.py b/src/click/_utils.py
+index 05ee2e9..160483e 100644
+--- a/src/click/_utils.py
++++ b/src/click/_utils.py
+@@ -18,6 +18,12 @@ class Sentinel(enum.Enum):
+     def __repr__(self) -> str:
+         return f"{self.__class__.__name__}.{self.name}"
+ 
++    def __reduce__(self) -> tuple[type, tuple]:
++        return (self.__class__, (self.name,))
++
++    def __reduce_ex__(self, protocol: int) -> tuple[type, tuple]:
++        return self.__reduce__()
++
+ 
+ UNSET: t.Literal[Sentinel.UNSET] = Sentinel.UNSET
+ """Sentinel used to indicate that a value is not set."""

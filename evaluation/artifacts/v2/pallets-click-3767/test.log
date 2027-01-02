@@ -1,0 +1,119 @@
+$ pytest -v tests/test_termui.py tests/test_utils/test_echo_via_pager.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 1323 items / 1000 deselected / 323 selected
+
+tests/test_termui.py::test_progressbar_strip_regression PASSED           [  0%]
+tests/test_termui.py::test_progressbar_length_hint PASSED                [  0%]
+tests/test_termui.py::test_progressbar_no_tty PASSED                     [  0%]
+tests/test_termui.py::test_progressbar_hidden_manual PASSED              [  1%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-1] PASSED [  1%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-2] PASSED [  1%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-3] PASSED [  2%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-7] PASSED [  2%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-20] PASSED [  2%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-25] PASSED [  3%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-1] PASSED [  3%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-2] PASSED [  3%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-3] PASSED [  4%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-7] PASSED [  4%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-20] PASSED [  4%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-25] PASSED [  4%]
+tests/test_termui.py::test_progressbar_time_per_iteration[avg0-0.0] PASSED [  5%]
+tests/test_termui.py::test_progressbar_time_per_iteration[avg1-2.5] PASSED [  5%]
+tests/test_termui.py::test_progressbar_eta[False-5] PASSED               [  5%]
+tests/test_termui.py::test_progressbar_eta[True-0] PASSED                [  6%]
+tests/test_termui.py::test_progressbar_format_eta[0-00:00:00] PASSED     [  6%]
+tests/test_termui.py::test_progressbar_format_eta[30-00:00:30] PASSED    [  6%]
+tests/test_termui.py::test_progressbar_format_eta[90-00:01:30] PASSED    [  7%]
+tests/test_termui.py::test_progressbar_format_eta[900-00:15:00] PASSED   [  7%]
+tests/test_termui.py::test_progressbar_format_eta[9000-02:30:00] PASSED  [  7%]
+tests/test_termui.py::test_progressbar_format_eta[99999999999-1157407d 09:46:39] PASSED [  8%]
+tests/test_termui.py::test_progressbar_format_eta[None-] PASSED          [  8%]
+tests/test_termui.py::test_progressbar_format_pos[0-5] PASSED            [  8%]
+tests/test_termui.py::test_progressbar_format_pos[-1-1] PASSED           [  8%]
+tests/test_termui.py::test_progressbar_format_pos[5-5] PASSED            [  9%]
+tests/test_termui.py::test_progressbar_format_pos[6-5] PASSED            [  9%]
+tests/test_termui.py::test_progressbar_format_pos[4-0] PASSED            [  9%]
+tests/test_termui.py::test_progressbar_format_bar[8-False-7-0-#######-] PASSED [ 10%]
+tests/test_termui.py::test_progressbar_format_bar[0-True-8-0-########] PASSED [ 10%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-True-True-0-  [--------]  0/0    0%] PASSED [ 10%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-False-True-0-  [--------]  0/0] PASSED [ 11%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-False-False-0-  [--------]0] PASSED [ 11%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-False-False-0-  [--------]1] PASSED [ 11%]
+tests/test_termui.py::test_progressbar_format_progress_line[8-True-True-8-  [########]  8/8  100%] PASSED [ 12%]
+tests/test_termui.py::test_progressbar_format_progress_line_with_show_func[test] PASSED [ 12%]
+tests/test_termui.py::test_progressbar_format_progress_line_with_show_func[None] PASSED [ 12%]
+tests/test_termui.py::test_progressbar_init_exceptions PASSED            [ 13%]
+tests/test_termui.py::test_p
+...[truncated]...
+tput in test case 'Writing to stderr during generator execution'
+E       assert '' == 'testtest\n'
+E         
+E         - testtest
+
+tests/test_utils/test_echo_via_pager.py:182: AssertionError
+_________________ test_echo_via_pager_yields_before_exception __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xf7ff7ee26a50>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_echo_via_pager_yields_bef0')
+
+    @pytest.mark.skipif(WIN, reason="Different behavior on windows.")
+    def test_echo_via_pager_yields_before_exception(monkeypatch, tmp_path):
+        """A generator that yields then raises: click writes the partial output to
+        the pager stream before propagating the exception.
+    
+        The pager file content is intentionally NOT asserted: pipe-drain timing
+        between click and the pager subprocess is outside click's control
+        (#2899, #3470). Spying on ``_PagerWriter.write`` records what click sent
+        to the pager, which is deterministic regardless of scheduling.
+        """
+        monkeypatch.setitem(os.environ, "PAGER", "cat")
+        monkeypatch.setattr(click._termui_impl, "isatty", lambda x: True)
+    
+        writes: list[str] = []
+>       real_write = click._termui_impl._PagerWriter.write
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click._termui_impl' has no attribute '_PagerWriter'
+
+tests/test_utils/test_echo_via_pager.py:207: AttributeError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_termui.py::test_get_pager_file_nullpager_keeps_stringio_stream
+FAILED tests/test_termui.py::test_get_pager_file_flushes_stream_on_exception
+FAILED tests/test_termui.py::test_get_pager_file_close_does_not_close_borrowed_stream
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]
+FAILED tests/test_utils/test_echo_via_pager.py::test_echo_via_pager_yields_before_exception
+========= 28 failed, 272 passed, 23 skipped, 1000 deselected in 0.45s ==========
+
+--- stderr ---
+
