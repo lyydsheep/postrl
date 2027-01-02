@@ -1,0 +1,16 @@
+$ pytest -v tests/test_options.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 4
+timed_out: False
+--- stdout ---
+
+--- stderr ---
+ImportError while loading conftest '/testbed/tests/conftest.py'.
+tests/conftest.py:3: in <module>
+    from click.testing import CliRunner
+src/click/__init__.py:10: in <module>
+    from .core import Argument as Argument
+E     File "/testbed/src/click/core.py", line 3277
+E       result += f" (env var: {', '.join(f"'{d}'" for d in self.envvar)})"
+E                                                                          ^
+E   SyntaxError: f-string: unmatched '('
+

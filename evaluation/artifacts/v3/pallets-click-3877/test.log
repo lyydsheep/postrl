@@ -1,0 +1,102 @@
+$ pytest -v tests/test_arguments.py tests/test_deprecations.py tests/test_options.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 971 items
+
+tests/test_arguments.py::test_nargs_star PASSED                          [  0%]
+tests/test_arguments.py::test_nargs_tup PASSED                           [  0%]
+tests/test_arguments.py::test_nargs_tup_composite[opts0] PASSED          [  0%]
+tests/test_arguments.py::test_nargs_tup_composite[opts1] PASSED          [  0%]
+tests/test_arguments.py::test_nargs_tup_composite[opts2] PASSED          [  0%]
+tests/test_arguments.py::test_nargs_tup_composite[opts3] PASSED          [  0%]
+tests/test_arguments.py::test_nargs_mismatch_with_tuple_type PASSED      [  0%]
+tests/test_arguments.py::test_nargs_err PASSED                           [  0%]
+tests/test_arguments.py::test_argument_names[src-src] PASSED             [  0%]
+tests/test_arguments.py::test_argument_names[foo-bar-foo_bar] PASSED     [  1%]
+tests/test_arguments.py::test_argument_names[FOO-BAR-foo_bar] PASSED     [  1%]
+tests/test_arguments.py::test_argument_names[Foo_Bar-foo_bar] PASSED     [  1%]
+tests/test_arguments.py::test_argument_names[foo__bar-foo__bar] PASSED   [  1%]
+tests/test_arguments.py::test_argument_names[_foo-_foo] PASSED           [  1%]
+tests/test_arguments.py::test_argument_names[__foo-__foo] PASSED         [  1%]
+tests/test_arguments.py::test_argument_normalizes_an_identifier_decl PASSED [  1%]
+tests/test_arguments.py::test_parameter_name_is_an_identifier_or_deprecated[True-1] PASSED [  1%]
+tests/test_arguments.py::test_parameter_name_is_an_identifier_or_deprecated[True-2] PASSED [  1%]
+tests/test_arguments.py::test_parameter_name_is_an_identifier_or_deprecated[False-1] PASSED [  1%]
+tests/test_arguments.py::test_parameter_name_is_an_identifier_or_deprecated[False-2] PASSED [  2%]
+tests/test_arguments.py::test_argument_requires_its_one_declaration PASSED [  2%]
+tests/test_arguments.py::test_argument_name_check_applies_when_not_exposed PASSED [  2%]
+tests/test_arguments.py::test_argument_metavar_renders_what_a_declaration_may_not PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[omega-argument] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[omega-option] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[dotted-capital-i-argument] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[dotted-capital-i-option] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[final-sigma-argument] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[final-sigma-option] PASSED [  2%]
+tests/test_arguments.py::test_parameter_name_transform[capital-sharp-s-argument] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[capital-sharp-s-option] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[kelvin-sign-argument] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[kelvin-sign-option] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[arabic-indic-digit-argument] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[arabic-indic-digit-option] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[interior-singles-argument] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[interior-singles-option] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[interior-run-argument] PASSED [  3%]
+tests/test_arguments.py::test_parameter_name_transform[interior-run-option] PASSED [  4%]
+tests/test_arguments.py::test_parameter_name_transform[trailing-argument] PASSED [  4%]
+tests/test_arguments.py::test_parameter_name_transform[trailing-option] PASSED [  4%]
+tests/test_arguments.py::test_parameter_name_transform[leading-survives-the-prefix-argument] PASSED [  4%]
+tests/test_arguments.py
+...[truncated]...
+y::test_deprecated_warning[USE B INSTEAD] - Asse...
+FAILED tests/test_arguments.py::test_deprecated_required - DeprecationWarning...
+FAILED tests/test_deprecations.py::test_parameter_human_readable_name_deprecated[option]
+FAILED tests/test_deprecations.py::test_parameter_human_readable_name_override_deprecated[Parameter]
+FAILED tests/test_deprecations.py::test_parameter_human_readable_name_override_deprecated[Option]
+FAILED tests/test_deprecations.py::test_parameter_human_readable_name_override_deprecated[Argument]
+FAILED tests/test_options.py::test_prefixes - AssertionError: assert None is ...
+FAILED tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, --verbose]
+FAILED tests/test_options.py::test_help_spec[False-param_decls1-kwargs1---config TEXT]
+FAILED tests/test_options.py::test_help_spec[False-param_decls2-kwargs2---color / --no-color]
+FAILED tests/test_options.py::test_help_spec[False-param_decls3-kwargs3-/debug; /no-debug]
+FAILED tests/test_options.py::test_spec[param_decls0---times-times] - Asserti...
+FAILED tests/test_options.py::test_spec[param_decls1---times-times] - Asserti...
+FAILED tests/test_options.py::test_spec[param_decls2--t-t] - AssertionError: ...
+FAILED tests/test_options.py::test_spec[param_decls3---times-times] - Asserti...
+FAILED tests/test_options.py::test_spec[param_decls4---color-color] - Asserti...
+FAILED tests/test_options.py::test_spec[param_decls5-/debug-debug] - Assertio...
+FAILED tests/test_options.py::test_spec_with_explicit_name - AssertionError: ...
+FAILED tests/test_options.py::test_deprecated_warning[True] - AssertionError: 
+FAILED tests/test_options.py::test_deprecated_warning[USE B INSTEAD] - Assert...
+FAILED tests/test_options.py::test_deprecated_required - DeprecationWarning: ...
+FAILED tests/test_options.py::test_counting - AssertionError: assert None is ...
+FAILED tests/test_options.py::test_dynamic_default_help_unset - AssertionErro...
+FAILED tests/test_options.py::test_dynamic_default_help_text - AssertionError...
+FAILED tests/test_options.py::test_winstyle_options - AssertionError: assert ...
+FAILED tests/test_options.py::test_option_help_preserve_paragraphs - Assertio...
+FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-True]
+FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-False]
+FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-True]
+FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False]
+FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True]
+FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False]
+FAILED tests/test_options.py::test_option_name_case_variants_share_one_parameter
+FAILED tests/test_options.py::test_choice_usage_rendering[choices0-[TEXT]] - ...
+FAILED tests/test_options.py::test_choice_usage_rendering[choices1-[INTEGER]]
+FAILED tests/test_options.py::test_choice_usage_rendering[choices2-[FLOAT]]
+FAILED tests/test_options.py::test_choice_usage_rendering[choices3-[BOOLEAN]]
+FAILED tests/test_options.py::test_choice_usage_rendering[choices4-[TEXT|INTEGER]]
+FAILED tests/test_options.py::test_choice_usage_rendering[HashType-[HASHTYPE]]
+FAILED tests/test_options.py::test_choice_usage_rendering[Number-[NUMBER]] - ...
+FAILED tests/test_options.py::test_choice_usage_rendering[Letter-[LETTER]] - ...
+FAILED tests/test_options.py::test_choice_usage_rendering[Color-[COLOR]] - As...
+FAILED tests/test_options.py::test_choice_usage_rendering[ColorInt-[COLORINT]]
+======================== 50 failed, 921 passed in 1.92s ========================
+
+--- stderr ---
+

@@ -1,0 +1,139 @@
+$ pytest -v tests/test_compat.py tests/test_formatting.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 215 items
+
+tests/test_compat.py::test_is_jupyter_kernel_output PASSED               [  0%]
+tests/test_compat.py::test_should_strip_ansi[True-False-False-True-False-None] PASSED [  0%]
+tests/test_compat.py::test_should_strip_ansi[True-False-False-True-False-stream1] PASSED [  1%]
+tests/test_compat.py::test_should_strip_ansi[True-False-False-True-False-stream2] PASSED [  1%]
+tests/test_compat.py::test_should_strip_ansi[True-False-False-True-False-stream3] PASSED [  2%]
+tests/test_compat.py::test_should_strip_ansi[True-False-False-False-True-None] PASSED [  2%]
+tests/test_compat.py::test_should_strip_ansi[True-False-False-False-True-stream1] PASSED [  3%]
+tests/test_compat.py::test_should_strip_ansi[True-False-False-False-True-stream2] PASSED [  3%]
+tests/test_compat.py::test_should_strip_ansi[True-False-False-False-True-stream3] PASSED [  4%]
+tests/test_compat.py::test_should_strip_ansi[True-False-False-None-None-None] PASSED [  4%]
+tests/test_compat.py::test_should_strip_ansi[True-False-False-None-None-stream1] PASSED [  5%]
+tests/test_compat.py::test_should_strip_ansi[True-False-False-None-None-stream2] PASSED [  5%]
+tests/test_compat.py::test_should_strip_ansi[True-False-False-None-None-stream3] PASSED [  6%]
+tests/test_compat.py::test_should_strip_ansi[False-True-False-True-False-None] PASSED [  6%]
+tests/test_compat.py::test_should_strip_ansi[False-True-False-True-False-stream1] PASSED [  6%]
+tests/test_compat.py::test_should_strip_ansi[False-True-False-True-False-stream2] PASSED [  7%]
+tests/test_compat.py::test_should_strip_ansi[False-True-False-True-False-stream3] PASSED [  7%]
+tests/test_compat.py::test_should_strip_ansi[False-True-False-False-True-None] PASSED [  8%]
+tests/test_compat.py::test_should_strip_ansi[False-True-False-False-True-stream1] PASSED [  8%]
+tests/test_compat.py::test_should_strip_ansi[False-True-False-False-True-stream2] PASSED [  9%]
+tests/test_compat.py::test_should_strip_ansi[False-True-False-False-True-stream3] PASSED [  9%]
+tests/test_compat.py::test_should_strip_ansi[False-True-False-None-None-None] PASSED [ 10%]
+tests/test_compat.py::test_should_strip_ansi[False-True-False-None-None-stream1] PASSED [ 10%]
+tests/test_compat.py::test_should_strip_ansi[False-True-False-None-None-stream2] PASSED [ 11%]
+tests/test_compat.py::test_should_strip_ansi[False-True-False-None-None-stream3] PASSED [ 11%]
+tests/test_compat.py::test_should_strip_ansi[False-False-True-True-False-None] PASSED [ 12%]
+tests/test_compat.py::test_should_strip_ansi[False-False-True-True-False-stream1] PASSED [ 12%]
+tests/test_compat.py::test_should_strip_ansi[False-False-True-True-False-stream2] PASSED [ 13%]
+tests/test_compat.py::test_should_strip_ansi[False-False-True-True-False-stream3] PASSED [ 13%]
+tests/test_compat.py::test_should_strip_ansi[False-False-True-False-True-None] PASSED [ 13%]
+tests/test_compat.py::test_should_strip_ansi[False-False-True-False-True-stream1] PASSED [ 14%]
+tests/test_compat.py::test_should_strip_ansi[False-False-True-False-True-stream2] PASSED [ 14%]
+tests/test_compat.py::test_should_strip_ansi[False-False-True-False-True-stream3] PASSED [ 15%]
+tests/test_compat.py::test_should_strip_ansi[False-False-True-None-None-None] PASSED [ 15%]
+tests/test_compat.py::test_should_strip_ansi[False-False-True-None-None-stream1] PASSED [ 16%]
+tests/test_compat.py::test_should_strip_ansi[False-False-True-None-None-stream2] PASSED [ 16%]
+tests/test_compat.py::test_should_strip_ansi[False-False-True-None-None-stream3] PASSED [ 17%]
+tests/test_compat.py::test_strip_ansi_removes_full_sequence[\x1b[30m] PASSED [ 17%]
+tests/test_compat.py::test_strip_ansi_removes_full_sequence[\x1b[37m] PASSED [ 18%]
+tests/test_compat.py::test_strip_ansi_removes_full_sequ
+...[truncated]...
+id-motorways',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_formatting.py:729: AssertionError
+______________ test_help_formatter_keeps_words_whole[write_text] _______________
+
+write = <function <lambda> at 0xecbf2dd245e0>
+
+    @pytest.mark.parametrize(
+        "write",
+        [
+            pytest.param(lambda f, text: f.write_usage("forecast", text), id="write_usage"),
+            pytest.param(lambda f, text: f.write_text(text), id="write_text"),
+            pytest.param(lambda f, text: f.write_dl([("--city", text)]), id="write_dl"),
+        ],
+    )
+    def test_help_formatter_keeps_words_whole(write):
+        """Each ``HelpFormatter`` method that wraps text breaks lines between
+        words only.
+        """
+        words = "Add --avoid-motorways to visit Llanfairpwllgwyngyll by bus.".split()
+        f = click.HelpFormatter(width=15)
+        write(f, " ".join(words))
+        # The usage line and the definition list put a term before the words.
+>       assert f.getvalue().split()[-len(words) :] == words
+E       AssertionError: assert ['motorways',...l', 'by', ...] == ['Add', '--av...l', 'by', ...]
+E         
+E         At index 0 diff: 'motorways' != 'Add'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         -     'Add',
+E         -     '--avoid-motorways',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_formatting.py:729: AssertionError
+_______________ test_help_formatter_keeps_words_whole[write_dl] ________________
+
+write = <function <lambda> at 0xecbf2dd24680>
+
+    @pytest.mark.parametrize(
+        "write",
+        [
+            pytest.param(lambda f, text: f.write_usage("forecast", text), id="write_usage"),
+            pytest.param(lambda f, text: f.write_text(text), id="write_text"),
+            pytest.param(lambda f, text: f.write_dl([("--city", text)]), id="write_dl"),
+        ],
+    )
+    def test_help_formatter_keeps_words_whole(write):
+        """Each ``HelpFormatter`` method that wraps text breaks lines between
+        words only.
+        """
+        words = "Add --avoid-motorways to visit Llanfairpwllgwyngyll by bus.".split()
+        f = click.HelpFormatter(width=15)
+        write(f, " ".join(words))
+        # The usage line and the definition list put a term before the words.
+>       assert f.getvalue().split()[-len(words) :] == words
+E       AssertionError: assert ['to', 'visit...l', 'by', ...] == ['Add', '--av...l', 'by', ...]
+E         
+E         At index 0 diff: 'to' != 'Add'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         -     'Add',
+E         -     '--avoid-motorways',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_formatting.py:729: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_formatting.py::test_wrap_text_keeps_words_whole[hyphenated-word]
+FAILED tests/test_formatting.py::test_wrap_text_keeps_words_whole[long-word]
+FAILED tests/test_formatting.py::test_wrap_text_keeps_words_whole[styled-long-word]
+FAILED tests/test_formatting.py::test_wrap_under_indent_wider_than_width_returns[wrap_text]
+FAILED tests/test_formatting.py::test_help_formatter_write_usage_keeps_arguments_whole[hyphenated-options]
+FAILED tests/test_formatting.py::test_help_formatter_write_usage_keeps_arguments_whole[argument-wider-than-line]
+FAILED tests/test_formatting.py::test_help_formatter_write_usage_keeps_arguments_whole[arguments-below-program-name]
+FAILED tests/test_formatting.py::test_help_formatter_keeps_words_whole[write_usage]
+FAILED tests/test_formatting.py::test_help_formatter_keeps_words_whole[write_text]
+FAILED tests/test_formatting.py::test_help_formatter_keeps_words_whole[write_dl]
+======================== 10 failed, 205 passed in 6.22s ========================
+
+--- stderr ---
+

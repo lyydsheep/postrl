@@ -1,0 +1,69 @@
+{
+  "base_model": "/root/autodl-tmp/models/Qwen3.5-9B",
+  "dataset": "training/sft_train_v3.jsonl",
+  "dataset_sha256": "d08850a9151ccf67273a63db1d254e7b70e50352f8e827d791fd0fd88aaacd14",
+  "examples": 12,
+  "truncated_examples": 0,
+  "max_length": 16384,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "epochs": 2.0,
+  "learning_rate": 1.5e-05,
+  "grad_accum": 2,
+  "quantization": "nf4_4bit",
+  "elapsed_sec": 567.0,
+  "train_loss": 0.20259995013475418,
+  "log_history": [
+    {
+      "loss": 0.220769464969635,
+      "grad_norm": 0.5551007986068726,
+      "learning_rate": 4.9999999999999996e-06,
+      "epoch": 0.3333333333333333,
+      "step": 2
+    },
+    {
+      "loss": 0.20687761902809143,
+      "grad_norm": 0.3465965986251831,
+      "learning_rate": 1.5e-05,
+      "epoch": 0.6666666666666666,
+      "step": 4
+    },
+    {
+      "loss": 0.2027280628681183,
+      "grad_norm": 0.40817922353744507,
+      "learning_rate": 1.3245333323392335e-05,
+      "epoch": 1.0,
+      "step": 6
+    },
+    {
+      "loss": 0.19833718240261078,
+      "grad_norm": 0.4463723599910736,
+      "learning_rate": 8.80236133250198e-06,
+      "epoch": 1.3333333333333333,
+      "step": 8
+    },
+    {
+      "loss": 0.2006160169839859,
+      "grad_norm": 0.3909730613231659,
+      "learning_rate": 3.750000000000002e-06,
+      "epoch": 1.6666666666666665,
+      "step": 10
+    },
+    {
+      "loss": 0.18627135455608368,
+      "grad_norm": 0.43422767519950867,
+      "learning_rate": 4.5230534410568764e-07,
+      "epoch": 2.0,
+      "step": 12
+    },
+    {
+      "train_runtime": 566.735,
+      "train_samples_per_second": 0.042,
+      "train_steps_per_second": 0.021,
+      "total_flos": 1.1107811290761216e+16,
+      "train_loss": 0.20259995013475418,
+      "epoch": 2.0,
+      "step": 12
+    }
+  ]
+}

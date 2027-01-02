@@ -1,0 +1,36 @@
+diff --git a/loguru/_file_sink.py b/loguru/_file_sink.py
+index 21689de..dc65a04 100644
+--- a/loguru/_file_sink.py
++++ b/loguru/_file_sink.py
+@@ -388,7 +388,7 @@ class FileSink:
+             if len(rotation) == 0:
+                 raise ValueError("Must provide at least one rotation condition")
+             return Rotation.RotationGroup(
+-                [FileSink._make_rotation_function(rot) for rot in rotation]
++                [FileSink._make_rotation_condition(rot) for rot in rotation]
+             )
+         if isinstance(rotation, str):
+             size = string_parsers.parse_size(rotation)
+@@ -430,6 +430,22 @@ class FileSink:
+             return rotation
+         raise TypeError("Cannot infer rotation for objects of type: '%s'" % type(rotation).__name__)
+ 
++    @staticmethod
++    def _make_rotation_group(rotation):
++        if len(rotation) == 0:
++            raise ValueError("Must provide at least one rotation condition")
++        return Rotation.RotationGroup(
++            [FileSink._make_rotation_function(rot) for rot in rotation]
++        )
++
++    @staticmethod
++    def _make_rotation_condition(rotation):
++        if isinstance(rotation, (list, tuple, set)):
++            return FileSink._make_rotation_group(rotation)
++        if rotation is None:
++            raise TypeError("Cannot infer rotation for objects of type: 'NoneType'")
++        return FileSink._make_rotation_function(rotation)
++
+     @staticmethod
+     def _make_retention_function(retention):
+         if retention is None:

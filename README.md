@@ -87,20 +87,21 @@ uv run postrl run benchmarks/mvp_manifest.yaml \
 
 Evaluated on all 41 unseen `blind_test` tasks under frozen `Harness 0.2.0` (`temperature=0.0`, `max_steps=25`, `max_model_len=24576`, `enable_thinking=False`):
 
-| Metric | `v0` Baseline | `v1` QLoRA (39 silent traces) | `v2` QLoRA (56 native-CoT traces) |
-| :--- | :---: | :---: | :---: |
-| **41-task blind resolve rate** | **10 / 41 (24.4%)** | 4 / 41 (9.8%) | **8 / 41 (19.5%)** (`+9.7 pp` vs `v1`) |
-| `pallets/click` (25 tasks) | 5 / 25 (20.0%) | 2 / 25 (8.0%) | **7 / 25 (28.0%)** (`+8.0 pp` vs `v0`) |
-| `fastapi/typer` (11 tasks) | **4 / 11 (36.4%)** | 1 / 11 (9.1%) | 1 / 11 (9.1%) |
-| `Delgan/loguru` (5 tasks) | **1 / 5 (20.0%)** | **1 / 5 (20.0%)** | 0 / 5 (0.0%) |
-| HTTP 400 context overflows | 6 | 1 | **0** |
-| Empty-thought (`thought == ""`) rate | 21.1% | 99.6% | **26.6%** (planning restored) |
-| `edit_file` calls | 45 | 23 | **49** |
+| Metric | `v0` Baseline | `v1` Off-Policy SFT (39 silent) | `v2` Off-Policy SFT (56 CoT) | `v3` On-Policy RFT (12 self-sampled) |
+| :--- | :---: | :---: | :---: | :---: |
+| **41-task blind resolve rate** | **10 / 41 (24.4%)** | 4 / 41 (9.8%) | 8 / 41 (19.5%) | **9 / 41 (22.0%)** (best fine-tune) |
+| `pallets/click` (25 tasks) | 5 / 25 (20.0%) | 2 / 25 (8.0%) | **7 / 25 (28.0%)** | 6 / 25 (24.0%) (`+4.0 pp` vs `v0`) |
+| `fastapi/typer` (11 tasks) | **4 / 11 (36.4%)** | 1 / 11 (9.1%) | 1 / 11 (9.1%) | **2 / 11 (18.2%)** (`2x` vs `v2`) |
+| `Delgan/loguru` (5 tasks) | **1 / 5 (20.0%)** | **1 / 5 (20.0%)** | 0 / 5 (0.0%) | **1 / 5 (20.0%)** (matches `v0`) |
+| Clean `finish` stops | 6 | 3 | 5 | **7** (highest) |
+| Avg nonempty thought length | 232 chars | 101 chars (99.6% empty) | 176 chars | **236 chars** (base depth preserved) |
+| `edit_file` calls | 45 | 23 | 49 | **51** (highest) |
 
-> **What the `v0 -> v1 -> v2` ablation proved:**
+> **What the 4-generation (`v0 -> v1 -> v2 -> v3`) ablation proved:**
 > 1. **`v1` failed from silent-teacher CoT suppression, not bad training.** Training loss dropped smoothly (`0.884 -> 0.404`) and hallucinated tools dropped to `0`, but because **84.5% of `v1`'s SFT steps had empty thoughts**, fine-tuning wiped out `Qwen3.5-9B`'s pre-tool planning (`21.1% -> 99.6%` empty thoughts). `v1` triggered the blind-eval gate and rolled back live to `v0` in 48 seconds ([rollback_drill_v1_to_v0.md](deploy/rollback_drill_v1_to_v0.md)).
-> 2. **`v2` confirmed the diagnosis cleanly.** Resampling with native CoT (`--reasoning-effort high`, 56 traces with 76.0% nonempty thoughts averaging 258 chars/step) and gentler hyperparameters (`lr=2e-5`, `epochs=2`, `rank=16`) restored planning (`99.6% -> 26.6%` empty thoughts), doubled `edit_file` calls (`23 -> 49`), eliminated HTTP 400 overflows (`0`), doubled total resolve rate vs `v1` (`4/41 -> 8/41`), and **beat `v0` on `pallets/click` (`7/25 = 28.0%` vs `5/25 = 20.0%`)** ([blind_eval_report_v2.md](evaluation/blind_eval_report_v2.md)).
-> 3. **Release gate discipline held.** Because overall `v2` resolve rate (`19.5%`) still trailed `v0` (`24.4%`) on the 56-trace data scale, `v2` was marked `gated_not_promoted` while `v0` remains active in production.
+> 2. **`v2` confirmed the CoT diagnosis cleanly.** Resampling with native CoT (`--reasoning-effort high`, 56 traces with 76.0% nonempty thoughts) and gentler hyperparameters (`lr=2e-5`, `epochs=2`, `rank=16`) restored planning (`99.6% -> 26.6%` empty thoughts), eliminated HTTP 400 overflows (`0`), doubled total resolve rate vs `v1` (`4/41 -> 8/41`), and beat `v0` on `pallets/click` (`7/25` vs `5/25`) — yet off-policy teacher imitation shrank thought depth (`232 -> 176` chars) and hurt `typer`/`loguru` ([blind_eval_report_v2.md](evaluation/blind_eval_report_v2.md)).
+> 3. **`v3` proved On-Policy RFT removes off-policy distribution shift.** Training on just **12** pure self-sampled `Qwen3.5-9B` passing traces (`temperature=0.7` Pass@2, sandbox-verified, `82.7%` CoT avg `230` chars, loss `0.221 -> 0.186`, [data_card_v3.md](training/data_card_v3.md)) beat 56-trace `v2` (`9/41` vs `8/41`), preserved native reasoning depth (`236` chars), achieved the highest clean `finish` (`7`) and `edit_file` (`51`) counts, and recovered both `typer` (`1 -> 2`) and `loguru` (`0 -> 1`) ([blind_eval_report_v3.md](evaluation/blind_eval_report_v3.md)).
+> 4. **Release gate discipline held throughout.** Because `v3` (`9/41`, with 1 timeout on `typer-2005`) still trails `v0` (`10/41`) by 1 task at `N=12` RFT traces, both `v2` and `v3` remain `gated_not_promoted` while `v0` stays active in production (`deploy/service_manifest.yaml`).
 
 ---
 

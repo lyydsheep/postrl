@@ -1,0 +1,31 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index d1fd74e..b6e6d81 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -595,14 +595,14 @@ def _pipepager(
+ 
+ @contextlib.contextmanager
+ def _tempfilepager(
+-    cmd_path: Path, color: bool | None = None
++    cmd_path: Path, cmd_params: list[str], color: bool | None = None
+ ) -> t.Iterator[tuple[t.TextIO, bool | None]]:
+     """Page through text by invoking a program on a temporary file.
+ 
+     Used as the primary pager strategy on Windows (where piping to
+     ``more`` adds spurious ``\\r\\n``), and as a fallback on other
+-    platforms. The command is invoked with the temporary file as its only
+-    argument: any parameters the user set in ``PAGER`` are not passed on.
++    platforms. The command is invoked with the temporary file as its first
++    argument, followed by any parameters the user set in ``PAGER``.
+     """
+     import subprocess
+     import tempfile
+@@ -618,7 +618,7 @@ def _tempfilepager(
+         yield t.cast(t.TextIO, f), color
+         f.flush()
+         f.close()
+-        subprocess.call([str(cmd_path), f.name])
++        subprocess.call([str(cmd_path), f.name] + cmd_params)
+     finally:
+         # An error raised while paging skips the close() above, and Windows
+         # refuses to unlink a file the process still holds open. Closing here

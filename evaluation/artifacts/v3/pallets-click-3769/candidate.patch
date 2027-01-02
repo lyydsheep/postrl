@@ -1,0 +1,13 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index d4912ee..4ed1f4e 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -351,6 +351,8 @@ class ProgressBar(t.Generic[V]):
+         self.eta_known = False
+         self.current_item = None
+         self.finished = True
++        if self.length is not None:
++            self.pos = self.length
+ 
+     def generator(self) -> cabc.Iterator[V]:
+         """Return a generator which yields the items added to the bar

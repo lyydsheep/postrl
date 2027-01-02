@@ -1,0 +1,26 @@
+$ pytest -v tests/test_types/test_Path.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 0
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 9 items
+
+tests/test_types/test_Path.py::test_path_dash_no_byteswarning PASSED     [ 11%]
+tests/test_types/test_Path.py::test_path_resolve_symlink PASSED          [ 22%]
+tests/test_types/test_Path.py::test_path_surrogates PASSED               [ 33%]
+tests/test_types/test_Path.py::test_invalid_path_with_esc_sequence PASSED [ 44%]
+tests/test_types/test_Path.py::test_path_type[None-a/b/c.txt] PASSED     [ 55%]
+tests/test_types/test_Path.py::test_path_type[str-a/b/c.txt] PASSED      [ 66%]
+tests/test_types/test_Path.py::test_path_type[bytes-a/b/c.txt] PASSED    [ 77%]
+tests/test_types/test_Path.py::test_path_type[Path-expect3] PASSED       [ 88%]
+tests/test_types/test_Path.py::test_path_converted_type_parameter_at_runtime PASSED [100%]
+
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+============================== 9 passed in 0.13s ===============================
+
+--- stderr ---
+

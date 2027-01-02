@@ -1,0 +1,144 @@
+$ pytest -v tests/test_commands.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 103 items
+
+tests/test_commands.py::test_other_command_invoke PASSED                 [  0%]
+tests/test_commands.py::test_other_command_forward PASSED                [  1%]
+tests/test_commands.py::test_forwarded_params_consistency PASSED         [  2%]
+tests/test_commands.py::test_auto_shorthelp PASSED                       [  3%]
+tests/test_commands.py::test_command_no_args_is_help PASSED              [  4%]
+tests/test_commands.py::test_default_maps PASSED                         [  5%]
+tests/test_commands.py::test_group_with_args[args0-2-Error: Missing command.] PASSED [  6%]
+tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.] PASSED [  7%]
+tests/test_commands.py::test_group_with_args[args2-0-obj=obj1\nmove\n] PASSED [  8%]
+tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.] PASSED [  9%]
+tests/test_commands.py::test_custom_parser PASSED                        [ 10%]
+tests/test_commands.py::test_object_propagation PASSED                   [ 11%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params0-42] PASSED [ 12%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params1-15] PASSED [ 13%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params2-expected2] PASSED [ 14%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params3-None] PASSED [ 15%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params4-None] PASSED [ 16%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params5-False] PASSED [ 17%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params6-True] PASSED [ 18%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params7-3.14] PASSED [ 19%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params8-expected8] PASSED [ 20%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params9-expected9] PASSED [ 21%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params10-None] PASSED [ 22%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params11-b] PASSED [ 23%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params12-/tmp] PASSED [ 24%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params13-False] PASSED [ 25%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params14-True] PASSED [ 26%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params15-0] PASSED [ 27%]
+tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params16-secret] PASSED [ 28%]
+tests/test_commands.py::test_invoked_subcommand PASSED                   [ 29%]
+tests/test_commands.py::test_subcommand_metavar_marks_optional[False-False-COMMAND [ARGS]...] PASSED [ 30%]
+tests/test_commands.py::test_subcommand_metavar_marks_optional[False-True-[COMMAND] [ARGS]...] PASSED [ 31%]
+tests/test_commands.py::test_subcommand_metavar_marks_optional[True-False-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...] PASSED [ 32%]
+tests/test_commands.py::test_subcommand_metavar_marks_optional[True-True-[COMMAND1] [ARGS]... [COMMAND2 [ARGS]...]...] PASSED [ 33%]
+tests/test_commands.py::test_aliased_command_canonical_name PASSED       [ 33%]
+tests/test_commands.py::test_group_add_command_name PASSED               [ 34%]
+tests/test_commands.py::test_iter_params_for_processing[invocation_order0-declaration_order0-expected_order0] PASSED [ 35%]
+tests/test_commands.py::test_iter_params_for_processing[invocation_order1-declaration_order1-expected_order1] PASSED [ 36%]
+tests/test_commands.py::test_iter_params_for_processing[invocation_order2-declaration_order2-
+...[truncated]...
+ help option names are deduplicated but keep stable order.
+    
+        https://github.com/pallets/click/pull/3728
+        """
+        cli = click.Command("cli", params=[click.Option(decls) for decls in params])
+        ctx = click.Context(cli, help_option_names=help_option_names)
+>       assert cli.get_help_option_names(ctx) == expected
+E       AssertionError: assert ['-h', '--help', '-h'] == ['-h', '--help']
+E         
+E         Left contains one more item: '-h'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               '-h',
+E               '--help',
+E         +     '-h',
+E           ]
+
+tests/test_commands.py:469: AssertionError
+_______________ test_get_help_option_names[dedupe-and-conflict] ________________
+
+help_option_names = ['-h', '--help', '-h', '--assist'], params = [['--assist']]
+expected = ['-h', '--help']
+
+    @pytest.mark.parametrize(
+        ("help_option_names", "params", "expected"),
+        [
+            # A single default name is returned unchanged.
+            (["--help"], [], ["--help"]),
+            # Declaration order is preserved verbatim, whatever it is.
+            (["-h", "--help"], [], ["-h", "--help"]),
+            (["--help", "-h"], [], ["--help", "-h"]),
+            (["--help", "-h", "-?"], [], ["--help", "-h", "-?"]),
+            (["-?", "--help", "-h"], [], ["-?", "--help", "-h"]),
+            # Duplicate names collapse to their first occurrence, keeping order.
+            (["--help", "--help"], [], ["--help"]),
+            (["-h", "--help", "-h"], [], ["-h", "--help"]),
+            # A name already claimed by another parameter's option is dropped.
+            (["-h", "--help"], [["--help"]], ["-h"]),
+            (["-h", "--help"], [["-h", "--verbose"]], ["--help"]),
+            # Both options of a feature-switch flag are removed too.
+            (["--shout", "--help"], [["--shout/--no-shout"]], ["--help"]),
+            (["--no-shout", "--help"], [["--shout/--no-shout"]], ["--help"]),
+            # Filtering every name out yields an empty list.
+            (["-h", "--help"], [["-h"], ["--help"]], []),
+            # Deduplication and conflict removal combine, order still preserved.
+            (["-h", "--help", "-h", "--assist"], [["--assist"]], ["-h", "--help"]),
+        ],
+        ids=[
+            "default",
+            "order-short-long",
+            "order-long-short",
+            "order-three",
+            "order-three-shuffled",
+            "dedupe-adjacent",
+            "dedupe-spread",
+            "conflict-long",
+            "conflict-short",
+            "conflict-flag-on",
+            "conflict-flag-off",
+            "all-removed",
+            "dedupe-and-conflict",
+        ],
+    )
+    def test_get_help_option_names(help_option_names, params, expected):
+        """Check help option names are deduplicated but keep stable order.
+    
+        https://github.com/pallets/click/pull/3728
+        """
+        cli = click.Command("cli", params=[click.Option(decls) for decls in params])
+        ctx = click.Context(cli, help_option_names=help_option_names)
+>       assert cli.get_help_option_names(ctx) == expected
+E       AssertionError: assert ['-h', '--help', '-h'] == ['-h', '--help']
+E         
+E         Left contains one more item: '-h'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               '-h',
+E               '--help',
+E         +     '-h',
+E           ]
+
+tests/test_commands.py:469: AssertionError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_commands.py::test_get_help_option_names[dedupe-adjacent] - ...
+FAILED tests/test_commands.py::test_get_help_option_names[dedupe-spread] - As...
+FAILED tests/test_commands.py::test_get_help_option_names[dedupe-and-conflict]
+======================== 3 failed, 100 passed in 0.12s =========================
+
+--- stderr ---
+

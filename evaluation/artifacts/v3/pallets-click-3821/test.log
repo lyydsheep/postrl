@@ -1,0 +1,93 @@
+$ pytest -v tests/test_options.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 0
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+collecting ... collected 664 items
+
+tests/test_options.py::test_prefixes PASSED                              [  0%]
+tests/test_options.py::test_invalid_option PASSED                        [  0%]
+tests/test_options.py::test_deprecated_usage[True] PASSED                [  0%]
+tests/test_options.py::test_deprecated_usage[USE B INSTEAD] PASSED       [  0%]
+tests/test_options.py::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)] PASSED [  0%]
+tests/test_options.py::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)] PASSED [  0%]
+tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-True-(DEPRECATED)] PASSED [  1%]
+tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)] PASSED [  1%]
+tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, --verbose] PASSED [  1%]
+tests/test_options.py::test_help_spec[False-param_decls1-kwargs1---config TEXT] PASSED [  1%]
+tests/test_options.py::test_help_spec[False-param_decls2-kwargs2---color / --no-color] PASSED [  1%]
+tests/test_options.py::test_help_spec[False-param_decls3-kwargs3-/debug; /no-debug] PASSED [  1%]
+tests/test_options.py::test_help_spec[True-param_decls0-kwargs0--v, --verbose] PASSED [  1%]
+tests/test_options.py::test_help_spec[True-param_decls1-kwargs1---config TEXT] PASSED [  2%]
+tests/test_options.py::test_help_spec[True-param_decls2-kwargs2---color / --no-color] PASSED [  2%]
+tests/test_options.py::test_help_spec[True-param_decls3-kwargs3-/debug; /no-debug] PASSED [  2%]
+tests/test_options.py::test_deprecated_warning[True] PASSED              [  2%]
+tests/test_options.py::test_deprecated_warning[USE B INSTEAD] PASSED     [  2%]
+tests/test_options.py::test_deprecated_required PASSED                   [  2%]
+tests/test_options.py::test_deprecated_prompt PASSED                     [  3%]
+tests/test_options.py::test_invalid_nargs PASSED                         [  3%]
+tests/test_options.py::test_nargs_tup_composite_mult PASSED              [  3%]
+tests/test_options.py::test_counting PASSED                              [  3%]
+tests/test_options.py::test_unknown_options[--foo] PASSED                [  3%]
+tests/test_options.py::test_unknown_options[-f] PASSED                   [  3%]
+tests/test_options.py::test_suggest_possible_options[--cat-Did you mean '--count'?] PASSED [  3%]
+tests/test_options.py::test_suggest_possible_options[--bounds-(Did you mean one of: '--bound', '--count'?)] PASSED [  4%]
+tests/test_options.py::test_suggest_possible_options[--bount-(Did you mean one of: '--bound', '--count'?)] PASSED [  4%]
+tests/test_options.py::test_multiple_required PASSED                     [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default0-expected0] PASSED [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default1-expected1] PASSED [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default2-expected2] PASSED [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default3-expected3] PASSED [  4%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default4-expected4] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default5-expected5] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-None-expected6] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-Sentinel.UNSET-expected7] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default8-expected8] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-default9-expected9] PASSED [  5%]
+tests/test_options.py::test_good_defaults_for_multiple[True-1-defau
+...[truncated]...
+:test_flag_group_competition_non_boolean[both-explicit-defaults-string-last-wins] PASSED [ 94%]
+tests/test_options.py::test_flag_group_competition_non_boolean[mixed-bool-and-string-last-wins] PASSED [ 95%]
+tests/test_options.py::test_flag_group_competition_non_boolean[mixed-bool-and-string-last-wins-swapped] PASSED [ 95%]
+tests/test_options.py::test_flag_group_competition_non_boolean[default-true-vs-empty-string-last-wins] PASSED [ 95%]
+tests/test_options.py::test_flag_group_competition_non_boolean[default-true-vs-empty-string-last-wins-swapped] PASSED [ 95%]
+tests/test_options.py::test_flag_group_unset_vs_none_vs_explicit[Sentinel.UNSET-Sentinel.UNSET-args0-False] PASSED [ 95%]
+tests/test_options.py::test_flag_group_unset_vs_none_vs_explicit[Sentinel.UNSET-True-args1-True] PASSED [ 95%]
+tests/test_options.py::test_flag_group_unset_vs_none_vs_explicit[True-Sentinel.UNSET-args2-True] PASSED [ 95%]
+tests/test_options.py::test_flag_group_unset_vs_none_vs_explicit[Sentinel.UNSET-False-args3-False] PASSED [ 96%]
+tests/test_options.py::test_flag_group_unset_vs_none_vs_explicit[False-Sentinel.UNSET-args4-False] PASSED [ 96%]
+tests/test_options.py::test_flag_group_unset_vs_none_vs_explicit[None-Sentinel.UNSET-args5-None] PASSED [ 96%]
+tests/test_options.py::test_flag_group_unset_vs_none_vs_explicit[Sentinel.UNSET-None-args6-None] PASSED [ 96%]
+tests/test_options.py::test_flag_group_unset_vs_none_vs_explicit[None-True-args7-None] PASSED [ 96%]
+tests/test_options.py::test_flag_group_unset_vs_none_vs_explicit[True-None-args8-True] PASSED [ 96%]
+tests/test_options.py::test_flag_group_competition_duplicate_option_name PASSED [ 96%]
+tests/test_options.py::test_argument_sharing_param_name_warning PASSED   [ 97%]
+tests/test_options.py::test_options_sharing_name_no_warning PASSED       [ 97%]
+tests/test_options.py::test_flag_group_competition_repeated_cmdline[args0-True] PASSED [ 97%]
+tests/test_options.py::test_flag_group_competition_repeated_cmdline[args1-False] PASSED [ 97%]
+tests/test_options.py::test_flag_group_competition_repeated_cmdline[args2-True] PASSED [ 97%]
+tests/test_options.py::test_flag_group_competition_repeated_cmdline[args3-False] PASSED [ 97%]
+tests/test_options.py::test_flag_group_competition_four_flags[four-flags-no-defaults-resolves-to-none] PASSED [ 98%]
+tests/test_options.py::test_flag_group_competition_four_flags[four-flags-only-second-explicit-wins] PASSED [ 98%]
+tests/test_options.py::test_flag_group_competition_four_flags[four-flags-two-explicit-last-wins] PASSED [ 98%]
+tests/test_options.py::test_flag_group_competition_four_flags[four-flags-cmdline-beats-everything] PASSED [ 98%]
+tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[auto-envvar-prefix-beats-default] PASSED [ 98%]
+tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[auto-envvar-prefix-loses-to-cmdline] PASSED [ 98%]
+tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[unset-default-map-falls-through-to-explicit-default] PASSED [ 98%]
+tests/test_options.py::test_flag_group_competition_envvar_prefix_and_unset_default_map[real-default-map-beats-explicit-default] PASSED [ 99%]
+tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[str-args0-Default\n] PASSED [ 99%]
+tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[str-args1-FlagValue\n] PASSED [ 99%]
+tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[str-args2-value\n] PASSED [ 99%]
+tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[int-args3-0\n] PASSED [ 99%]
+tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[int-args4-1\n] PASSED [ 99%]
+tests/test_options.py::test_flag_value_on_option_with_zero_or_one_args[int-args5-2\n] PASSED [100%]
+
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+============================= 664 passed in 0.44s ==============================
+
+--- stderr ---
+

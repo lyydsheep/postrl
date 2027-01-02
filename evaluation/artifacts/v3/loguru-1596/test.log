@@ -1,0 +1,145 @@
+$ pytest -v tests/test_ansimarkup_extended.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.2, pluggy-1.7.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 108 items
+
+tests/test_ansimarkup_extended.py::test_background_colors[<bg red>1</bg red>-\x1b[41m1\x1b[0m] PASSED [  0%]
+tests/test_ansimarkup_extended.py::test_background_colors[<bg BLACK>1</bg BLACK>-\x1b[40m1\x1b[0m] PASSED [  1%]
+tests/test_ansimarkup_extended.py::test_background_colors[<bg light-green>1</bg light-green>-\x1b[102m1\x1b[0m] PASSED [  2%]
+tests/test_ansimarkup_extended.py::test_background_colors[<bg LIGHT-MAGENTA>1</bg LIGHT-MAGENTA>-\x1b[105m1\x1b[0m] PASSED [  3%]
+tests/test_ansimarkup_extended.py::test_foreground_colors[<fg yellow>1</fg yellow>-\x1b[33m1\x1b[0m] PASSED [  4%]
+tests/test_ansimarkup_extended.py::test_foreground_colors[<fg BLUE>1</fg BLUE>-\x1b[34m1\x1b[0m] PASSED [  5%]
+tests/test_ansimarkup_extended.py::test_foreground_colors[<fg light-white>1</fg light-white>-\x1b[97m1\x1b[0m] PASSED [  6%]
+tests/test_ansimarkup_extended.py::test_foreground_colors[<fg LIGHT-CYAN>1</fg LIGHT-CYAN>-\x1b[96m1\x1b[0m] PASSED [  7%]
+tests/test_ansimarkup_extended.py::test_8bit_colors[<fg #ff0000>1</fg #ff0000>-\x1b[38;2;255;0;0m1\x1b[0m] PASSED [  8%]
+tests/test_ansimarkup_extended.py::test_8bit_colors[<bg #00A000>1</bg #00A000>-\x1b[48;2;0;160;0m1\x1b[0m] PASSED [  9%]
+tests/test_ansimarkup_extended.py::test_8bit_colors[<fg #F12>1</fg #F12>-\x1b[38;2;255;17;34m1\x1b[0m] PASSED [ 10%]
+tests/test_ansimarkup_extended.py::test_hex_colors[<fg #ff0000>1</fg #ff0000>-\x1b[38;2;255;0;0m1\x1b[0m] PASSED [ 11%]
+tests/test_ansimarkup_extended.py::test_hex_colors[<bg #00A000>1</bg #00A000>-\x1b[48;2;0;160;0m1\x1b[0m] PASSED [ 12%]
+tests/test_ansimarkup_extended.py::test_hex_colors[<fg #F12>1</fg #F12>-\x1b[38;2;255;17;34m1\x1b[0m] PASSED [ 12%]
+tests/test_ansimarkup_extended.py::test_hex_colors[<bg #BEE>1</bg #BEE>-\x1b[48;2;187;238;238m1\x1b[0m] PASSED [ 13%]
+tests/test_ansimarkup_extended.py::test_hex_short_code_equals_long_code[fg-#abc-#aabbcc] PASSED [ 14%]
+tests/test_ansimarkup_extended.py::test_hex_short_code_equals_long_code[fg-#f00-#ff0000] PASSED [ 15%]
+tests/test_ansimarkup_extended.py::test_hex_short_code_equals_long_code[fg-#f12-#ff1122] PASSED [ 16%]
+tests/test_ansimarkup_extended.py::test_hex_short_code_equals_long_code[fg-#bee-#bbeeee] PASSED [ 17%]
+tests/test_ansimarkup_extended.py::test_hex_short_code_equals_long_code[fg-#Ace-#AAccee] PASSED [ 18%]
+tests/test_ansimarkup_extended.py::test_hex_short_code_equals_long_code[bg-#abc-#aabbcc] PASSED [ 19%]
+tests/test_ansimarkup_extended.py::test_hex_short_code_equals_long_code[bg-#f00-#ff0000] PASSED [ 20%]
+tests/test_ansimarkup_extended.py::test_hex_short_code_equals_long_code[bg-#f12-#ff1122] PASSED [ 21%]
+tests/test_ansimarkup_extended.py::test_hex_short_code_equals_long_code[bg-#bee-#bbeeee] PASSED [ 22%]
+tests/test_ansimarkup_extended.py::test_hex_short_code_equals_long_code[bg-#Ace-#AAccee] PASSED [ 23%]
+tests/test_ansimarkup_extended.py::test_rgb_colors[<fg 200>1</fg 200>-\x1b[38;5;200m1\x1b[0m] PASSED [ 24%]
+tests/test_ansimarkup_extended.py::test_rgb_colors[<bg 49>1</bg 49>-\x1b[48;5;49m1\x1b[0m] PASSED [ 25%]
+tests/test_ansimarkup_extended.py::test_rgb_colors[<fg \u0966>1</fg \u0966>-\x1b[38;5;0m1\x1b[0m] FAILED [ 25%]
+tests/test_ansimarkup_extended.py::test_rgb_colors[<bg \u0966,1,2>1</bg \u0966,1,2>-\x1b[48;2;0;1;2m1\x1b[0m] FAILED [ 26%]
+tests/test_ansimarkup_extended.py::test_nested[<red><b><bg #00A000>1</bg #00A000></b></red>-\x1b[31m\x1b[1m\x1b[48;2;0;160;0m1\x1b[0m\x1b[31m\x1b[1m\x1b[0m\x1b[31m\x1b[0m] PASSED [ 27%]
+tests/test_ansimarkup_extended.py::test_nested[<bg 100><fg 200>1</fg 200></bg 100>-\x1b[48;5;100m\x1b[38;5;200m1\x1b[0m\x1b[48;5;100m\x1b[0m] PASSED [ 28%]
+tests/test_ansimarkup_extended.py::test_nested[<bg #00a000><fg #FF0000>1</fg #FF0000></bg #00a0
+...[truncated]...
+xt", "expected"),
+        [
+            ("<fg 200>1</fg 200>", "\x1b[38;5;200m" "1" + Style.RESET_ALL),
+            ("<bg 49>1</bg 49>", "\x1b[48;5;49m" "1" + Style.RESET_ALL),
+            ("<fg \u0966>1</fg \u0966>", "\x1b[38;5;0m" "1" + Style.RESET_ALL),
+            ("<bg \u0966,1,2>1</bg \u0966,1,2>", "\x1b[48;2;0;1;2m" "1" + Style.RESET_ALL),
+        ],
+    )
+    def test_rgb_colors(text, expected):
+>       assert parse(text, strip=False) == expected
+
+expected   = '\x1b[48;2;0;1;2m1\x1b[0m'
+text       = '<bg ०,1,2>1</bg ०,1,2>'
+
+tests/test_ansimarkup_extended.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:71: in parse
+    parser.feed(text)
+        parser     = <loguru._colorizer.AnsiParser object at 0xe4f60ff69ed0>
+        strict     = True
+        strip      = False
+        text       = '<bg ०,1,2>1</bg ०,1,2>'
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <loguru._colorizer.AnsiParser object at 0xe4f60ff69ed0>
+text = '<bg ०,1,2>1</bg ०,1,2>'
+
+    def feed(self, text, *, raw=False):
+        if raw:
+            self._tokens.append((TokenType.TEXT, text))
+            return
+    
+        position = 0
+    
+        for match in self._regex_tag.finditer(text):
+            escaping, markup = match.group(1), match.group(2)
+    
+            self._tokens.append((TokenType.TEXT, text[position : match.start()]))
+    
+            position = match.end()
+    
+            escaping_count = len(escaping)
+            backslashes = "\\" * (escaping_count // 2)
+    
+            if escaping_count % 2 == 1:
+                self._tokens.append((TokenType.TEXT, backslashes + markup))
+                continue
+    
+            if escaping_count > 0:
+                self._tokens.append((TokenType.TEXT, backslashes))
+    
+            is_closing = markup[1] == "/"
+            tag = markup[2:-1] if is_closing else markup[1:-1]
+    
+            if is_closing:
+                if self._tags and (tag == "" or tag == self._tags[-1]):
+                    self._tags.pop()
+                    self._color_tokens.pop()
+                    self._tokens.append((TokenType.CLOSING, "\033[0m"))
+                    self._tokens.extend(self._color_tokens)
+                    continue
+                if tag in self._tags:
+                    raise ValueError('Closing tag "%s" violates nesting rules' % markup)
+                raise ValueError('Closing tag "%s" has no corresponding opening tag' % markup)
+    
+            if tag in {"lvl", "level"}:
+                token = (TokenType.LEVEL, None)
+            else:
+                ansi = self._get_ansicode(tag)
+    
+                if ansi is None:
+>                   raise ValueError(
+                        'Tag "%s" does not correspond to any known color directive, '
+                        "make sure you have not misspelled it (or prepend '\\' to escape it)"
+                        % markup
+                    )
+E                   ValueError: Tag "<bg ०,1,2>" does not correspond to any known color directive, make sure you have not misspelled it (or prepend '\' to escape it)
+
+ansi       = None
+backslashes = ''
+escaping   = ''
+escaping_count = 0
+is_closing = False
+markup     = '<bg ०,1,2>'
+match      = <re.Match object; span=(0, 10), match='<bg ०,1,2>'>
+position   = 10
+raw        = False
+self       = <loguru._colorizer.AnsiParser object at 0xe4f60ff69ed0>
+tag        = 'bg ०,1,2'
+text       = '<bg ०,1,2>1</bg ०,1,2>'
+
+loguru/_colorizer.py:277: ValueError
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+=========================== short test summary info ============================
+FAILED tests/test_ansimarkup_extended.py::test_rgb_colors[<fg \u0966>1</fg \u0966>-\x1b[38;5;0m1\x1b[0m]
+FAILED tests/test_ansimarkup_extended.py::test_rgb_colors[<bg \u0966,1,2>1</bg \u0966,1,2>-\x1b[48;2;0;1;2m1\x1b[0m]
+======================== 2 failed, 106 passed in 0.09s =========================
+
+--- stderr ---
+

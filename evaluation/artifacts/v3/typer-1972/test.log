@@ -1,0 +1,91 @@
+$ pytest -v tests/test_terminal_control_characters.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 1
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.6.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: xdist-3.8.0, sugar-1.1.1, cov-7.1.0
+collecting ... collected 99 items
+
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-extra-argument-False] FAILED [  1%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-extra-argument-True] FAILED [  2%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-unknown-option-False] FAILED [  3%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-unknown-option-True] FAILED [  4%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-file-open-False] FAILED [  5%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-file-open-True] FAILED [  6%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-custom-parser-False] FAILED [  7%]
+tests/test_terminal_control_characters.py::test_error_values[rich-screen-custom-parser-True] FAILED [  8%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-extra-argument-False] FAILED [  9%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-extra-argument-True] FAILED [ 10%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-unknown-option-False] FAILED [ 11%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-unknown-option-True] FAILED [ 12%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-file-open-False] FAILED [ 13%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-file-open-True] FAILED [ 14%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-custom-parser-False] FAILED [ 15%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-bel-custom-parser-True] FAILED [ 16%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-extra-argument-False] FAILED [ 17%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-extra-argument-True] FAILED [ 18%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-unknown-option-False] FAILED [ 19%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-unknown-option-True] FAILED [ 20%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-file-open-False] FAILED [ 21%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-file-open-True] FAILED [ 22%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-custom-parser-False] FAILED [ 23%]
+tests/test_terminal_control_characters.py::test_error_values[rich-osc-st-custom-parser-True] FAILED [ 24%]
+tests/test_terminal_control_characters.py::test_error_values[rich-c1-extra-argument-False] FAILED [ 25%]
+tests/test_terminal_control_characters.py::test_error_values[rich-c1-extra-argument-True] FAILED [ 26%]
+tests/test_terminal_control_characters.py::test_error_values[rich-c1-unknown-option-False] FAILED [ 27%]
+tests/test_terminal_control_characters.py::test_error_values[rich-c1-unknown-option-True] FAILED [ 28%]
+tests/test_terminal_control_characters.py::test_error_values[rich-c1-file-open-False] FAILED [ 29%]
+tests/test_terminal_control_characters.py::test_error_values[rich-c1-file-open-True] FAILED [ 30%]
+tests/test_terminal_control_characters.py::test_error_values[rich-c1-custom-parser-False] FAILED [ 31%]
+tests/test_terminal_control_characters.py::test_error_values[rich-c1-custom-parser-True] FAILED [ 32%]
+tests/test_terminal_control_characters.py::test_error_values[rich-whitespace-controls-extra-argument-False] FAILED [ 33%]
+tests/test_terminal_control_characters.py::test_error_values[rich-whitespace-controls-extra-argument-True] FAILED [ 34%]
+tests/test_terminal_control_chara
+...[truncated]...
+]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-screen-unknown-option-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-screen-file-open-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-screen-file-open-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-screen-custom-parser-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-screen-custom-parser-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-bel-extra-argument-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-bel-extra-argument-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-bel-unknown-option-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-bel-unknown-option-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-bel-file-open-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-bel-file-open-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-bel-custom-parser-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-bel-custom-parser-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-st-extra-argument-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-st-extra-argument-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-st-unknown-option-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-st-unknown-option-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-st-file-open-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-st-file-open-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-st-custom-parser-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-osc-st-custom-parser-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-c1-extra-argument-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-c1-extra-argument-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-c1-unknown-option-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-c1-unknown-option-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-c1-file-open-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-c1-file-open-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-c1-custom-parser-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-c1-custom-parser-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-whitespace-controls-extra-argument-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-whitespace-controls-extra-argument-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-whitespace-controls-unknown-option-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-whitespace-controls-unknown-option-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-whitespace-controls-file-open-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-whitespace-controls-file-open-True]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-whitespace-controls-custom-parser-False]
+FAILED tests/test_terminal_control_characters.py::test_error_values[plain-whitespace-controls-custom-parser-True]
+FAILED tests/test_terminal_control_characters.py::test_unknown_option_preserves_original_value
+======================== 81 failed, 18 passed in 0.39s =========================
+
+--- stderr ---
+

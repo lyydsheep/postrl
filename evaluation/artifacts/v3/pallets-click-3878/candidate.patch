@@ -1,0 +1,43 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index cc123d4..28dab44 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -29,6 +29,26 @@ else:
+ ExceptionInfo: t.TypeAlias = tuple[type[BaseException], BaseException, TracebackType]
+ 
+ 
++def _translate_control_bytes(data: bytes) -> bytes:
++    """Translate control bytes to their caret notation representation.
++    
++    - \\x04 (Ctrl+D) is translated to b'^D\\n'
++    - \\x1a (Ctrl+Z) is translated to b'^Z\\n'
++    
++    These bytes are filtered out from stdin so they don't reach the command,
++    but are echoed to stdout for user feedback.
++    """
++    result = bytearray()
++    for byte in data:
++        if byte == 0x04:  # Ctrl+D
++            result.extend(b'^D\n')
++        elif byte == 0x1a:  # Ctrl+Z
++            result.extend(b'^Z\n')
++        else:
++            result.append(byte)
++    return bytes(result)
++
++
+ class EchoingStdin:
+     _input: t.BinaryIO
+     _output: t.BinaryIO
+@@ -44,9 +64,9 @@ class EchoingStdin:
+ 
+     def _echo(self, rv: bytes) -> bytes:
+         if not self._paused:
+-            self._output.write(rv)
++            self._output.write(_translate_control_bytes(rv))
+ 
+-        return rv
++        return _translate_control_bytes(rv)
+ 
+     def read(self, n: int = -1) -> bytes:
+         return self._echo(self._input.read(n))

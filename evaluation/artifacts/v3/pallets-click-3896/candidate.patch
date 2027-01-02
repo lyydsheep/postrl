@@ -1,0 +1,34 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 49c9b4c..980cc87 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -630,6 +630,7 @@ class CliRunner:
+         env: cabc.Mapping[str, str | None] | None = None,
+         catch_exceptions: bool | None = None,
+         color: bool = False,
++        context_settings: cabc.Mapping[str, t.Any] | None = None,
+         **extra: t.Any,
+     ) -> Result:
+         """Invokes a command in an isolated environment.  The arguments are
+@@ -652,6 +653,10 @@ class CliRunner:
+         :param extra: the keyword arguments to pass to :meth:`main`.
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
++        :param context_settings: settings to update on the context object.
++                                 This can be used to pass settings like
++                                 ``color``, ``terminal_width``, etc. to the
++                                 command's :class:`Context`.
+ 
+         .. versionadded:: 8.2
+             The result object has the ``output_bytes`` attribute with
+@@ -712,6 +717,10 @@ class CliRunner:
+             except KeyError:
+                 prog_name = self.get_default_prog_name(cli)
+ 
++            # Merge context_settings into extra, with extra taking precedence.
++            if context_settings is not None:
++                extra.update(context_settings)
++
+             try:
+                 return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+             except SystemExit as e:

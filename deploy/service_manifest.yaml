@@ -37,6 +37,13 @@ models:
     training_summary: training/training_summary_v2.json
     status: gated_not_promoted
     gate_note: "Recovered CoT (empty thought 99.6% -> 26.6%) and doubled v1 (4/41 -> 8/41, beating v0 on pallets/click 7/25 vs 5/25), but total 8/41 (19.5%) remains below v0 10/41 (24.4%); held at gate."
+  qwen3.5-9b-v3:
+    role: post_trained_rft_on_policy
+    base_model: Qwen/Qwen3.5-9B
+    adapter_path: saves/qwen3_5-9b-postrl-v3
+    training_summary: training/training_summary_v3.json
+    status: gated_not_promoted
+    gate_note: "Pure On-Policy RFT on 12 self-sampled passing traces beat v2 (9/41 = 22.0% vs 8/41), preserved base thought depth (236c vs v0 232c), and hit highest clean finish (7) & edit_file (51) counts, but trails v0 (10/41 = 24.4%) by 1 task (typer-2005 timed out); held at gate."
 feedback_policy:
   queue_path: deploy/feedback_queue.jsonl
   auto_ingest_failures_to_sft: false

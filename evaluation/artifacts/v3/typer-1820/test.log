@@ -1,0 +1,30 @@
+$ pytest -v tests/test_launch.py --junitxml=/tmp/postrl_junit.xml
+exit_code: 0
+timed_out: False
+--- stdout ---
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.6.0 -- /opt/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: xdist-3.8.0, sugar-1.1.1, cov-7.1.0
+collecting ... collected 12 items
+
+tests/test_launch.py::test_launch_url_unix[Darwin-open] PASSED           [  8%]
+tests/test_launch.py::test_launch_url_unix[Linux-xdg-open] PASSED        [ 16%]
+tests/test_launch.py::test_launch_url_unix[FreeBSD-xdg-open] PASSED      [ 25%]
+tests/test_launch.py::test_launch_url_windows PASSED                     [ 33%]
+tests/test_launch.py::test_launch_url_no_xdg_open PASSED                 [ 41%]
+tests/test_launch.py::test_launch_url_linux_xdg_open_does_not_wait_by_default PASSED [ 50%]
+tests/test_launch.py::test_launch_url_linux_xdg_open_waits_when_requested PASSED [ 58%]
+tests/test_launch.py::test_open_url_macos SKIPPED (Test requires macOS)  [ 66%]
+tests/test_launch.py::test_launch_files_windows SKIPPED (Test requir...) [ 75%]
+tests/test_launch.py::test_open_url_linux_wait PASSED                    [ 83%]
+tests/test_launch.py::test_open_url_linux_locate PASSED                  [ 91%]
+tests/test_launch.py::test_launch_file SKIPPED (Test requires Windows)   [100%]
+
+------------------ generated xml file: /tmp/postrl_junit.xml -------------------
+========================= 9 passed, 3 skipped in 0.10s =========================
+
+--- stderr ---
+
